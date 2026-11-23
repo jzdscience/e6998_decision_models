@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-15",
+  "status": "PUSHED_AND_REMOTE_SHA_VERIFIED",
+  "branch": "anli-learnability-rhel8-2026-11-15",
+  "commit": "41dfb7547698691634fa0e5a4b8f87824436fc8f",
+  "remote": "https://github.com/jzdscience/e6998_llm_genai_decision_study.git",
+  "isolated_release_clean": true,
+  "node_output": "results/aux-anli-learnability-v1-r2",
+  "main_workspace": "Guarded source copyback; prior paper/CPU changes preserved, original branch unchanged. Publication occurred only from isolated repair branch."
+}

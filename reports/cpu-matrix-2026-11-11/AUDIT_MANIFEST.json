@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "bundle_sha256": "89bf19f06b31545246650467ce65acd1c3428364ae6a6e7f440d89739ce17d9a",
+  "accepted_record": "records/cpu-matrix-2026-11-11-acceptance.json",
+  "files": {
+    "RESULTS_ZH.md": "7e96cd8055391b2c805c86d47c0bc61a2ee14680edced76039c5a29da4a2b231",
+    "anli-per-round.csv": "1d7fd585248d8e29f64ab7ac78774390ea1a53f2efde6d0456b096dec3abe914",
+    "audit/README.md": "e38875a3a136eab2cccd4bccb2f6ea53aa846123a29df07f621e71959b7b3061",
+    "audit/recompute.py": "a47332d47da6070a27da59d745a3a6626eb67a8d7511852a64c6c64f044d15a2",
+    "audit/replay_parameters.py": "e134951b16ac4d1b62e81f9396a3d85ea673d4d4d755f4711a6b72dd33b8834e",
+    "comparisons.csv": "9f4b43c3f2f78be66605a6a625bfbf180cbf9a0abf2196b35726a166b029e03f",
+    "evidence/independent-metrics.json": "15b1521ec1e076f16789bb2d49932820228cf4033ef148b81406e184115251d7",
+    "evidence/input-acceptance.json": "63afb1e43e6ec1bd7fd2636bbb52156a51194a6e690d5d7cfc6d936ef74fdc67",
+    "evidence/internal-audit.json": "d53bd0c490409a4e899a622e0584711ac3c47bb19c697b380cd619f48252c68f",
+    "evidence/metrics-execution.json": "6c04d474bcfef27ca367b352304c35fa5342c5492263bdaa33bfd6783c178bb0",
+    "evidence/metrics-negative-controls.json": "8526744f9c2c7527411bb562a44209535ec3b4ea8ad170a0e4383d64b86ea491",
+    "evidence/parameter-replay.json": "908e657d5fd48a45d501311bdde106638cca28c5fb2943b93b6fcbb1d00014e1",
+    "matrix.csv": "19ee333b80b558cc1ac0b36d3a68563bad0fb414e6e15fbe7fe085b4362564d9"
+  }
+}

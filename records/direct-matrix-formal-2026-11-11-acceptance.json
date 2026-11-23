@@ -1,0 +1,261 @@
+{
+  "record": "direct-matrix-formal-2026-11-11",
+  "status": "COMPLETE_INDEPENDENTLY_VERIFIED_AND_RESCORED",
+  "accepted_at_utc": "2026-11-12T05:19:38.850770+00:00",
+  "bundle": {
+    "archive": "records/bundles/direct-matrix-formal-20261112-045015-689c0b68f5cb.zip",
+    "sha256": "689c0b68f5cb4fa094568ece96aea064e32de58aa8b78eea469db17a7e6875a2",
+    "bytes": 11144379,
+    "original_filename": "direct_matrix_bundle (1).zip",
+    "source_retained": true
+  },
+  "source_commit": "4b4e38ab9c040fe7eb02ae5075e87c595399d980",
+  "protocol_hash": "8087e2d9a5c68c4fd340f453a2170d893351efc3892c090f2252cf17956ce448",
+  "evaluation_hash": "51c9f2956e049b46a9db8007c66155ffb8a4e126198f8b5d753da0022e204e19",
+  "freeze_hash": "92c469f00ff8efb5429288c0331c298cb6ff014c38cc77efcd218d3f059c29ae",
+  "verification": {
+    "safe_unique_zip_members": 1061,
+    "manifest_hashes_and_sizes": 1060,
+    "full_crc": "PASS",
+    "source_files_match_exact_node_commit": 50,
+    "frozen_code_full_audit": "PASS",
+    "independent_integrity_assertions": 64518,
+    "independent_raw_new_predictions_reparsed": 20400,
+    "independent_shards_verified": 816,
+    "independent_historical_rows": 28600,
+    "historical_cells_and_accepted_counts_preserved": 12,
+    "accuracy_cells_recomputed": 20,
+    "paired_cluster_intervals_recomputed": 40,
+    "ci_absolute_tolerance": 1e-14,
+    "gold_subset_fingerprints": "PASS",
+    "read_only_frozen_audit": true,
+    "negative_control_correct_count": "DETECTED_AT_INTENDED_COMPARISON",
+    "negative_control_ci_bound": "DETECTED_AT_INTENDED_COMPARISON"
+  },
+  "collection": {
+    "new_cells": 8,
+    "new_predictions": 20400,
+    "terminal_failures": 0,
+    "total_matrix_cells": 20,
+    "total_matrix_model_input_predictions": 49000,
+    "formal_deployments": 5,
+    "one_accepted_attempt_per_cell": true,
+    "one_http_attempt_per_prediction": true,
+    "recoveries": 0,
+    "allocation": {
+      "hostname": "sc1ns056is14",
+      "slurm_job_id": "2667194"
+    },
+    "all_stops_verified": true,
+    "freeze_at_utc": "2026-11-12T04:49:55.521228+00:00",
+    "evaluation_access_at_utc": "2026-11-12T04:50:12.157164+00:00",
+    "evaluation_at_utc": "2026-11-12T04:50:15.155626+00:00",
+    "export_at_utc": "2026-11-12T04:50:15.216022+00:00",
+    "formal_9b_memory_utilization": 0.8,
+    "formal_9b_max_num_seqs": 64,
+    "formal_9b_kv_cache_gib_each": 17.54,
+    "formal_9b_kv_cache_tokens_each": 469099
+  },
+  "matrix": {
+    "kev4b-clinc": {
+      "model": "kev4b",
+      "dataset": "clinc",
+      "n": 600,
+      "correct": 465,
+      "accuracy": 0.775,
+      "failures": 0,
+      "source": "historical_reference"
+    },
+    "startlux4b-clinc": {
+      "model": "startlux4b",
+      "dataset": "clinc",
+      "n": 600,
+      "correct": 561,
+      "accuracy": 0.935,
+      "failures": 0,
+      "source": "historical_reference"
+    },
+    "startlux9b-clinc": {
+      "model": "startlux9b",
+      "dataset": "clinc",
+      "n": 600,
+      "correct": 575,
+      "accuracy": 0.9583333333333334,
+      "failures": 0,
+      "source": "new_retrospective"
+    },
+    "qwen4b-clinc": {
+      "model": "qwen4b",
+      "dataset": "clinc",
+      "n": 600,
+      "correct": 528,
+      "accuracy": 0.88,
+      "failures": 0,
+      "source": "historical_reference"
+    },
+    "qwen9b-clinc": {
+      "model": "qwen9b",
+      "dataset": "clinc",
+      "n": 600,
+      "correct": 558,
+      "accuracy": 0.93,
+      "failures": 0,
+      "source": "new_retrospective"
+    },
+    "kev4b-squad1": {
+      "model": "kev4b",
+      "dataset": "squad1",
+      "n": 2000,
+      "correct": 1627,
+      "accuracy": 0.8135,
+      "failures": 0,
+      "source": "historical_reference"
+    },
+    "startlux4b-squad1": {
+      "model": "startlux4b",
+      "dataset": "squad1",
+      "n": 2000,
+      "correct": 1825,
+      "accuracy": 0.9125,
+      "failures": 0,
+      "source": "historical_reference"
+    },
+    "startlux9b-squad1": {
+      "model": "startlux9b",
+      "dataset": "squad1",
+      "n": 2000,
+      "correct": 1843,
+      "accuracy": 0.9215,
+      "failures": 0,
+      "source": "new_retrospective"
+    },
+    "qwen4b-squad1": {
+      "model": "qwen4b",
+      "dataset": "squad1",
+      "n": 2000,
+      "correct": 1720,
+      "accuracy": 0.86,
+      "failures": 0,
+      "source": "historical_reference"
+    },
+    "qwen9b-squad1": {
+      "model": "qwen9b",
+      "dataset": "squad1",
+      "n": 2000,
+      "correct": 1733,
+      "accuracy": 0.8665,
+      "failures": 0,
+      "source": "new_retrospective"
+    },
+    "kev4b-squad2": {
+      "model": "kev4b",
+      "dataset": "squad2",
+      "n": 4000,
+      "correct": 3222,
+      "accuracy": 0.8055,
+      "failures": 0,
+      "source": "new_retrospective"
+    },
+    "startlux4b-squad2": {
+      "model": "startlux4b",
+      "dataset": "squad2",
+      "n": 4000,
+      "correct": 3671,
+      "accuracy": 0.91775,
+      "failures": 0,
+      "source": "historical_reference"
+    },
+    "startlux9b-squad2": {
+      "model": "startlux9b",
+      "dataset": "squad2",
+      "n": 4000,
+      "correct": 3746,
+      "accuracy": 0.9365,
+      "failures": 0,
+      "source": "new_retrospective"
+    },
+    "qwen4b-squad2": {
+      "model": "qwen4b",
+      "dataset": "squad2",
+      "n": 4000,
+      "correct": 3438,
+      "accuracy": 0.8595,
+      "failures": 0,
+      "source": "historical_reference"
+    },
+    "qwen9b-squad2": {
+      "model": "qwen9b",
+      "dataset": "squad2",
+      "n": 4000,
+      "correct": 3504,
+      "accuracy": 0.876,
+      "failures": 0,
+      "source": "new_retrospective"
+    },
+    "kev4b-anli": {
+      "model": "kev4b",
+      "dataset": "anli",
+      "n": 3200,
+      "correct": 1731,
+      "accuracy": 0.5409375,
+      "failures": 0,
+      "source": "new_retrospective"
+    },
+    "startlux4b-anli": {
+      "model": "startlux4b",
+      "dataset": "anli",
+      "n": 3200,
+      "correct": 2374,
+      "accuracy": 0.741875,
+      "failures": 0,
+      "source": "historical_reference"
+    },
+    "startlux9b-anli": {
+      "model": "startlux9b",
+      "dataset": "anli",
+      "n": 3200,
+      "correct": 2454,
+      "accuracy": 0.766875,
+      "failures": 0,
+      "source": "historical_reference"
+    },
+    "qwen4b-anli": {
+      "model": "qwen4b",
+      "dataset": "anli",
+      "n": 3200,
+      "correct": 1773,
+      "accuracy": 0.5540625,
+      "failures": 0,
+      "source": "historical_reference"
+    },
+    "qwen9b-anli": {
+      "model": "qwen9b",
+      "dataset": "anli",
+      "n": 3200,
+      "correct": 2119,
+      "accuracy": 0.6621875,
+      "failures": 0,
+      "source": "historical_reference"
+    }
+  },
+  "report": "reports/direct-matrix-2026-11-11/RESULTS_ZH.md",
+  "evidence_sha256": {
+    "matrix.csv": "cdb58fc747be9c4f367d53d14ae673ad24c1599c63f212b34b29cf6797138c6e",
+    "comparisons.csv": "16072b1a33dd1123880dff5ba353982cc425b7fc60cffb01e78fea40cf4b9491",
+    "audit/recompute.py": "6b1e50c61d68c6eedb30b4bebff6c228954958daf3f6cebd4a10521d71001d28",
+    "evidence/independent-metrics.json": "3e002b560461c4c4dbd236ebc0c24861c2c272fb9b79aa1c74a42b2301646fee",
+    "evidence/integrity-audit.json": "71f2bf85895d557f7a52aeeb5e4a8c772a359c68e5b1d88f7062d77539fff4bd",
+    "evidence/frozen-code-audit.json": "ae4ac361f076dad99024c353621d93bc539105b5ea4de3c42d1a5c8d015f3d1a",
+    "evidence/metrics-negative-controls.json": "f072767a1c3211c154662fdb89c27ea096fc137da58cb4bf83ac2f703a9d5a27"
+  },
+  "qualifications": [
+    "Eight new cells are retrospective on previously inspected test inputs; the 12 historical cells retain their original study status.",
+    "The 40 paired intervals are descriptive and not multiplicity-adjusted. CLINC resamples individual inputs for this matrix, unlike Study 1 class-stratified intervals; SQuAD resamples articles and ANLI premises.",
+    "The matrix is classification/answerability accuracy, not generation quality or service SLO/capacity measurement. No routing policy or primary endpoint was changed.",
+    "StartLux frontend prefix_cache metadata says true, but effective engine commands and logs show false.",
+    "EngineDeadError text in three formal engine logs occurs after worker acceptance during shutdown; subsequent stop verification is clean.",
+    "The retained last_error.json is the earlier missing-runtime error at 2026-11-11T08:13:40Z, not a failure of this formal run.",
+    "No claim of architecture causality, equivalence or general superiority is licensed by these public, previously inspected inputs."
+  ],
+  "local_validation_directory": ".validation/direct-matrix-formal-2026-11-11 (ignored)"
+}

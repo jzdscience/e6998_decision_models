@@ -1,0 +1,19 @@
+{
+  "created_date": "2026-11-11",
+  "source_bundle_sha256": "689c0b68f5cb4fa094568ece96aea064e32de58aa8b78eea469db17a7e6875a2",
+  "acceptance_receipt": {
+    "path": "records/direct-matrix-formal-2026-11-11-acceptance.json",
+    "sha256": "2e301b6774834631609f4b520b8030fa50a8f1a436ba5bde9545f8d0fe2f0ef7"
+  },
+  "files": {
+    "RESULTS_ZH.md": "594a6ebf96cfa5a7e975d163c8234ec37b7da463f4702d8ecc108e0e5c4a6ebd",
+    "audit/README.md": "e7e3873905eddac3db1f7ba8d0563555905e8149ace5ff54bae761a26f188a3c",
+    "audit/recompute.py": "6b1e50c61d68c6eedb30b4bebff6c228954958daf3f6cebd4a10521d71001d28",
+    "comparisons.csv": "16072b1a33dd1123880dff5ba353982cc425b7fc60cffb01e78fea40cf4b9491",
+    "evidence/frozen-code-audit.json": "ae4ac361f076dad99024c353621d93bc539105b5ea4de3c42d1a5c8d015f3d1a",
+    "evidence/independent-metrics.json": "3e002b560461c4c4dbd236ebc0c24861c2c272fb9b79aa1c74a42b2301646fee",
+    "evidence/integrity-audit.json": "71f2bf85895d557f7a52aeeb5e4a8c772a359c68e5b1d88f7062d77539fff4bd",
+    "evidence/metrics-negative-controls.json": "f072767a1c3211c154662fdb89c27ea096fc137da58cb4bf83ac2f703a9d5a27",
+    "matrix.csv": "cdb58fc747be9c4f367d53d14ae673ad24c1599c63f212b34b29cf6797138c6e"
+  }
+}

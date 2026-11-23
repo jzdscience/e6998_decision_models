@@ -1,0 +1,123 @@
+{
+  "record": "direct-matrix-preflight-2026-11-11",
+  "status": "PREFLIGHT_ACCEPTED_FOR_FORMAL_COLLECTION",
+  "accepted_at_utc": "2026-11-12T03:52:58.820358+00:00",
+  "reviewer": "Codex with independent receipt and token review",
+  "archive": {
+    "archive": "records/bundles/direct-matrix-preflight-20261112-015242-88e7392ab96f.zip",
+    "sha256": "88e7392ab96ffd6957c38c7d9d9469cc180a3e3df16e2a71b0bb39c824b50edb",
+    "bytes": 5356090,
+    "source_retained": true
+  },
+  "bundle_created_at_utc": "2026-11-12T01:52:42.038122+00:00",
+  "source_commit": "4b4e38ab9c040fe7eb02ae5075e87c595399d980",
+  "output": "results/aux-direct-matrix-v1",
+  "allocation": {
+    "hostname": "sc1ns056is14",
+    "slurm_job_id": "2667194"
+  },
+  "verification": {
+    "unique_safe_zip_members": 141,
+    "manifest_hashes_and_sizes": 140,
+    "full_crc": "PASS",
+    "source_files_match_exact_commit": 50,
+    "settings_prepared_inputs_and_historical_references": "PASS",
+    "offline_runtime_binding": "PASS",
+    "preflight_raw_evidence_chain": "PASS",
+    "raw_request_reparses": 434,
+    "serial_stages": 14,
+    "token_report_model_input_pairs": 20810,
+    "independent_longest_input_selection": "PASS",
+    "copied_bundle_unchanged_during_checks": true
+  },
+  "roles": {
+    "startlux9b": {
+      "status": "PASS",
+      "requests": 137,
+      "failures": 0,
+      "stages": 5,
+      "max_formal_input_tokens": {
+        "startlux9b-clinc": 319,
+        "startlux9b-squad1": 927,
+        "startlux9b-squad2": 801
+      },
+      "gpu_after_start_mib": 34792.0,
+      "finished_at_utc": "2026-11-12T01:47:08.878162+00:00",
+      "stop_verified": true,
+      "gpu_empty_after_stop": true
+    },
+    "qwen9b": {
+      "status": "PASS",
+      "requests": 137,
+      "failures": 0,
+      "stages": 5,
+      "max_formal_input_tokens": {
+        "qwen9b-clinc": 312,
+        "qwen9b-squad1": 935,
+        "qwen9b-squad2": 809
+      },
+      "gpu_after_start_mib": 34656.0,
+      "finished_at_utc": "2026-11-12T01:49:58.144508+00:00",
+      "stop_verified": true,
+      "gpu_empty_after_stop": true
+    },
+    "kev4b": {
+      "status": "PASS",
+      "requests": 160,
+      "failures": 0,
+      "stages": 4,
+      "max_formal_input_tokens": {
+        "kev4b-anli": 314,
+        "kev4b-squad2": 758
+      },
+      "gpu_after_start_mib": 20468.0,
+      "finished_at_utc": "2026-11-12T01:52:41.797699+00:00",
+      "stop_verified": true,
+      "gpu_empty_after_stop": true
+    }
+  },
+  "nine_b_engine_configuration": {
+    "gpu_memory_utilization": 0.8,
+    "max_num_seqs": 64,
+    "max_model_len": 8192,
+    "prefix_caching": false,
+    "kv_cache_gib_each": 16.24,
+    "kv_cache_tokens_each": 434607
+  },
+  "formal_collection": {
+    "completed_cells": 0,
+    "expected_cells": 8,
+    "persisted_predictions": 0,
+    "expected_predictions": 20400,
+    "unaccepted_attempts": 0,
+    "freeze": "absent",
+    "evaluation_access": "absent",
+    "evaluation": "absent"
+  },
+  "stale_diagnostic": {
+    "at_utc": "2026-11-11T08:13:40.150597+00:00",
+    "error": "[Errno 2] No such file or directory: '/home/zhanj289/e6998/decision-study/results/solo-v1/runtime/lock.json'",
+    "interpretation": "Retained earlier runtime-missing failure, before all three successful preflight receipts. Not the outcome of this preflight."
+  },
+  "qualifications": [
+    "This is compatibility preflight acceptance, not formal accuracy evaluation or service SLO measurement.",
+    "Kev first SQuAD development request took 11874.484743922949 ms; all requests completed under the preflight policy. No 500 ms SLO claim is made.",
+    "StartLux frontend reports prefix_cache=true while effective engine commands and logs show false; the engine state is used.",
+    "Qwen EngineDeadError appears during SIGTERM shutdown after every stage was accepted. Owned groups were subsequently verified stopped and GPU compute processes empty.",
+    "Stop evidence describes the recorded run; the wrapper must re-read actual current Slurm allowance and live GPU state.",
+    "The recovery verify JSON is not included in this bundle. This review verifies model preflight evidence and environment bindings, not a separate re-hash of node model bytes."
+  ],
+  "next_action": {
+    "same_allocation": "bash scripts/run_direct_matrix.sh /home/zhanj289/e6998/decision-study",
+    "different_allocation": "bash scripts/run_direct_matrix.sh /home/zhanj289/e6998/decision-study --new-allocation",
+    "source_checkout": "/home/zhanj289/e6998/decision-study-src",
+    "keep_source_commit": "4b4e38ab9c040fe7eb02ae5075e87c595399d980",
+    "resume_needed": false
+  },
+  "local_audit_evidence": {
+    "directory": ".validation/direct-matrix-preflight-2026-11-11 (ignored)",
+    "frozen_code_audit_sha256": "da369d187a5407a147b200cd231253d4b10566c80088142bb50cb05549769ac9",
+    "independent_review_sha256": "4a5c977bf47c1aa1e8c21b4bf8be2b6f7af25df9460e9ce3daf636782474a08f"
+  },
+  "scientific_code_protocols_pins_and_existing_reports": "unchanged"
+}

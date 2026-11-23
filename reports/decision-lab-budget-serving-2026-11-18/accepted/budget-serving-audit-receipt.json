@@ -1,0 +1,305 @@
+{
+ "allocation": {
+  "first_deployment_start": "2026-11-17T05:56:49.793840+00:00",
+  "gpu_cards": [
+   "GPU-1eadaa49-a9ab-8592-b421-bd1a96bcf80c"
+  ],
+  "hosts": [
+   "sc1ns051is14"
+  ],
+  "jobs": [
+   "3602757"
+  ],
+  "last_deployment_stop": "2026-11-17T10:28:27.890627+00:00",
+  "session_deadline_epoch": 1794980190.4286902
+ },
+ "elapsed_seconds": 7.713670969009399,
+ "gates": {
+  "admission_bound": {
+   "checks": 60,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "archive_identity": {
+   "checks": 1,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "archive_inventory": {
+   "checks": 3,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "budget_cap": {
+   "checks": 16234,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "candidate_decision": {
+   "checks": 272526,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "cell_receipts": {
+   "checks": 60,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "engine_logs": {
+   "checks": 60,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "evaluation_binding": {
+   "checks": 1,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "fallback_journal": {
+   "checks": 104,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "final_answer": {
+   "checks": 233191,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "freeze_binding": {
+   "checks": 2,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "fresh_services": {
+   "checks": 252,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "frozen_policy": {
+   "checks": 1,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "gold_subset": {
+   "checks": 1,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "gpu_samples": {
+   "checks": 60,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "ledger_replay": {
+   "checks": 302408,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "ledger_routes": {
+   "checks": 65,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "live_gain": {
+   "checks": 224528,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "node_report_reproduced": {
+   "checks": 1,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "official_metrics_reproduced": {
+   "checks": 1656,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "official_paired_differences": {
+   "checks": 192,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "official_summaries": {
+   "checks": 180,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "preflights": {
+   "checks": 11,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "random_flags": {
+   "checks": 48011,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "rejections": {
+   "checks": 36559,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "schedule_coverage": {
+   "checks": 180,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "stage_structure": {
+   "checks": 487055,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "stop_receipts": {
+   "checks": 60,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "study4_binding": {
+   "checks": 1,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "timing_consistency": {
+   "checks": 233191,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "totals": {
+   "checks": 1,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "warmup": {
+   "checks": 60,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "worker_bound": {
+   "checks": 60,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  }
+ },
+ "inputs": {
+  "gold_labels": {
+   "contradiction": 576,
+   "entailment": 586,
+   "neutral": 575
+  },
+  "study4_cross_check": "PASS",
+  "workload": 1737
+ },
+ "integrity": {
+  "extra_local_files": "Finder .DS_Store only",
+  "freeze_sha256": "5842561d614220580f4dc68bd00da3e702e79b7fe23d18fe1026311e58ce0b7f",
+  "frozen_files": 1647,
+  "manifest_files": 1663,
+  "zip": {
+   "bytes": 96952826,
+   "sha256": "a7ea868624abb356b9dc627bd180610f7098a890199ac5f2d001edb58225f939"
+  }
+ },
+ "preflights": {
+  "direct4b": {
+   "concurrent_offers": 295,
+   "serial_rows": 90,
+   "smokes": {
+    "direct4b": {
+     "denied": 0,
+     "offers": 111,
+     "reserved": 0,
+     "startlux9b_http_starts": 0
+    }
+   },
+   "status": "PASS",
+   "stop_seconds": 0.2653725855052471
+  },
+  "direct9b": {
+   "concurrent_offers": 295,
+   "serial_rows": 90,
+   "smokes": {
+    "direct9b": {
+     "denied": 0,
+     "offers": 111,
+     "reserved": 0,
+     "startlux9b_http_starts": 111
+    }
+   },
+   "status": "PASS",
+   "stop_seconds": 0.25206960551440716
+  },
+  "ownership_selftests": 1,
+  "pair": {
+   "concurrent_offers": 295,
+   "serial_rows": 90,
+   "smokes": {
+    "budget": {
+     "denied": 0,
+     "offers": 111,
+     "reserved": 9,
+     "startlux9b_http_starts": 9
+    },
+    "random": {
+     "denied": 2,
+     "offers": 111,
+     "reserved": 9,
+     "startlux9b_http_starts": 9
+    },
+    "threshold": {
+     "denied": 0,
+     "offers": 111,
+     "reserved": 0,
+     "startlux9b_http_starts": 9
+    }
+   },
+   "status": "PASS",
+   "stop_seconds": 0.27980244904756546
+  },
+  "tokens_examples": 1827
+ },
+ "report_rows_reproduced": 20,
+ "schema_version": 1,
+ "status": "PASS_INDEPENDENT_SERVING_AUDIT",
+ "totals": {
+  "cells": 60,
+  "client_rejected": 36559,
+  "deadlines": 0,
+  "errors": 0,
+  "offers": 269195,
+  "unused_reservations": 0
+ }
+}

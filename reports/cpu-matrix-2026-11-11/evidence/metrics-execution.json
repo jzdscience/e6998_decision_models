@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "executed_at_utc": "2026-11-12T07:42:01.478500+00:00",
+  "cpu_bundle_sha256": "89bf19f06b31545246650467ce65acd1c3428364ae6a6e7f440d89739ce17d9a",
+  "script_sha256": "a47332d47da6070a27da59d745a3a6626eb67a8d7511852a64c6c64f044d15a2",
+  "metric_report_sha256": "15b1521ec1e076f16789bb2d49932820228cf4033ef148b81406e184115251d7",
+  "negative_control_report_sha256": "8526744f9c2c7527411bb562a44209535ec3b4ea8ad170a0e4383d64b86ea491",
+  "exit_code": 0,
+  "cpu_cells": 12,
+  "predictions": 36800,
+  "reference_cells": 6,
+  "paired_intervals": 36,
+  "negative_controls_detected": 2,
+  "approved_freeze_sha256": "9259708f4b97718d443b5fa678428c1a855586217e7a2287f95b725d43f032db",
+  "protocol_sha256": "5cec1a95ab196356ce3f4f280a55d01a0a0ddcc675dd4cf83700c4b331a5fe04",
+  "original_cpu_bundle_unchanged": true,
+  "files": {
+    "cells.csv": "19ee333b80b558cc1ac0b36d3a68563bad0fb414e6e15fbe7fe085b4362564d9",
+    "comparisons.csv": "9f4b43c3f2f78be66605a6a625bfbf180cbf9a0abf2196b35726a166b029e03f",
+    "anli-per-round.csv": "1d7fd585248d8e29f64ab7ac78774390ea1a53f2efde6d0456b096dec3abe914"
+  }
+}

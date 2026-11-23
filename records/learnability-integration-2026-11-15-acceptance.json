@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "status": "PASS_LOCAL_INTEGRATION",
+  "date": "2026-11-15",
+  "timezone": "America/Los_Angeles",
+  "accepted_at_utc": "2026-11-16T07:40:15.496805+00:00",
+  "scope": "Accepted ANLI learnability evidence integrated into the paper, local CPU demo, fixed-source audit entry point and user documentation. No new GPU experiment.",
+  "source_head": "5db9d5650c82667390e950126972a644bccf72bf",
+  "prior_scientific_acceptance": "records/anli-learnability-2026-11-15-acceptance.json",
+  "implementation": {
+    "primary": "Actual Claude Code Opus 5.5 at max effort for paper and demo",
+    "claude_sessions": [
+      {
+        "role": "paper",
+        "session_id": "b247170b-22a4-4db5-a3a3-c4b01c430b48",
+        "requested_model": "claude-opus-5-5",
+        "observed_models": [
+          "claude-opus-5-5"
+        ],
+        "effort": "max",
+        "permission_mode": "auto",
+        "completed_exit_code": 0,
+        "final_is_error": false,
+        "handoff_sha256": "d9a38f44c6451e4ab370c9fb67939de51d56f3e17240c6505f2e2e803ab33e1e"
+      },
+      {
+        "role": "demo",
+        "session_id": "5245e695-2698-4d25-b565-9d9e758c9b75",
+        "requested_model": "claude-opus-5-5",
+        "observed_models": [
+          "claude-opus-5-5"
+        ],
+        "effort": "max",
+        "permission_mode": "auto",
+        "completed_exit_code": 0,
+        "final_is_error": false,
+        "handoff_sha256": "713bc657dd54ab5414e5f1049cdaf6daba9e67931f8ce81f1c6efa31eb8e5d34"
+      }
+    ],
+    "codex_assistance": [
+      "Independent scientific and artifact review",
+      "Fixed-source reproduction adapter and negative tests after Claude gateway retry",
+      "Entry-point documentation and presentation narration",
+      "Final bootstrap-seed scope clarification and PDF rebuild",
+      "Independent Chromium, clean-source, strict reproduction and preservation acceptance"
+    ],
+    "committed": false,
+    "pushed": false
+  },
+  "validation": {
+    "strict_reproduction": {
+      "command": "bash scripts/reproduce_cpu.sh --strict",
+      "steps_passed": [
+        "tests",
+        "lab",
+        "audits-1106",
+        "audits-9b",
+        "report-9b",
+        "figures",
+        "paper",
+        "audits-learnability"
+      ],
+      "exit_code": 0,
+      "log_sha256": "9c9373ac201d00531567095f00e874e43ab03404d4ccb36f91ff4b43709615ff",
+      "pytest": {
+        "passed": 831,
+        "skipped": 20,
+        "subtests_passed": 64
+      },
+      "baseline_environment_tests_passed": 65,
+      "skip_scope": "Driver prerequisite/step skips fail strict; pytest conditional skips are separately reported."
+    },
+    "post_review_lab_tests": {
+      "passed": 144,
+      "skipped": 8,
+      "new_tests_passed": 60,
+      "scope": "After final view wording/trace fixes; includes the newly added threshold-scope guard after broad-suite collection."
+    },
+    "adapter_tests": {
+      "passed": 27,
+      "isolated_mutations_caught": 5
+    },
+    "view_mutations_caught": 2,
+    "fixed_source_audit": {
+      "commit": "41dfb7547698691634fa0e5a4b8f87824436fc8f",
+      "source_files": 152,
+      "manifest_files": 1455,
+      "raw_prediction_records": 67311,
+      "archive_sha256": "08d88006855aef956bac8722293e24f333afd6cb4249f400dd9393cdf9649874",
+      "status": "PASS_PACKAGED_EVIDENCE",
+      "official_receipt_byte_equal": true
+    },
+    "paper": {
+      "pages": 17,
+      "pdf_sha256": "3dcb2996bd29f8e48c257e63f91444638c7ba9d6cd80b45c6cbd7ba6db73813e",
+      "tex_sha256": "08e8ab89ab1028254722b23191b0f4d1ac9748ac0a1e4e6c1e57f4650733b2ee",
+      "strict_build_after_final_wording": true,
+      "undefined_references": 0,
+      "overfull_boxes": 0,
+      "type3_fonts": false,
+      "figure_pdfs_byte_equal": 5,
+      "old_figure_pdfs_unchanged": 4,
+      "old_scientific_table_blocks_unchanged": true,
+      "visual_review_pages": [
+        5,
+        9,
+        11
+      ],
+      "minor_underfull_spacing_accepted": true
+    },
+    "demo": {
+      "clean_source_copy": true,
+      "fresh_dependency_install": false,
+      "existing_dependencies_reused": true,
+      "result_configurations_checked": 48,
+      "matrix_values_checked": 36,
+      "matrix_datasets": 4,
+      "old_tabs_checked": 5,
+      "reset_checked": true,
+      "browser_errors": 0,
+      "console_errors": 0,
+      "external_requests": 0,
+      "model_calls": 0,
+      "final_code_binding": {
+        "status": "PASS",
+        "code_sha256": {
+          "decision_study/lab/learnability.py": "67fe9788925dc01b06df287de4de39a138d0a63df0e6ce9e1a43a2652eda179b",
+          "decision_study/lab/learnability_view.py": "19a1c43e10df74e0102c7e4a7784ed1d0830857c16a4d94dae6e9f0e1a1ea318",
+          "decision_study/lab/app.py": "fb865da8192f8d3b91bba37d30616d89bd6ed8d1357d1c40000c5696369efdf5",
+          "decision_study/lab/cli.py": "c3135e02a0e6611bed1cdf1c5e076e4501e9887b933e441f953b4f16264de85c"
+        },
+        "browser_report": "codex-browser-check.json",
+        "existing_environment_reused": true,
+        "fresh_environment_install": false,
+        "verification_server_stopped": true,
+        "test_ports_closed": {
+          "7871": true,
+          "7896": true
+        }
+      },
+      "browser_report_sha256": "cc907c54e88b867ed88ea1c4338f4f92f72239e63ac67bbe28c60436add662a1"
+    },
+    "frozen_files_checked_unchanged": 338,
+    "baseline_files_missing": 0
+  },
+  "limits": [
+    "176 embedding matrices are omitted from the returned bundle; complete text-head fitting was not independently replayed. Preserve node collection/embeddings.",
+    "Study 4 uses 1737 eligible dev inputs and a distinct 1800-input train-source holdout; the earlier direct matrix retains ANLI official test n=3200.",
+    "Study 4 is serial quality collection, not a new SLO/load benchmark.",
+    "A clean source copy reused installed dependencies; no brand-new-machine dependency installation was performed.",
+    "Human teammate reviews, presentation rehearsal/recording and course submission remain unperformed.",
+    "PDF creation metadata is nondeterministic; paper build validates content/layout, whereas figure PDFs are compared byte for byte."
+  ],
+  "deliverables": {
+    "README.md": {
+      "sha256": "217d5d847ac8b386d3221efa1a49a0b08f609891c116d8847d114b499a70f7c5",
+      "bytes": 14304,
+      "new_this_turn": false
+    },
+    "README_ZH.md": {
+      "sha256": "58f05a27e4b5aab599af8c389e44266357b38aa22e6dd5f2fb027f25a599e50f",
+      "bytes": 7175,
+      "new_this_turn": false
+    },
+    "decision_study/lab/app.py": {
+      "sha256": "fb865da8192f8d3b91bba37d30616d89bd6ed8d1357d1c40000c5696369efdf5",
+      "bytes": 27365,
+      "new_this_turn": false
+    },
+    "decision_study/lab/cli.py": {
+      "sha256": "c3135e02a0e6611bed1cdf1c5e076e4501e9887b933e441f953b4f16264de85c",
+      "bytes": 5834,
+      "new_this_turn": false
+    },
+    "decision_study/lab/learnability.py": {
+      "sha256": "67fe9788925dc01b06df287de4de39a138d0a63df0e6ce9e1a43a2652eda179b",
+      "bytes": 36408,
+      "new_this_turn": true
+    },
+    "decision_study/lab/learnability_view.py": {
+      "sha256": "19a1c43e10df74e0102c7e4a7784ed1d0830857c16a4d94dae6e9f0e1a1ea318",
+      "bytes": 47371,
+      "new_this_turn": true
+    },
+    "docs/ARTIFACTS_ZH.md": {
+      "sha256": "a5d36b000ca72111d113006fe72cd66a36b57e63b366db8691a3bc9bcc4c987d",
+      "bytes": 12053,
+      "new_this_turn": false
+    },
+    "docs/CURRENT_STATE.md": {
+      "sha256": "cbcb2f81e958b314d3a9b7488ad7c73bcebaf310fb1063cbfc8ee30402391241",
+      "bytes": 79819,
+      "new_this_turn": false
+    },
+    "docs/EXPERIMENT_LOG.md": {
+      "sha256": "6d33ff67f45e13e43bcfce8b377ee9589b00c1a7c077b8d9eac1a04cd4c7b8ec",
+      "bytes": 96201,
+      "new_this_turn": false
+    },
+    "docs/LAB_CURRENT_ZH.md": {
+      "sha256": "0cc19c154937e3615937453cfca0518afc7e955c1a6904f36e293cdc3abde212",
+      "bytes": 7040,
+      "new_this_turn": false
+    },
+    "docs/PRESENTATION_ZH.md": {
+      "sha256": "7bf3643bd8d66307f50ca89bf620b06631c5ed2aac15689927cc3d524907de9a",
+      "bytes": 12675,
+      "new_this_turn": false
+    },
+    "docs/README.md": {
+      "sha256": "997b8b675a33b2d240b9e750f1421f505543e752af40a89eee00be34778604dc",
+      "bytes": 8641,
+      "new_this_turn": false
+    },
+    "docs/REPRODUCE_LEARNABILITY_ZH.md": {
+      "sha256": "8f9208d97c54749b14cc7780e28ce7304a29b2f69930798716ec87cefa798b66",
+      "bytes": 3513,
+      "new_this_turn": true
+    },
+    "docs/START_HERE_ZH.md": {
+      "sha256": "bb3bdb0cbade2709c0b0b28f52efb04f47e5f237b67e5a6b9bb64c78365a69c2",
+      "bytes": 7370,
+      "new_this_turn": false
+    },
+    "paper/README.md": {
+      "sha256": "ba2016ee457ea1970895e3ecbe8dca4b74188204c3414391d494a40beb02f606",
+      "bytes": 18723,
+      "new_this_turn": false
+    },
+    "paper/figures/fig_learning_curve.pdf": {
+      "sha256": "b02066af9054293b5f5cbde5307887e97542fdff02ee3e41f28cbabe5cee3e43",
+      "bytes": 16747,
+      "new_this_turn": true
+    },
+    "paper/figures/make_figures.py": {
+      "sha256": "5f49a95b6c44348ed4fc2e8a2269dc9acf0044a2ab463dd0d1497133fb2a5f88",
+      "bytes": 19149,
+      "new_this_turn": false
+    },
+    "paper/main.pdf": {
+      "sha256": "3dcb2996bd29f8e48c257e63f91444638c7ba9d6cd80b45c6cbd7ba6db73813e",
+      "bytes": 438243,
+      "new_this_turn": false
+    },
+    "paper/main.tex": {
+      "sha256": "08e8ab89ab1028254722b23191b0f4d1ac9748ac0a1e4e6c1e57f4650733b2ee",
+      "bytes": 77999,
+      "new_this_turn": false
+    },
+    "paper/references.bib": {
+      "sha256": "772564ecf78aaf0d740163a627722a4af0bb0ed9487603c9b0e601fb7f2e5bc7",
+      "bytes": 8555,
+      "new_this_turn": false
+    },
+    "reports/README.md": {
+      "sha256": "7da82b5247f4d089714c7b775301f6586507e54025245536c8d2f0871f4ff034",
+      "bytes": 7631,
+      "new_this_turn": false
+    },
+    "reports/decision-lab-learnability-2026-11-15/accepted/clinc-cpu-baselines.csv": {
+      "sha256": "641e60466633634cb6622ff7d6574673798fbb587dc2226c4c36579945a052f1",
+      "bytes": 1175,
+      "new_this_turn": true
+    },
+    "reports/decision-lab-learnability-2026-11-15/accepted/cpu-matrix.csv": {
+      "sha256": "19ee333b80b558cc1ac0b36d3a68563bad0fb414e6e15fbe7fe085b4362564d9",
+      "bytes": 1050,
+      "new_this_turn": true
+    },
+    "reports/decision-lab-learnability-2026-11-15/accepted/direct-matrix.csv": {
+      "sha256": "cdb58fc747be9c4f367d53d14ae673ad24c1599c63f212b34b29cf6797138c6e",
+      "bytes": 1146,
+      "new_this_turn": true
+    },
+    "reports/decision-lab-learnability-2026-11-15/accepted/learnability-fitting-audit.json": {
+      "sha256": "13d9e4e394faa44676304953d22e89f377b976cb07d6164aca4671e52b38c387",
+      "bytes": 10822,
+      "new_this_turn": true
+    },
+    "reports/decision-lab-learnability-2026-11-15/accepted/learnability-results.json": {
+      "sha256": "27bcca5b43a3064a50f20e567342f7dd3d6403761ae1a6a0fa6fe7ab14d1d15b",
+      "bytes": 14246,
+      "new_this_turn": true
+    },
+    "reports/decision-lab-learnability-2026-11-15/learnability.json": {
+      "sha256": "a5d951d30ca3412cbabbfd081f8ec257c3c449a6662fb3d6bf9f008b126fd716",
+      "bytes": 28406,
+      "new_this_turn": true
+    },
+    "reports/decision-lab-learnability-2026-11-15/manifest.json": {
+      "sha256": "7fea69313e94c4e59f0dd9fd3748a062bf14e26762c300a3336b808343a3d516",
+      "bytes": 1017,
+      "new_this_turn": true
+    },
+    "scripts/audit_learnability_return.py": {
+      "sha256": "147107c672773698fb0a3290c4426fa6769d1f544f4f36f9f07bd9aa5034ab42",
+      "bytes": 11007,
+      "new_this_turn": true
+    },
+    "scripts/build_lab_learnability.py": {
+      "sha256": "b404a8645cd43cd9eede6bf258964ae4b7e450e5e8440f3917f943d49cd87e9c",
+      "bytes": 1960,
+      "new_this_turn": true
+    },
+    "scripts/reproduce_cpu.sh": {
+      "sha256": "064d6d89a1f775bf2bccf3fe8614b58229fbd1c41fafe044c6c2da92cd3e28b9",
+      "bytes": 16471,
+      "new_this_turn": false
+    },
+    "tests/test_lab_learnability.py": {
+      "sha256": "8e710c7eb6194e485123dae2c461afdbb921b5d0957047c129174fea5e18959f",
+      "bytes": 36429,
+      "new_this_turn": true
+    },
+    "tests/test_learnability_reproduction.py": {
+      "sha256": "0477a604cee9e122049da8f806099cf728f7cfc1ddeb1785016ea346db91a7b8",
+      "bytes": 6912,
+      "new_this_turn": true
+    },
+    "tests/test_reproduce_cpu.py": {
+      "sha256": "027a3667d469b420f688b8d6c7a41480e7f31fd31d16bc8d55eed2f89014519a",
+      "bytes": 3245,
+      "new_this_turn": false
+    }
+  },
+  "review_evidence_sha256": {
+    "codex-demo-review.md": "5f32d960e2560d157be80bce31c7f89dd04d296bff2bc911517bb7d6290d35ff",
+    "codex-paper-review.md": "8802b7895dcbb56c566451241e834782ccb8fd9ea17e6a1ba2cecd0b0a824ddb",
+    "codex-docs-review.md": "94253870499fb4a5218ae8c40cc6cb4bfd06b333b6548187409e7cda5554b723",
+    "codex-bibliography-review.md": "8fcc842e5c48cbcccc648fea51c88d3447f2d9dc0b0f2086c8bb1d6a9551a8a4",
+    "codex-reproduction/validation.json": "3c208885593da75bfa95092da6f1f4faa1b24a5a959ae1b41aa8d3424f2e2e67",
+    "clean-source-import.json": "41cfeda0867906ac351afa14ed64bddecb75e4c30f3b5813343f61f665473535",
+    "codex-paper-final-acceptance.json": "2275e3ddd9073a83a8b005ef8f51a5a0035934d718ccb0642c3b21862d89cd5b"
+  }
+}

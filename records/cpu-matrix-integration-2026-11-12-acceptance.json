@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "status": "ACCEPTED",
+  "accepted_at_utc": "2026-11-12T08:21:35.816494+00:00",
+  "scope": "CPU accuracy matrix completion and paper/document integration; no new serving experiment or demo page",
+  "scientific_acceptance": {
+    "path": "records/cpu-matrix-2026-11-11-acceptance.json",
+    "sha256": "d45285bacaa5753c158a388a4817b400e54dca942758b769b50c679c6c08388c"
+  },
+  "claude_code": {
+    "model": "claude-opus-5-5",
+    "effort": "max",
+    "implementation_session": "ee9fd421-9afc-46c3-af42-c48a28de8058",
+    "integration_session": "b0110ca4-d843-4628-827d-90005fb462f9",
+    "both_exit_codes": 0
+  },
+  "codex_acceptance": {
+    "formal_cpu_run": true,
+    "independent_input_checks": 25287,
+    "independent_parameter_prediction_replay": 36800,
+    "independent_metric_cells": 12,
+    "independent_paired_intervals": 36,
+    "independent_numeric_negative_controls": 2,
+    "new_fits": 8,
+    "new_predictions": 36800,
+    "table2_cells": 36,
+    "preserved_llm_values": 20,
+    "preserved_clinc_cpu_values": 4,
+    "preserved_table_blocks": 6,
+    "preserved_figure_pdfs": 4,
+    "frozen_source_hashes_rechecked": 22,
+    "protocol_sha256": "5cec1a95ab196356ce3f4f280a55d01a0a0ddcc675dd4cf83700c4b331a5fe04"
+  },
+  "pdf": {
+    "status": "PASS",
+    "accepted_at_utc": "2026-11-12T08:20:19.776924+00:00",
+    "build_directory": "/Users/zhanj289/Desktop/COMS6998/decision_study_repo/.validation/cpu-matrix-2026-11-11/paper-published-m_fbpp9r",
+    "pages": 15,
+    "table2_page": 6,
+    "pinned_revisions_paragraph_page": 14,
+    "source_sha256": "a2b447a97e78ebd06aa88c30beacbb3b3944aa3b9f37ab86671c8791836cc03e",
+    "pdf_sha256": "d2fd7d6cb12472eb8fe794d410f3a069127254d94f47931c20d61442e0f488eb",
+    "overfull_boxes": 0,
+    "undefined_references_or_citations": 0,
+    "type3_fonts": 0,
+    "passes": 5,
+    "visual_inspection": {
+      "status": "PASS",
+      "pages": [
+        6,
+        14,
+        15
+      ],
+      "notes": "Complete Table2 readable; pinned revisions paragraph unbroken on page14; accepted-bundle Table10 readable on page15."
+    },
+    "layout_only_delta_verified": true,
+    "checker_correction": "Initial final-layout checker incorrectly required the unbroken paragraph on the last page. Verified both its start and end together on page14; no additional TeX rebuild needed."
+  },
+  "independent_content_review": {
+    "status": "PASS",
+    "reviewed_at_utc": "2026-11-12T08:13:52.676251+00:00",
+    "reviewer": "independent cpu_baseline_scope_check",
+    "scope": "Focused final numerical, prose, preservation and relative-link review only; no formal fitting or gold read; final PDF build/visual acceptance belongs to root.",
+    "paper_sha256": "e8848e6f0cd52afc2bcb440bf1bb370a4f5fd9073299e949e52c0948c80071cc",
+    "report_sha256": "7e96cd8055391b2c805c86d47c0bc61a2ee14680edced76039c5a29da4a2b231",
+    "resolved_findings": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "C4": true,
+      "C5": true,
+      "C6": true,
+      "C7": true
+    },
+    "unresolved_findings": [],
+    "numeric_preservation": {
+      "protected_llm_cells": 20,
+      "protected_clinc_cpu_cells": 4,
+      "new_cpu_cells": 12,
+      "protected_table_blocks": 6,
+      "protected_figure_pdfs": 4,
+      "source_review": "integration-numeric-review.json"
+    },
+    "report_numeric": {
+      "new_accuracy_cells": 12,
+      "paired_ci_entries": 36,
+      "anli_round_entries": 12
+    },
+    "prose_semantics": {
+      "cpu_task_supervision_explicit": true,
+      "retrospective_gold_scope_per_run": true,
+      "local_mac_vs_earlier_l40s_explicit": true,
+      "no_general_cpu_incapability_claim": true,
+      "no_new_cpu_service_claim": true,
+      "same_squad_fit_for_s1_s2_explicit": true,
+      "cpu_labels_400_1600_per_task_explicit": true,
+      "cpu_44200_llm_68050_counts_correct": true,
+      "cpu36_ci_family_distinct_from_llm40": true,
+      "uncommitted_code_snapshot_source_identified": true,
+      "all16cpu_cells_retro_marked_by_group_header": true
+    },
+    "front_documents_sha256": {
+      "README.md": "ca2b478faf338370af6cfd06ec68c3195e540caad83003fbebf8c29addec9a65",
+      "README_ZH.md": "d0203697e2485d7b1e504563e94ffcab113e80c333817101635eaa259efb11ae",
+      "paper/README.md": "c69b437942ed187bbb4fc33ad8c8f824385af2e9282527ee6c09cdc9349a4bb9",
+      "reports/README.md": "59decd3eef6a3568e53a3ef011f6c747646ba799c1c8f0901432acaf4586f1cf",
+      "docs/START_HERE_ZH.md": "109c37c469a1ffb5f10f79b0794dbec255bc34904494f3bb1b9278c62bad4390",
+      "docs/PRESENTATION_ZH.md": "59c5073d46306b0467da17b0b3c04a60e91fa2607afbb24d21811c66588288ff",
+      "reports/cpu-matrix-2026-11-11/RESULTS_ZH.md": "7e96cd8055391b2c805c86d47c0bc61a2ee14680edced76039c5a29da4a2b231",
+      "reports/cpu-matrix-2026-11-11/audit/README.md": "e38875a3a136eab2cccd4bccb2f6ea53aa846123a29df07f621e71959b7b3061"
+    },
+    "relative_links_checked": 121,
+    "broken_relative_links": [],
+    "root_wording_corrections_sha256": "34383e578f64f013ef91f428965ca72496937c17fa7ee86f2e0efbf75556a3df"
+  },
+  "last_layout_only_change": {
+    "before_source_sha256": "e8848e6f0cd52afc2bcb440bf1bb370a4f5fd9073299e949e52c0948c80071cc",
+    "after_source_sha256": "a2b447a97e78ebd06aa88c30beacbb3b3944aa3b9f37ab86671c8791836cc03e",
+    "change": "Keep the unchanged final pinned-model-revisions paragraph in one unbreakable minipage to avoid a lone continuation line below Table10 on page15. No words, numbers, table blocks or figures changed."
+  },
+  "tests": {
+    "relevant_tests": "139 passed",
+    "new_tests": 101,
+    "mutation_tests": "41 isolated mutants caught at intended assertion",
+    "full_repository_initial": {
+      "passed": 587,
+      "failed": 1,
+      "skipped": 14,
+      "subtests_passed": 64,
+      "failure": "tests/test_recover_node_runtime.py::test_rehearsal_plan_execute_verify_end_to_end",
+      "reason": "Without Python -B, importing a helper inside the artificial temporary clone creates an ignored __pycache__ file, violating the rehearsal clean-tree assertion."
+    },
+    "targeted_rerun": {
+      "command": ".venv-lab/bin/python -B -m pytest -q -p no:cacheprovider tests/test_recover_node_runtime.py::test_rehearsal_plan_execute_verify_end_to_end",
+      "result": "1 passed",
+      "frozen_old_code_changed": false
+    },
+    "interpretation": "New code tests pass; the one old regression failure is resolved under the prior documented no-bytecode test invocation. No claim that the original full-suite invocation passed. No further broad rerun performed after this targeted check passed."
+  },
+  "final_files_sha256": {
+    "README.md": "ca2b478faf338370af6cfd06ec68c3195e540caad83003fbebf8c29addec9a65",
+    "README_ZH.md": "d0203697e2485d7b1e504563e94ffcab113e80c333817101635eaa259efb11ae",
+    "docs/CURRENT_STATE.md": "0635ae0c08358aae900c3fc871efefcbe7771702bd69477c5b4617a7c557a72b",
+    "docs/EXPERIMENT_LOG.md": "06d927e256a42823127087c23f8a51fb4052c50cc5ff49b4da77e4ee64de5d3f",
+    "docs/ARTIFACTS_ZH.md": "21362b55cb5815d9909f489bdd4cb298a7853823f791126cc1e4cce6752ff914",
+    "docs/START_HERE_ZH.md": "109c37c469a1ffb5f10f79b0794dbec255bc34904494f3bb1b9278c62bad4390",
+    "docs/PRESENTATION_ZH.md": "59c5073d46306b0467da17b0b3c04a60e91fa2607afbb24d21811c66588288ff",
+    "paper/main.tex": "a2b447a97e78ebd06aa88c30beacbb3b3944aa3b9f37ab86671c8791836cc03e",
+    "paper/main.pdf": "d2fd7d6cb12472eb8fe794d410f3a069127254d94f47931c20d61442e0f488eb",
+    "paper/README.md": "c477951931ac0652123f3c02079556c148a5c44d450e0edfbadb9b421ba5d0e4",
+    "records/BUNDLE_INDEX.json": "524ce61feecdd57a7cacdb1afe5ff000fabe6e19c3f6151a544c911d2b39f7c2",
+    "reports/README.md": "59decd3eef6a3568e53a3ef011f6c747646ba799c1c8f0901432acaf4586f1cf",
+    "reports/cpu-matrix-2026-11-11/RESULTS_ZH.md": "7e96cd8055391b2c805c86d47c0bc61a2ee14680edced76039c5a29da4a2b231",
+    "reports/cpu-matrix-2026-11-11/AUDIT_MANIFEST.json": "54ab25ba03e9c4143ffaf6caafda4992b22a1f1095100018f56a170c16ac2534",
+    "reports/cpu-matrix-2026-11-11/audit/README.md": "e38875a3a136eab2cccd4bccb2f6ea53aa846123a29df07f621e71959b7b3061"
+  },
+  "limitations": [
+    "Retrospective evaluation on previously viewed test sets; each task has its own supervised CPU classifiers.",
+    "No new CPU serving measurement; these fixed probes do not establish the capability of all CPU models.",
+    "36 paired intervals are descriptive and not multiplicity-adjusted.",
+    "Scientific acceptance and report retain both process-bookkeeping corrections; original experiment receipts were not rewritten."
+  ],
+  "repository_actions": {
+    "committed": false,
+    "pushed": false
+  },
+  "local_validation_directory": ".validation/cpu-matrix-2026-11-11",
+  "baseline_preservation": {
+    "status": "PASS",
+    "baseline_files": 424,
+    "unchanged_files": 412,
+    "allowed_changes": [
+      "README.md",
+      "README_ZH.md",
+      "docs/ARTIFACTS_ZH.md",
+      "docs/CURRENT_STATE.md",
+      "docs/EXPERIMENT_LOG.md",
+      "docs/PRESENTATION_ZH.md",
+      "docs/START_HERE_ZH.md",
+      "paper/README.md",
+      "paper/main.pdf",
+      "paper/main.tex",
+      "records/BUNDLE_INDEX.json",
+      "reports/README.md"
+    ],
+    "unexpected_changes": [],
+    "prior_bundle_index_entries_unchanged": 26
+  },
+  "final_artifact_check": {
+    "status": "PASS",
+    "final_file_hashes": 15,
+    "report_member_hashes": 13,
+    "relative_links_checked": 217,
+    "broken_links": [],
+    "published_pdf_matches_build": true
+  }
+}

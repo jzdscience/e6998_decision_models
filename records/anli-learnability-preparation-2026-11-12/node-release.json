@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-12",
+  "status": "PUSHED_REMOTE_REF_VERIFIED_NODE_EXECUTION_PENDING",
+  "branch": "anli-learnability-preflight-2026-11-12",
+  "commit": "ced73ff0ae3d62f300cb99c84dba3439f7ea01d4",
+  "commit_url": "https://github.com/jzdscience/e6998_llm_genai_decision_study/commit/ced73ff0ae3d62f300cb99c84dba3439f7ea01d4",
+  "source_worktree": "/Users/zhanj289/Desktop/COMS6998/decision_study_repo/.validation/anli-routing-phase1-2026-11-12/node-release",
+  "release_worktree_clean": true,
+  "remote_sha_verified": "ced73ff0ae3d62f300cb99c84dba3439f7ea01d4",
+  "files": [
+    "configs/anli_learnability_protocol.json",
+    "decision_study/learnability_profile/__init__.py",
+    "decision_study/learnability_profile/__main__.py",
+    "decision_study/learnability_profile/ownership.py",
+    "decision_study/learnability_profile/study.py",
+    "docs/ANLI_LEARNABILITY_PROTOCOL_ZH.md",
+    "docs/CURRENT_STATE.md",
+    "docs/EXPERIMENT_LOG.md",
+    "docs/README.md",
+    "docs/RUN_ANLI_LEARNABILITY_ZH.md",
+    "records/anli-exposure-inventory-2026-11-12.json",
+    "records/anli-learnability-preparation-2026-11-12/claude-protocol-discussion.md",
+    "records/anli-learnability-preparation-2026-11-12/input-audit.json",
+    "records/anli-learnability-preparation-2026-11-12/software-acceptance.json",
+    "scripts/audit_anli_exposure.py",
+    "scripts/run_learnability_profile.sh",
+    "tests/test_anli_exposure_audit.py",
+    "tests/test_learnability_profile.py"
+  ],
+  "tests": {
+    "passed": 53,
+    "skipped": 2,
+    "skips": "Native Linux process tests; production command requires CPU ownership gate before GPU"
+  },
+  "node_output": "/home/zhanj289/e6998/decision-study/results/aux-anli-learnability-profile-v1",
+  "formal_training_started": false,
+  "gpu_executed_locally": false,
+  "main_worktree_preserved": true
+}

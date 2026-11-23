@@ -1,0 +1,278 @@
+{
+  "status": "PASS",
+  "reviewed_at": "2026-11-12T05:16:34.046969+00:00",
+  "bundle_sha256": "689c0b68f5cb4fa094568ece96aea064e32de58aa8b78eea469db17a7e6875a2",
+  "source_commit": "4b4e38ab9c040fe7eb02ae5075e87c595399d980",
+  "assertions": 64518,
+  "members": 1061,
+  "manifest_entries": 1060,
+  "prior_preflight_and_input_files_unchanged": 104,
+  "formal_cells": {
+    "startlux9b-clinc": {
+      "count": 600,
+      "first_row": "2026-11-12T03:58:51.799858+00:00",
+      "last_row": "2026-11-12T03:59:20.988572+00:00",
+      "attempts": 1,
+      "accepted_at": "2026-11-12T03:59:21.052647+00:00",
+      "complete_at": "2026-11-12T04:03:05.986724+00:00",
+      "deployment": "startlux9b-1794455730176716514",
+      "sampling_seconds": 29.246455021202564
+    },
+    "startlux9b-squad2": {
+      "count": 4000,
+      "first_row": "2026-11-12T03:59:29.399061+00:00",
+      "last_row": "2026-11-12T04:03:03.754054+00:00",
+      "attempts": 1,
+      "accepted_at": "2026-11-12T04:03:03.845774+00:00",
+      "complete_at": "2026-11-12T04:03:07.668975+00:00",
+      "deployment": "startlux9b-1794455730176716514",
+      "sampling_seconds": 214.4124631676823
+    },
+    "qwen9b-clinc": {
+      "count": 600,
+      "first_row": "2026-11-12T04:05:51.972723+00:00",
+      "last_row": "2026-11-12T04:09:11.498489+00:00",
+      "attempts": 1,
+      "accepted_at": "2026-11-12T04:09:11.572206+00:00",
+      "complete_at": "2026-11-12T04:28:29.994821+00:00",
+      "deployment": "qwen9b-1794456188731796702",
+      "sampling_seconds": 199.85031461715698
+    },
+    "qwen9b-squad2": {
+      "count": 4000,
+      "first_row": "2026-11-12T04:09:49.477346+00:00",
+      "last_row": "2026-11-12T04:28:28.298740+00:00",
+      "attempts": 1,
+      "accepted_at": "2026-11-12T04:28:28.355708+00:00",
+      "complete_at": "2026-11-12T04:28:31.700803+00:00",
+      "deployment": "qwen9b-1794456188731796702",
+      "sampling_seconds": 1119.0395542290062
+    },
+    "kev4b-squad2": {
+      "count": 4000,
+      "first_row": "2026-11-12T04:30:10.973690+00:00",
+      "last_row": "2026-11-12T04:32:40.540039+00:00",
+      "attempts": 1,
+      "accepted_at": "2026-11-12T04:32:40.585287+00:00",
+      "complete_at": "2026-11-12T04:34:43.629041+00:00",
+      "deployment": "kev4b-1794457712794083888",
+      "sampling_seconds": 149.745681963861
+    },
+    "kev4b-anli": {
+      "count": 3200,
+      "first_row": "2026-11-12T04:32:49.364874+00:00",
+      "last_row": "2026-11-12T04:34:41.870834+00:00",
+      "attempts": 1,
+      "accepted_at": "2026-11-12T04:34:41.937317+00:00",
+      "complete_at": "2026-11-12T04:34:45.575659+00:00",
+      "deployment": "kev4b-1794457712794083888",
+      "sampling_seconds": 112.54811618477106
+    },
+    "startlux9b-squad1": {
+      "count": 2000,
+      "first_row": "2026-11-12T04:36:40.468580+00:00",
+      "last_row": "2026-11-12T04:38:20.966013+00:00",
+      "attempts": 1,
+      "accepted_at": "2026-11-12T04:38:21.038739+00:00",
+      "complete_at": "2026-11-12T04:38:22.711402+00:00",
+      "deployment": "startlux9b-1794458086499335993",
+      "sampling_seconds": 100.55438304506242
+    },
+    "qwen9b-squad1": {
+      "count": 2000,
+      "first_row": "2026-11-12T04:40:25.768566+00:00",
+      "last_row": "2026-11-12T04:49:45.244769+00:00",
+      "attempts": 1,
+      "accepted_at": "2026-11-12T04:49:45.321280+00:00",
+      "complete_at": "2026-11-12T04:49:46.954510+00:00",
+      "deployment": "qwen9b-1794458303464023934",
+      "sampling_seconds": 559.6906940694898
+    }
+  },
+  "formal_deployments": {
+    "kev4b-1794457712794083888": {
+      "role": "kev4b",
+      "cells": [
+        "kev4b-squad2",
+        "kev4b-anli"
+      ],
+      "started_at": "2026-11-12T04:28:33.230716+00:00",
+      "ready_at": "2026-11-12T04:29:58.941511+00:00",
+      "stopped_at": "2026-11-12T04:34:42.563714+00:00",
+      "gpu_after_start_mib": 18574.0,
+      "engine_log": {
+        "kev": {
+          "failure_mentions": {},
+          "preemption_mentions": 0
+        }
+      },
+      "shutdown_error_notes": []
+    },
+    "qwen9b-1794456188731796702": {
+      "role": "qwen9b",
+      "cells": [
+        "qwen9b-clinc",
+        "qwen9b-squad2"
+      ],
+      "started_at": "2026-11-12T04:03:08.817753+00:00",
+      "ready_at": "2026-11-12T04:05:04.844714+00:00",
+      "stopped_at": "2026-11-12T04:28:29.386187+00:00",
+      "gpu_after_start_mib": 35976.0,
+      "engine_log": {
+        "qwen-engine": {
+          "available_kv_cache_gib": [
+            17.54
+          ],
+          "failure_mentions": {},
+          "kv_cache_tokens": [
+            469099.0
+          ],
+          "max_concurrency": [
+            57.26
+          ],
+          "model_loading_gib": [
+            16.8
+          ],
+          "preemption_mentions": 0
+        }
+      },
+      "shutdown_error_notes": [
+        {
+          "file": "runtime-controls/qwen9b/runtime/logs/qwen-engine-1794456208776581177.log",
+          "errors_after_shutdown": 8,
+          "first_error_local": "11-11 20:28:28",
+          "last_attempt_accepted_epoch": 1794457708.3557286
+        }
+      ]
+    },
+    "qwen9b-1794458303464023934": {
+      "role": "qwen9b",
+      "cells": [
+        "qwen9b-squad1"
+      ],
+      "started_at": "2026-11-12T04:38:23.568393+00:00",
+      "ready_at": "2026-11-12T04:39:47.583255+00:00",
+      "stopped_at": "2026-11-12T04:49:46.177496+00:00",
+      "gpu_after_start_mib": 35976.0,
+      "engine_log": {
+        "qwen-engine": {
+          "available_kv_cache_gib": [
+            17.54
+          ],
+          "failure_mentions": {},
+          "kv_cache_tokens": [
+            469099.0
+          ],
+          "max_concurrency": [
+            57.26
+          ],
+          "model_loading_gib": [
+            16.8
+          ],
+          "preemption_mentions": 0
+        }
+      },
+      "shutdown_error_notes": []
+    },
+    "startlux9b-1794455730176716514": {
+      "role": "startlux9b",
+      "cells": [
+        "startlux9b-clinc",
+        "startlux9b-squad2"
+      ],
+      "started_at": "2026-11-12T03:55:30.250870+00:00",
+      "ready_at": "2026-11-12T03:58:42.650748+00:00",
+      "stopped_at": "2026-11-12T04:03:05.293583+00:00",
+      "gpu_after_start_mib": 36110.0,
+      "engine_log": {
+        "startlux": {
+          "failure_mentions": {},
+          "preemption_mentions": 0
+        },
+        "startlux-engine": {
+          "available_kv_cache_gib": [
+            17.54
+          ],
+          "failure_mentions": {},
+          "kv_cache_tokens": [
+            469099.0
+          ],
+          "max_concurrency": [
+            57.26
+          ],
+          "model_loading_gib": [
+            16.8
+          ],
+          "preemption_mentions": 0
+        }
+      },
+      "shutdown_error_notes": [
+        {
+          "file": "runtime-controls/startlux9b/runtime/logs/startlux-engine-1794455768540316972.log",
+          "errors_after_shutdown": 8,
+          "first_error_local": "11-11 20:03:04",
+          "last_attempt_accepted_epoch": 1794456183.845787
+        }
+      ]
+    },
+    "startlux9b-1794458086499335993": {
+      "role": "startlux9b",
+      "cells": [
+        "startlux9b-squad1"
+      ],
+      "started_at": "2026-11-12T04:34:46.621059+00:00",
+      "ready_at": "2026-11-12T04:36:32.322906+00:00",
+      "stopped_at": "2026-11-12T04:38:21.929930+00:00",
+      "gpu_after_start_mib": 36110.0,
+      "engine_log": {
+        "startlux": {
+          "failure_mentions": {},
+          "preemption_mentions": 0
+        },
+        "startlux-engine": {
+          "available_kv_cache_gib": [
+            17.54
+          ],
+          "failure_mentions": {},
+          "kv_cache_tokens": [
+            469099.0
+          ],
+          "max_concurrency": [
+            57.26
+          ],
+          "model_loading_gib": [
+            16.8
+          ],
+          "preemption_mentions": 0
+        }
+      },
+      "shutdown_error_notes": [
+        {
+          "file": "runtime-controls/startlux9b/runtime/logs/startlux-engine-1794458100254590543.log",
+          "errors_after_shutdown": 8,
+          "first_error_local": "11-11 20:38:21",
+          "last_attempt_accepted_epoch": 1794458301.03876
+        }
+      ]
+    }
+  },
+  "formal_predictions": 20400,
+  "attempt_count_distribution": {
+    "1": 20400
+  },
+  "allocation": {
+    "hostname": "sc1ns056is14",
+    "slurm_job_id": "2667194"
+  },
+  "freeze_at": "2026-11-12T04:49:55.521228+00:00",
+  "evaluation_access_at": "2026-11-12T04:50:12.157164+00:00",
+  "evaluation_at": "2026-11-12T04:50:15.155626+00:00",
+  "export_at": "2026-11-12T04:50:15.216022+00:00",
+  "retained_error_at": "2026-11-11T08:13:40.150597+00:00",
+  "qualification": [
+    "Evidence receipts and recorded execution times support the freeze-before-evaluation sequence; this is not OS-level proof of all files ever accessed.",
+    "EngineDeadError in three formal vLLM logs appears during shutdown after all requests accepted; later stop receipts show empty GPU.",
+    "StartLux frontend health prefix_cache=true conflicts with engine flags/logs/effective runtime false; engine configuration is used.",
+    "Serial accuracy collection is not a capacity or SLO benchmark."
+  ]
+}

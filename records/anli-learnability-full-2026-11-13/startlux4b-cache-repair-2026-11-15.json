@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-15",
+  "status": "REPAIR_INSTRUCTIONS_VALIDATED_NODE_EXECUTION_PENDING",
+  "source_commit": "c3c8b657285225225b4c81a177f1430ade3f7155",
+  "cause": "Earlier direct-matrix recovery intentionally omitted StartLux-4B weights; metadata retained.",
+  "node_evidence": "User-pasted read-only check: pinned StartLux4B directory absent; both 9B directories/configs/four shards present. Not full 9B content verification.",
+  "snapshot_revision": "416088f77cfce09633906a3675c7cd2e5dabcf10",
+  "command_sha256": "2b97f36751084fc044aa5cf8055561b17790546da66775bf96b3c66831da090c",
+  "local_validation": {
+    "bash_syntax": "PASS",
+    "inline_python_syntax": "PASS",
+    "frozen_helpers_match_published_commit": "PASS",
+    "independent_synthetic_review": {
+      "ordinary_blob": "ACCEPTED",
+      "two_hop_shared_blob": "ACCEPTED",
+      "corrupt_payload": "REJECTED",
+      "missing_index_shard": "REJECTED"
+    }
+  },
+  "remote_download_or_gpu_performed": false,
+  "scope": "Documentation and command validation; exact cache restoration, no source or historical metadata changes."
+}

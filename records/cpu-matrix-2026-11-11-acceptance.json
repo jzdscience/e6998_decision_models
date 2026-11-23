@@ -1,0 +1,748 @@
+{
+  "record": "cpu-matrix-2026-11-11",
+  "status": "COMPLETE_INDEPENDENTLY_VERIFIED_AND_RESCORED",
+  "accepted_at_utc": "2026-11-12T07:44:58.441988+00:00",
+  "bundle": {
+    "archive": "records/bundles/cpu-matrix-formal-20261112-89bf19f06b31.zip",
+    "sha256": "89bf19f06b31545246650467ce65acd1c3428364ae6a6e7f440d89739ce17d9a",
+    "bytes": 54211276,
+    "members": 113
+  },
+  "protocol_sha256": "5cec1a95ab196356ce3f4f280a55d01a0a0ddcc675dd4cf83700c4b331a5fe04",
+  "freeze_hash": "cc23a5f023afbeb08b66e84afcebe43a2822fd59873c158ad66be66c8b338bb5",
+  "freeze_file_sha256": "9259708f4b97718d443b5fa678428c1a855586217e7a2287f95b725d43f032db",
+  "evaluation_hash": "f250d72f9d28bb2080c7c7a263495ce53684eb14d1b9569e264dc0d5e5e93366",
+  "source_commit": "5db9d5650c82667390e950126972a644bccf72bf",
+  "experiment_files_committed": false,
+  "exact_source_snapshot": "22 hash-verified code/ files included in bundle; Git commit alone does not reproduce uncommitted new implementation",
+  "verification": {
+    "safe_unique_zip_members": 113,
+    "manifest_members": 112,
+    "full_crc": "PASS",
+    "source_files": 22,
+    "frozen_files": 84,
+    "independent_input_checks": 25287,
+    "independent_prediction_probability_replay": 36800,
+    "max_probability_difference": 3.3306690738754696e-16,
+    "accuracy_macro_f1_confusion_cells": 12,
+    "anli_per_round_conditions": 4,
+    "llm_reference_cells": 6,
+    "paired_cluster_intervals": 36,
+    "negative_correct_count": "REJECTED_AT_INTENDED_NUMERIC_COMPARISON",
+    "negative_ci_bound": "REJECTED_AT_INTENDED_NUMERIC_COMPARISON",
+    "relevant_new_and_legacy_encoder_tests": 139,
+    "isolated_mutants_caught": 41
+  },
+  "run": {
+    "device": "local Mac arm64 CPU, ONNX CPUExecutionProvider, one thread",
+    "environment": {
+      "implementation": "CPython",
+      "machine": "arm64",
+      "packages": {
+        "certifi": "2026.10.23",
+        "charset-normalizer": "3.5.2",
+        "cloudpickle": "3.1.2",
+        "filelock": "4.2.9",
+        "flatbuffers": "25.12.19",
+        "fsspec": "2026.9.0",
+        "hf-xet": "1.8.0",
+        "huggingface-hub": "0.36.0",
+        "idna": "3.20",
+        "joblib": "1.6.0",
+        "narwhals": "2.28.0",
+        "numpy": "2.3.5",
+        "onnxruntime": "1.31.1",
+        "packaging": "26.3",
+        "protobuf": "7.36.2",
+        "pyyaml": "6.0.3",
+        "requests": "2.34.2",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.16.3",
+        "threadpoolctl": "3.7.0",
+        "tokenizers": "0.23.3",
+        "tqdm": "4.70.1",
+        "typing-extensions": "4.16.0",
+        "urllib3": "2.8.0"
+      },
+      "python": "3.13.3",
+      "system": "Darwin"
+    },
+    "fits": 8,
+    "new_cells": 12,
+    "new_predictions": 36800,
+    "freeze_at_utc": "2026-11-12T07:36:37.248042+00:00",
+    "evaluation_access_at_utc": "2026-11-12T07:38:50.664857+00:00",
+    "evaluation_at_utc": "2026-11-12T07:38:51.173002+00:00",
+    "feature_encode_seconds": 67.78305070893839,
+    "fit_stage_seconds": 3.4004347500158474,
+    "timing_scope": "batch preparation timings only, not service latency or throughput measurements",
+    "training_pool": "SQuAD prior calibration+validation (fitting-only)2000; ANLI prior calibration1800; selected nested400/1600 per task",
+    "training_evaluation_group_and_input_overlap": 0,
+    "same_squad_fit_for_s1_and_s2": true,
+    "unique_encoded_fields": 20736,
+    "chunks": 21083,
+    "discarded_tokens": 0
+  },
+  "cells": {
+    "tfidf400-squad1": {
+      "recipe": "tfidf400",
+      "family": "tfidf",
+      "budget": 400,
+      "dataset": "squad1",
+      "fit": "squad-tfidf400",
+      "n": 2000,
+      "correct": 1058,
+      "accuracy": 0.529,
+      "failures": 0,
+      "macro_f1": 0.523016721757729,
+      "per_label": {
+        "answerable": {
+          "support": 1000,
+          "predicted": 1224,
+          "precision": 0.5236928104575164,
+          "recall": 0.641,
+          "f1": 0.5764388489208633
+        },
+        "unanswerable": {
+          "support": 1000,
+          "predicted": 776,
+          "precision": 0.5373711340206185,
+          "recall": 0.417,
+          "f1": 0.46959459459459457
+        }
+      },
+      "confusion_label_order": [
+        "answerable",
+        "unanswerable"
+      ],
+      "confusion_matrix": [
+        [
+          641,
+          359
+        ],
+        [
+          583,
+          417
+        ]
+      ]
+    },
+    "tfidf1600-squad1": {
+      "recipe": "tfidf1600",
+      "family": "tfidf",
+      "budget": 1600,
+      "dataset": "squad1",
+      "fit": "squad-tfidf1600",
+      "n": 2000,
+      "correct": 1053,
+      "accuracy": 0.5265,
+      "failures": 0,
+      "macro_f1": 0.5264998816249704,
+      "per_label": {
+        "answerable": {
+          "support": 1000,
+          "predicted": 1001,
+          "precision": 0.5264735264735265,
+          "recall": 0.527,
+          "f1": 0.526736631684158
+        },
+        "unanswerable": {
+          "support": 1000,
+          "predicted": 999,
+          "precision": 0.5265265265265265,
+          "recall": 0.526,
+          "f1": 0.5262631315657829
+        }
+      },
+      "confusion_label_order": [
+        "answerable",
+        "unanswerable"
+      ],
+      "confusion_matrix": [
+        [
+          527,
+          473
+        ],
+        [
+          474,
+          526
+        ]
+      ]
+    },
+    "minilm400-squad1": {
+      "recipe": "minilm400",
+      "family": "minilm",
+      "budget": 400,
+      "dataset": "squad1",
+      "fit": "squad-minilm400",
+      "n": 2000,
+      "correct": 1110,
+      "accuracy": 0.555,
+      "failures": 0,
+      "macro_f1": 0.5547644704048442,
+      "per_label": {
+        "answerable": {
+          "support": 1000,
+          "predicted": 1046,
+          "precision": 0.5525812619502868,
+          "recall": 0.578,
+          "f1": 0.5650048875855328
+        },
+        "unanswerable": {
+          "support": 1000,
+          "predicted": 954,
+          "precision": 0.5576519916142557,
+          "recall": 0.532,
+          "f1": 0.5445240532241555
+        }
+      },
+      "confusion_label_order": [
+        "answerable",
+        "unanswerable"
+      ],
+      "confusion_matrix": [
+        [
+          578,
+          422
+        ],
+        [
+          468,
+          532
+        ]
+      ]
+    },
+    "minilm1600-squad1": {
+      "recipe": "minilm1600",
+      "family": "minilm",
+      "budget": 1600,
+      "dataset": "squad1",
+      "fit": "squad-minilm1600",
+      "n": 2000,
+      "correct": 1137,
+      "accuracy": 0.5685,
+      "failures": 0,
+      "macro_f1": 0.5683824921334832,
+      "per_label": {
+        "answerable": {
+          "support": 1000,
+          "predicted": 967,
+          "precision": 0.5708376421923474,
+          "recall": 0.552,
+          "f1": 0.5612608032536858
+        },
+        "unanswerable": {
+          "support": 1000,
+          "predicted": 1033,
+          "precision": 0.5663117134559535,
+          "recall": 0.585,
+          "f1": 0.5755041810132808
+        }
+      },
+      "confusion_label_order": [
+        "answerable",
+        "unanswerable"
+      ],
+      "confusion_matrix": [
+        [
+          552,
+          448
+        ],
+        [
+          415,
+          585
+        ]
+      ]
+    },
+    "tfidf400-squad2": {
+      "recipe": "tfidf400",
+      "family": "tfidf",
+      "budget": 400,
+      "dataset": "squad2",
+      "fit": "squad-tfidf400",
+      "n": 4000,
+      "correct": 2166,
+      "accuracy": 0.5415,
+      "failures": 0,
+      "macro_f1": 0.5369153461557787,
+      "per_label": {
+        "answerable": {
+          "support": 2000,
+          "predicted": 2398,
+          "precision": 0.5346121768140116,
+          "recall": 0.641,
+          "f1": 0.5829922692132787
+        },
+        "unanswerable": {
+          "support": 2000,
+          "predicted": 1602,
+          "precision": 0.5518102372034956,
+          "recall": 0.442,
+          "f1": 0.49083842309827874
+        }
+      },
+      "confusion_label_order": [
+        "answerable",
+        "unanswerable"
+      ],
+      "confusion_matrix": [
+        [
+          1282,
+          718
+        ],
+        [
+          1116,
+          884
+        ]
+      ]
+    },
+    "tfidf1600-squad2": {
+      "recipe": "tfidf1600",
+      "family": "tfidf",
+      "budget": 1600,
+      "dataset": "squad2",
+      "fit": "squad-tfidf1600",
+      "n": 4000,
+      "correct": 2296,
+      "accuracy": 0.574,
+      "failures": 0,
+      "macro_f1": 0.5736414324446859,
+      "per_label": {
+        "answerable": {
+          "support": 2000,
+          "predicted": 2116,
+          "precision": 0.5699432892249527,
+          "recall": 0.603,
+          "f1": 0.5860058309037901
+        },
+        "unanswerable": {
+          "support": 2000,
+          "predicted": 1884,
+          "precision": 0.578556263269639,
+          "recall": 0.545,
+          "f1": 0.5612770339855818
+        }
+      },
+      "confusion_label_order": [
+        "answerable",
+        "unanswerable"
+      ],
+      "confusion_matrix": [
+        [
+          1206,
+          794
+        ],
+        [
+          910,
+          1090
+        ]
+      ]
+    },
+    "minilm400-squad2": {
+      "recipe": "minilm400",
+      "family": "minilm",
+      "budget": 400,
+      "dataset": "squad2",
+      "fit": "squad-minilm400",
+      "n": 4000,
+      "correct": 2084,
+      "accuracy": 0.521,
+      "failures": 0,
+      "macro_f1": 0.5190912732635832,
+      "per_label": {
+        "answerable": {
+          "support": 2000,
+          "predicted": 2252,
+          "precision": 0.5186500888099467,
+          "recall": 0.584,
+          "f1": 0.5493885230479775
+        },
+        "unanswerable": {
+          "support": 2000,
+          "predicted": 1748,
+          "precision": 0.5240274599542334,
+          "recall": 0.458,
+          "f1": 0.4887940234791889
+        }
+      },
+      "confusion_label_order": [
+        "answerable",
+        "unanswerable"
+      ],
+      "confusion_matrix": [
+        [
+          1168,
+          832
+        ],
+        [
+          1084,
+          916
+        ]
+      ]
+    },
+    "minilm1600-squad2": {
+      "recipe": "minilm1600",
+      "family": "minilm",
+      "budget": 1600,
+      "dataset": "squad2",
+      "fit": "squad-minilm1600",
+      "n": 4000,
+      "correct": 2362,
+      "accuracy": 0.5905,
+      "failures": 0,
+      "macro_f1": 0.5895144241323418,
+      "per_label": {
+        "answerable": {
+          "support": 2000,
+          "predicted": 2196,
+          "precision": 0.5824225865209471,
+          "recall": 0.6395,
+          "f1": 0.6096282173498571
+        },
+        "unanswerable": {
+          "support": 2000,
+          "predicted": 1804,
+          "precision": 0.6003325942350333,
+          "recall": 0.5415,
+          "f1": 0.5694006309148265
+        }
+      },
+      "confusion_label_order": [
+        "answerable",
+        "unanswerable"
+      ],
+      "confusion_matrix": [
+        [
+          1279,
+          721
+        ],
+        [
+          917,
+          1083
+        ]
+      ]
+    },
+    "tfidf400-anli": {
+      "recipe": "tfidf400",
+      "family": "tfidf",
+      "budget": 400,
+      "dataset": "anli",
+      "fit": "anli-tfidf400",
+      "n": 3200,
+      "correct": 1096,
+      "accuracy": 0.3425,
+      "failures": 0,
+      "macro_f1": 0.3397123553143387,
+      "per_label": {
+        "entailment": {
+          "support": 1070,
+          "predicted": 1266,
+          "precision": 0.3341232227488152,
+          "recall": 0.39532710280373834,
+          "f1": 0.3621575342465753
+        },
+        "neutral": {
+          "support": 1068,
+          "predicted": 1120,
+          "precision": 0.35535714285714287,
+          "recall": 0.37265917602996257,
+          "f1": 0.36380255941499084
+        },
+        "contradiction": {
+          "support": 1062,
+          "predicted": 814,
+          "precision": 0.33783783783783783,
+          "recall": 0.2589453860640301,
+          "f1": 0.2931769722814499
+        }
+      },
+      "confusion_label_order": [
+        "entailment",
+        "neutral",
+        "contradiction"
+      ],
+      "confusion_matrix": [
+        [
+          423,
+          369,
+          278
+        ],
+        [
+          409,
+          398,
+          261
+        ],
+        [
+          434,
+          353,
+          275
+        ]
+      ],
+      "per_round": {
+        "R1": {
+          "n": 1000,
+          "correct": 377,
+          "accuracy": 0.377
+        },
+        "R2": {
+          "n": 1000,
+          "correct": 345,
+          "accuracy": 0.345
+        },
+        "R3": {
+          "n": 1200,
+          "correct": 374,
+          "accuracy": 0.31166666666666665
+        }
+      }
+    },
+    "tfidf1600-anli": {
+      "recipe": "tfidf1600",
+      "family": "tfidf",
+      "budget": 1600,
+      "dataset": "anli",
+      "fit": "anli-tfidf1600",
+      "n": 3200,
+      "correct": 1152,
+      "accuracy": 0.36,
+      "failures": 0,
+      "macro_f1": 0.3598666443339273,
+      "per_label": {
+        "entailment": {
+          "support": 1070,
+          "predicted": 1169,
+          "precision": 0.35072711719418304,
+          "recall": 0.38317757009345793,
+          "f1": 0.36623492630638677
+        },
+        "neutral": {
+          "support": 1068,
+          "predicted": 1001,
+          "precision": 0.3756243756243756,
+          "recall": 0.352059925093633,
+          "f1": 0.36346060898985016
+        },
+        "contradiction": {
+          "support": 1062,
+          "predicted": 1030,
+          "precision": 0.3553398058252427,
+          "recall": 0.3446327683615819,
+          "f1": 0.34990439770554493
+        }
+      },
+      "confusion_label_order": [
+        "entailment",
+        "neutral",
+        "contradiction"
+      ],
+      "confusion_matrix": [
+        [
+          410,
+          319,
+          341
+        ],
+        [
+          369,
+          376,
+          323
+        ],
+        [
+          390,
+          306,
+          366
+        ]
+      ],
+      "per_round": {
+        "R1": {
+          "n": 1000,
+          "correct": 376,
+          "accuracy": 0.376
+        },
+        "R2": {
+          "n": 1000,
+          "correct": 363,
+          "accuracy": 0.363
+        },
+        "R3": {
+          "n": 1200,
+          "correct": 413,
+          "accuracy": 0.3441666666666667
+        }
+      }
+    },
+    "minilm400-anli": {
+      "recipe": "minilm400",
+      "family": "minilm",
+      "budget": 400,
+      "dataset": "anli",
+      "fit": "anli-minilm400",
+      "n": 3200,
+      "correct": 1122,
+      "accuracy": 0.350625,
+      "failures": 0,
+      "macro_f1": 0.3506129778420022,
+      "per_label": {
+        "entailment": {
+          "support": 1070,
+          "predicted": 1128,
+          "precision": 0.3324468085106383,
+          "recall": 0.35046728971962615,
+          "f1": 0.34121929026387626
+        },
+        "neutral": {
+          "support": 1068,
+          "predicted": 1055,
+          "precision": 0.3800947867298578,
+          "recall": 0.37546816479400746,
+          "f1": 0.37776731040979744
+        },
+        "contradiction": {
+          "support": 1062,
+          "predicted": 1017,
+          "precision": 0.34021632251720746,
+          "recall": 0.3258003766478343,
+          "f1": 0.33285233285233284
+        }
+      },
+      "confusion_label_order": [
+        "entailment",
+        "neutral",
+        "contradiction"
+      ],
+      "confusion_matrix": [
+        [
+          375,
+          351,
+          344
+        ],
+        [
+          340,
+          401,
+          327
+        ],
+        [
+          413,
+          303,
+          346
+        ]
+      ],
+      "per_round": {
+        "R1": {
+          "n": 1000,
+          "correct": 342,
+          "accuracy": 0.342
+        },
+        "R2": {
+          "n": 1000,
+          "correct": 361,
+          "accuracy": 0.361
+        },
+        "R3": {
+          "n": 1200,
+          "correct": 419,
+          "accuracy": 0.3491666666666667
+        }
+      }
+    },
+    "minilm1600-anli": {
+      "recipe": "minilm1600",
+      "family": "minilm",
+      "budget": 1600,
+      "dataset": "anli",
+      "fit": "anli-minilm1600",
+      "n": 3200,
+      "correct": 1128,
+      "accuracy": 0.3525,
+      "failures": 0,
+      "macro_f1": 0.3524773089885718,
+      "per_label": {
+        "entailment": {
+          "support": 1070,
+          "predicted": 1016,
+          "precision": 0.3454724409448819,
+          "recall": 0.3280373831775701,
+          "f1": 0.336529242569511
+        },
+        "neutral": {
+          "support": 1068,
+          "predicted": 1010,
+          "precision": 0.37722772277227723,
+          "recall": 0.35674157303370785,
+          "f1": 0.3666987487969201
+        },
+        "contradiction": {
+          "support": 1062,
+          "predicted": 1174,
+          "precision": 0.3373083475298126,
+          "recall": 0.3728813559322034,
+          "f1": 0.3542039355992844
+        }
+      },
+      "confusion_label_order": [
+        "entailment",
+        "neutral",
+        "contradiction"
+      ],
+      "confusion_matrix": [
+        [
+          351,
+          333,
+          386
+        ],
+        [
+          295,
+          381,
+          392
+        ],
+        [
+          370,
+          296,
+          396
+        ]
+      ],
+      "per_round": {
+        "R1": {
+          "n": 1000,
+          "correct": 357,
+          "accuracy": 0.357
+        },
+        "R2": {
+          "n": 1000,
+          "correct": 352,
+          "accuracy": 0.352
+        },
+        "R3": {
+          "n": 1200,
+          "correct": 419,
+          "accuracy": 0.3491666666666667
+        }
+      }
+    }
+  },
+  "report": "reports/cpu-matrix-2026-11-11/RESULTS_ZH.md",
+  "audit_support": {
+    "training_oracle": "records/audits/cpu-matrix-2026-11-11/expected-training.json",
+    "training_oracle_sha256": "f9da817a84b706f8d25c22d0aace5676947ffea159dad6887e1a9acaa668b489"
+  },
+  "evidence_sha256": {
+    "anli-per-round.csv": "1d7fd585248d8e29f64ab7ac78774390ea1a53f2efde6d0456b096dec3abe914",
+    "audit/recompute.py": "a47332d47da6070a27da59d745a3a6626eb67a8d7511852a64c6c64f044d15a2",
+    "audit/replay_parameters.py": "e134951b16ac4d1b62e81f9396a3d85ea673d4d4d755f4711a6b72dd33b8834e",
+    "comparisons.csv": "9f4b43c3f2f78be66605a6a625bfbf180cbf9a0abf2196b35726a166b029e03f",
+    "evidence/independent-metrics.json": "15b1521ec1e076f16789bb2d49932820228cf4033ef148b81406e184115251d7",
+    "evidence/input-acceptance.json": "63afb1e43e6ec1bd7fd2636bbb52156a51194a6e690d5d7cfc6d936ef74fdc67",
+    "evidence/internal-audit.json": "d53bd0c490409a4e899a622e0584711ac3c47bb19c697b380cd619f48252c68f",
+    "evidence/metrics-execution.json": "6c04d474bcfef27ca367b352304c35fa5342c5492263bdaa33bfd6783c178bb0",
+    "evidence/metrics-negative-controls.json": "8526744f9c2c7527411bb562a44209535ec3b4ea8ad170a0e4383d64b86ea491",
+    "evidence/parameter-replay.json": "908e657d5fd48a45d501311bdde106638cca28c5fb2943b93b6fcbb1d00014e1",
+    "matrix.csv": "19ee333b80b558cc1ac0b36d3a68563bad0fb414e6e15fbe7fe085b4362564d9"
+  },
+  "qualifications": [
+    "Retrospective quality-only completion on previously examined test sets; no new primary endpoint, routing or service claim.",
+    "These are fixed task-supervised frozen-feature probes, not fine-tuned encoders, cross-encoders, or all CPU classifiers.",
+    "SQuAD former validation is used for fitting only in this new protocol; no hyperparameter selection was performed.",
+    "36paired intervals are descriptive and unadjusted; conditional on fitted models, not training-sample uncertainty.",
+    "Original20LLM and4CLINC CPU values and historical reports remain unchanged.",
+    "Protocol was approved before prepare; allpredictions were frozen before this run's first gold access. A bookkeeping assertion on an approval status string failed before the shell launched the intended fit; the corrected approval record was written after fit, without changing methods, predictions or gold timing.",
+    "An optional empty-output guard was briefly added during encoding and reverted to exact reviewed bytes before fitting; the encoding process had already loaded the reviewed module. Both events are retained in the audit support, without modifying output receipts."
+  ],
+  "local_validation_directory": ".validation/cpu-matrix-2026-11-11 (ignored)"
+}

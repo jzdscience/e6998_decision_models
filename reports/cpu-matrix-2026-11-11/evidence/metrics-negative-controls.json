@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "original_bundle_sha256": "89bf19f06b31545246650467ce65acd1c3428364ae6a6e7f440d89739ce17d9a",
+  "original_bundle_unchanged": true,
+  "script_sha256": "a47332d47da6070a27da59d745a3a6626eb67a8d7511852a64c6c64f044d15a2",
+  "cases": [
+    {
+      "case": "wrong-correct",
+      "mutated_field": "cells.minilm1600-squad2.correct",
+      "change": 1,
+      "exit_code": 1,
+      "stderr": "FAIL: AuditFailure: cells.minilm1600-squad2.correct: recomputed 2362, saved 2363",
+      "mutation_archive_sha256": "36862abd635eaf68f2e981bb5525a6c33ee297cac76fb72057217eca6646eeef",
+      "numeric_mismatch_reached": true,
+      "output_report_written": false
+    },
+    {
+      "case": "wrong-ci",
+      "mutated_field": "comparisons_descriptive.squad2:minilm1600-minus-minilm400.lower",
+      "change": 0.01,
+      "exit_code": 1,
+      "stderr": "FAIL: AuditFailure: comparisons_descriptive.squad2:minilm1600-minus-minilm400.lower: recomputed 0.031784867134071366, saved 0.04178486713407137",
+      "mutation_archive_sha256": "c2de733adb0a0bb9fcdf2a2437be7d602d80ab343ddcd7d1ecb2d8180eed7196",
+      "numeric_mismatch_reached": true,
+      "output_report_written": false
+    }
+  ],
+  "method": "Isolated ZIPs change one saved numeric result and re-seal evaluation plus outer manifest, leaving approved freeze and frozen predictions byte-identical. Rejection occurs in independently recomputed numeric comparison."
+}

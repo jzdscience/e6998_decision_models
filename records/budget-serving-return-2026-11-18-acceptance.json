@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "accepted_on": "2026-11-18",
+  "status": "PASS_COMPLETE_RETURN",
+  "protocol": "anli-budget-serving-v1",
+  "source_commit": "cb817901f35401855cea7bd92cccc8551f46044d",
+  "archive": {
+    "path": "records/bundles/budget-serving-complete-20261118-a7ea868624ab.zip",
+    "sha256": "a7ea868624abb356b9dc627bd180610f7098a890199ac5f2d001edb58225f939",
+    "bytes": 96952826,
+    "zip_members": 1664,
+    "manifest_files": 1663
+  },
+  "evidence_root": "/Users/zhanj289/Desktop/COMS6998/project/solo-experiments-2026-10-30/decision-study",
+  "official_audit": {
+    "status": "PASS",
+    "freeze_sha256": "5842561d614220580f4dc68bd00da3e702e79b7fe23d18fe1026311e58ce0b7f",
+    "results_sha256": "d7c2e7df346682e629063cf5692ad95c5e057ccc3641efaab858074a58fe8efe",
+    "cells": 60,
+    "offers": 269195,
+    "frozen_files": 1647,
+    "gold_checked_against": "preserved pinned Study 4 gold bytes",
+    "current_checkout_matches_recorded_source": true,
+    "offline": true,
+    "checks": [
+      "supervision/stop receipts",
+      "native ownership receipt",
+      "plans and prerequisite hashes",
+      "token reports",
+      "deployment flags and runtime identity",
+      "warmup",
+      "trace/schedule coverage",
+      "raw responses",
+      "live gain recomputation",
+      "ledger replay",
+      "fallback journal",
+      "summaries",
+      "metrics",
+      "primary metric minimal path"
+    ],
+    "limit": "Returned evidence only; live node processes and model bytes are not re-observed by this audit"
+  },
+  "independent_audit": {
+    "status": "PASS_INDEPENDENT_SERVING_AUDIT",
+    "totals": {
+      "cells": 60,
+      "client_rejected": 36559,
+      "deadlines": 0,
+      "errors": 0,
+      "offers": 269195,
+      "unused_reservations": 0
+    },
+    "allocation": {
+      "first_deployment_start": "2026-11-17T05:56:49.793840+00:00",
+      "gpu_cards": [
+        "GPU-1eadaa49-a9ab-8592-b421-bd1a96bcf80c"
+      ],
+      "hosts": [
+        "sc1ns051is14"
+      ],
+      "jobs": [
+        "3602757"
+      ],
+      "last_deployment_stop": "2026-11-17T10:28:27.890627+00:00",
+      "session_deadline_epoch": 1794980190.4286902
+    },
+    "gates": {
+      "admission_bound": {
+        "checks": 60,
+        "failures": 0
+      },
+      "archive_identity": {
+        "checks": 1,
+        "failures": 0
+      },
+      "archive_inventory": {
+        "checks": 3,
+        "failures": 0
+      },
+      "budget_cap": {
+        "checks": 16234,
+        "failures": 0
+      },
+      "candidate_decision": {
+        "checks": 272526,
+        "failures": 0
+      },
+      "cell_receipts": {
+        "checks": 60,
+        "failures": 0
+      },
+      "engine_logs": {
+        "checks": 60,
+        "failures": 0
+      },
+      "evaluation_binding": {
+        "checks": 1,
+        "failures": 0
+      },
+      "fallback_journal": {
+        "checks": 104,
+        "failures": 0
+      },
+      "final_answer": {
+        "checks": 233191,
+        "failures": 0
+      },
+      "freeze_binding": {
+        "checks": 2,
+        "failures": 0
+      },
+      "fresh_services": {
+        "checks": 252,
+        "failures": 0
+      },
+      "frozen_policy": {
+        "checks": 1,
+        "failures": 0
+      },
+      "gold_subset": {
+        "checks": 1,
+        "failures": 0
+      },
+      "gpu_samples": {
+        "checks": 60,
+        "failures": 0
+      },
+      "ledger_replay": {
+        "checks": 302408,
+        "failures": 0
+      },
+      "ledger_routes": {
+        "checks": 65,
+        "failures": 0
+      },
+      "live_gain": {
+        "checks": 224528,
+        "failures": 0
+      },
+      "node_report_reproduced": {
+        "checks": 1,
+        "failures": 0
+      },
+      "official_metrics_reproduced": {
+        "checks": 1656,
+        "failures": 0
+      },
+      "official_paired_differences": {
+        "checks": 192,
+        "failures": 0
+      },
+      "official_summaries": {
+        "checks": 180,
+        "failures": 0
+      },
+      "preflights": {
+        "checks": 11,
+        "failures": 0
+      },
+      "random_flags": {
+        "checks": 48011,
+        "failures": 0
+      },
+      "rejections": {
+        "checks": 36559,
+        "failures": 0
+      },
+      "schedule_coverage": {
+        "checks": 180,
+        "failures": 0
+      },
+      "stage_structure": {
+        "checks": 487055,
+        "failures": 0
+      },
+      "stop_receipts": {
+        "checks": 60,
+        "failures": 0
+      },
+      "study4_binding": {
+        "checks": 1,
+        "failures": 0
+      },
+      "timing_consistency": {
+        "checks": 233191,
+        "failures": 0
+      },
+      "totals": {
+        "checks": 1,
+        "failures": 0
+      },
+      "warmup": {
+        "checks": 60,
+        "failures": 0
+      },
+      "worker_bound": {
+        "checks": 60,
+        "failures": 0
+      }
+    }
+  },
+  "root_checks": {
+    "transfer_files_verified": 9,
+    "source_files_verified": 81,
+    "formal_schedules_regenerated_exactly": 12,
+    "formal_offers": 269195,
+    "reports_reviewed": true,
+    "both_figures_visually_reviewed": true,
+    "resolved_report_issues": [
+      "MiB/GiB units",
+      "KV concurrency estimate vs max_num_seqs",
+      "Actual SLO measurements instead of aggregate compliance claim",
+      "Median and repeat-specific comparisons"
+    ]
+  },
+  "collaboration": {
+    "primary_executor": "Claude Code Opus 5.5 max",
+    "root": "Codex: archive/source checks, trusted official audit, independent schedule regeneration, critical review and acceptance",
+    "tests": "92 focused tests passed (executor run, reviewed by Root)"
+  },
+  "artifact_sha256": {
+    "reports/budget-serving-2026-11-18/summary.csv": "35be1fad26230cd65b9c04d4d3459ca051d357ec01e9e0838e4d04878c0c9bf4",
+    "reports/budget-serving-2026-11-18/paired.csv": "ede3de4e3b890692af408d45f30727d1c614a625251a77279134652980640d09",
+    "reports/budget-serving-2026-11-18/fig_capacity.pdf": "2a5ea99d2f49e4e20da133663d6881c6fc39d12577948396fba1c416f474f562",
+    "reports/budget-serving-2026-11-18/fig_capacity.png": "e2d564e59fa4dea802dde88498fe70227b4d5fba4f437add4f39a53b75cc3ea3",
+    "reports/budget-serving-2026-11-18/make_figures.py": "c0923fcf3442fe8a8584815448621371a2b4f8fe1ce09c7d7306a3840de57bb2",
+    "reports/budget-serving-2026-11-18/NODE_REPORT.md": "3792bd8f8528527f69d6102fc679403446c4398b82449b219576a5d41541b314",
+    "reports/budget-serving-2026-11-18/fig_goodput.png": "495f579e524552e4471f71d7c3b431e5a5f6600f8031fefd950906972a0c61d3",
+    "reports/budget-serving-2026-11-18/fig_goodput.pdf": "22ab29ed6733e32356affea3ac1b3552df71eaf66b29cab95e26dfbb05029aab",
+    "reports/budget-serving-2026-11-18/RESULTS_ZH.md": "7cb06dc9f02c0cda16f8cf6285b01aef9455e12826cf8a55cf1e3f383ee3dee6",
+    "reports/budget-serving-2026-11-18/cells.csv": "f05d91a7708e8a5e19919e52fa254bead4437d7b44e3e1a0e0aa96f1db188b9d",
+    "reports/budget-serving-2026-11-18/audit-receipt.json": "df167c48dd7c26fca354fa99b418e120d8d9217123c8329f1ba23e9a4854ccbc"
+  },
+  "scripts_sha256": {
+    "scripts/audit_budget_serving_return.py": "09bdd6ee7fa33d874f8830a4c9d6d9ca3ca751c1121c03720f1d65f833102748",
+    "tests/test_audit_budget_serving_return.py": "824c04672e9b869c0f6f26326f86cfc6645c78cf34e96d686c86857a79a19794"
+  },
+  "full_audit_archive": "records/audits/budget-serving-2026-11-18",
+  "limitations": [
+    "Retrospective systems study on 1737 already-viewed inputs; repeated offers do not increase independent quality sample size",
+    "Three repeats: median/min/max and paired differences, no three-run confidence interval",
+    "Different memory shares and client/service constraints are not causally separated",
+    "Returned lifecycle evidence does not re-observe current node state",
+    "Paper and demo integration of this new study remains separate from return acceptance"
+  ]
+}

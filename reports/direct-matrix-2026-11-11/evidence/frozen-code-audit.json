@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "protocol": "direct-matrix-v1",
+  "protocol_hash": "8087e2d9a5c68c4fd340f453a2170d893351efc3892c090f2252cf17956ce448",
+  "audited_at": "2026-11-12T05:15:02.066406+00:00",
+  "root": "/Users/zhanj289/Desktop/COMS6998/decision_study_repo/.validation/direct-matrix-formal-2026-11-11/bundle",
+  "source_commit": "4b4e38ab9c040fe7eb02ae5075e87c595399d980",
+  "evaluation_hash": "51c9f2956e049b46a9db8007c66155ffb8a4e126198f8b5d753da0022e204e19",
+  "freeze_hash": "92c469f00ff8efb5429288c0331c298cb6ff014c38cc77efcd218d3f059c29ae",
+  "checks": [
+    "settings: protocol hash and source file hashes equal this checkout; prepared inputs verified",
+    "runtime binding: controls and pinned accepted configurations verified offline",
+    "raw tokenizer reports and exact preflight stage inventories verified for all roles",
+    "8 completion receipts recomputed from rows, smoke, attempt acceptance and stop evidence",
+    "freeze and evaluation-access receipts bind the completions and references",
+    "all 20 cells and 40 paired intervals re-scored from the pinned gold subsets equal evaluation.json"
+  ],
+  "cells": {
+    "kev4b-clinc": {
+      "correct": 465,
+      "n": 600,
+      "failures": 0,
+      "kind": "historical_reference"
+    },
+    "startlux4b-clinc": {
+      "correct": 561,
+      "n": 600,
+      "failures": 0,
+      "kind": "historical_reference"
+    },
+    "startlux9b-clinc": {
+      "correct": 575,
+      "n": 600,
+      "failures": 0,
+      "kind": "new_retrospective"
+    },
+    "qwen4b-clinc": {
+      "correct": 528,
+      "n": 600,
+      "failures": 0,
+      "kind": "historical_reference"
+    },
+    "qwen9b-clinc": {
+      "correct": 558,
+      "n": 600,
+      "failures": 0,
+      "kind": "new_retrospective"
+    },
+    "kev4b-squad1": {
+      "correct": 1627,
+      "n": 2000,
+      "failures": 0,
+      "kind": "historical_reference"
+    },
+    "startlux4b-squad1": {
+      "correct": 1825,
+      "n": 2000,
+      "failures": 0,
+      "kind": "historical_reference"
+    },
+    "startlux9b-squad1": {
+      "correct": 1843,
+      "n": 2000,
+      "failures": 0,
+      "kind": "new_retrospective"
+    },
+    "qwen4b-squad1": {
+      "correct": 1720,
+      "n": 2000,
+      "failures": 0,
+      "kind": "historical_reference"
+    },
+    "qwen9b-squad1": {
+      "correct": 1733,
+      "n": 2000,
+      "failures": 0,
+      "kind": "new_retrospective"
+    },
+    "kev4b-squad2": {
+      "correct": 3222,
+      "n": 4000,
+      "failures": 0,
+      "kind": "new_retrospective"
+    },
+    "startlux4b-squad2": {
+      "correct": 3671,
+      "n": 4000,
+      "failures": 0,
+      "kind": "historical_reference"
+    },
+    "startlux9b-squad2": {
+      "correct": 3746,
+      "n": 4000,
+      "failures": 0,
+      "kind": "new_retrospective"
+    },
+    "qwen4b-squad2": {
+      "correct": 3438,
+      "n": 4000,
+      "failures": 0,
+      "kind": "historical_reference"
+    },
+    "qwen9b-squad2": {
+      "correct": 3504,
+      "n": 4000,
+      "failures": 0,
+      "kind": "new_retrospective"
+    },
+    "kev4b-anli": {
+      "correct": 1731,
+      "n": 3200,
+      "failures": 0,
+      "kind": "new_retrospective"
+    },
+    "startlux4b-anli": {
+      "correct": 2374,
+      "n": 3200,
+      "failures": 0,
+      "kind": "historical_reference"
+    },
+    "startlux9b-anli": {
+      "correct": 2454,
+      "n": 3200,
+      "failures": 0,
+      "kind": "historical_reference"
+    },
+    "qwen4b-anli": {
+      "correct": 1773,
+      "n": 3200,
+      "failures": 0,
+      "kind": "historical_reference"
+    },
+    "qwen9b-anli": {
+      "correct": 2119,
+      "n": 3200,
+      "failures": 0,
+      "kind": "historical_reference"
+    }
+  },
+  "references_match_accepted": true,
+  "new_cells": [
+    "startlux9b-clinc",
+    "startlux9b-squad2",
+    "qwen9b-clinc",
+    "qwen9b-squad2",
+    "kev4b-squad2",
+    "kev4b-anli",
+    "startlux9b-squad1",
+    "qwen9b-squad1"
+  ],
+  "notice": "Offline acceptance from the bundle alone; no node path, snapshot, scheduler or model was used",
+  "bundle_sha256": "689c0b68f5cb4fa094568ece96aea064e32de58aa8b78eea469db17a7e6875a2",
+  "zip_members": 1061,
+  "manifest_files_verified": 1060,
+  "crc_all_members": "PASS",
+  "source_files_verified": 50,
+  "bundle_files_unchanged": true
+}

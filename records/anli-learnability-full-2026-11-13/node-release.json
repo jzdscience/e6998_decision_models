@@ -1,0 +1,20 @@
+{
+  "publication_date": "2026-11-15",
+  "status": "PUSHED_REMOTE_SHA_VERIFIED_NODE_EXECUTION_PENDING",
+  "branch": "anli-learnability-full-2026-11-13",
+  "commit": "c3c8b657285225225b4c81a177f1430ade3f7155",
+  "url": "https://github.com/jzdscience/e6998_llm_genai_decision_study/commit/c3c8b657285225225b4c81a177f1430ade3f7155",
+  "release_worktree_clean": true,
+  "release_tests": {
+    "passed": 124,
+    "skipped": 2,
+    "skipped_scope": "Native Linux process ownership; required automatically before GPU"
+  },
+  "source_mutants_caught": 40,
+  "formal_predictions_planned": 67311,
+  "formal_predictions_collected_locally": 0,
+  "command": "bash scripts/run_learnability.sh /home/zhanj289/e6998/decision-study",
+  "node_output": "/home/zhanj289/e6998/decision-study/results/aux-anli-learnability-v1",
+  "remote_ref_sha": "c3c8b657285225225b4c81a177f1430ade3f7155",
+  "prior_worktree_branch_preserved": "runtime-recovery-2026-11-11"
+}

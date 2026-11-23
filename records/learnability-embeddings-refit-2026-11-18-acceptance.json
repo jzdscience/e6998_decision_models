@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "accepted_on": "2026-11-18",
+  "timezone": "America/Los_Angeles",
+  "status": "PASS_FULL_TEXT_REFIT_REPRODUCED",
+  "acceptance_scope": "Claude Code Opus 5.5 max performed full numerical replay and independent checks; Codex Root accepted input identities, preserved evidence, targeted fixes, final receipts, tests and report scope.",
+  "scope": "Full numerical refit of all 12 Study 4 configurations (36 candidate pairs, 72 serialized heads, 54 unique problems) from the 176 returned frozen arrays, with selection, thresholds, 24 score vectors, deferral masks and reported metrics. Does not regenerate embeddings from model weights, re-select a method, or measure serving.",
+  "inputs": {
+    "arrays": {
+      "all_finite": true,
+      "arrays": 176,
+      "c_order": true,
+      "dimension": 1536,
+      "dtype": "<f4",
+      "identity_sha256": "6423ac72d284b28a30c9e063f5d6f595808440c630273cd331d1c60fee6ad412",
+      "ids_match_collection_and_prepared_order": true,
+      "max_row_norm_deviation": 6.121899875921599e-09,
+      "rows": 22437
+    },
+    "compact_bundle_sha256": "08d88006855aef956bac8722293e24f333afd6cb4249f400dd9393cdf9649874",
+    "freeze_sha256": "a1b4d4e2b17ce3f57cda7de7d8c1190f21e89601da04ab2b084647b901f6a967",
+    "overlay": {
+      "added": 176,
+      "identical_existing": 179
+    },
+    "pinned_source": {
+      "commit": "41dfb7547698691634fa0e5a4b8f87824436fc8f",
+      "files_verified": 152
+    },
+    "released_helper": {
+      "array_count": 176,
+      "full_refit_performed": false,
+      "scope": "Accepted embedding bytes only; full text-head refit has NOT been performed.",
+      "status": "PASS_ARCHIVED_ONLY"
+    },
+    "supplement_archive_sha256": "b1db99604470463184c7ffda38e07e1f0858dd4db6050d9bc9d39e0ec4f687d5",
+    "supplement_manifest_sha256": "111757ba0d78ac3ffa29e56df83ce6206888fe310e81136bb0ca64adb6cead72",
+    "supplement_source": "returned parts with manifest and capture receipt"
+  },
+  "external_archives": {
+    "evidence_root": "/Users/zhanj289/Desktop/COMS6998/project/solo-experiments-2026-10-30/decision-study",
+    "supplement_zip": "records/bundles/learnability-embeddings-20261118-b1db99604470.zip",
+    "compact_bundle": "records/bundles/anli-learnability-complete-20261115-08d88006855a.zip",
+    "downloaded_originals_unchanged": true
+  },
+  "tolerance_preregistration": {
+    "tracked_copy": "reports/learnability-refit-2026-11-18/tolerance-preregistration.json",
+    "original": ".validation/budget-return-2026-11-18/claude/tolerance-preregistration.json",
+    "sha256": "e83266f688ad05e4fec462e990597e1eb4c3ead9b7a553c0e05b670463b0add7",
+    "byte_identical": true,
+    "created_utc": "2026-11-18T08:15:11Z",
+    "tolerances_canonical_sha256": "db43c0357fe600db2f1db643a89db90150ab3f825de49050e4900a95b1979b44"
+  },
+  "environment": {
+    "historical_replay": {
+      "blas": "accelerate",
+      "lapack": "accelerate",
+      "machine": "arm64",
+      "numpy": "2.3.5",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "python": "3.13.3 (main, Apr  8 2025, 13:54:08) [Clang 16.0.0 (clang-1600.0.26.6)]",
+      "threads": {
+        "BLIS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      }
+    },
+    "independent": {
+      "blas": "accelerate",
+      "implementation": "CPython",
+      "lapack": "accelerate",
+      "machine": "arm64",
+      "numpy": "2.3.5",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "python": "3.13.3",
+      "threads": {
+        "BLIS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      }
+    },
+    "node_recorded": {
+      "blas": "not recorded in the bundle",
+      "numpy": "2.3.5",
+      "python_environment": ".venv-cheap-baselines on RHEL8 x86_64 (sc1ns051is14)"
+    }
+  },
+  "historical_replay": {
+    "bitwise_identical_files": {
+      "models": false,
+      "results": false,
+      "scores-eligible_dev": false,
+      "scores-train_holdout": false
+    },
+    "heads": 54,
+    "heads_bitwise_identical": 0,
+    "heads_with_equal_iterations": 54,
+    "max_abs_coefficient_difference": {
+      "front": 1.27675647831893e-15,
+      "text": 1.10982056877873e-12
+    },
+    "max_l2_coefficient_difference": {
+      "front": 1.894711961311747e-15,
+      "text": 8.595558750416597e-12
+    },
+    "max_score_difference": 9.231504449758177e-12,
+    "score_vectors": 24,
+    "score_vectors_bitwise_identical": 0,
+    "score_vectors_rank_order_identical": 24
+  },
+  "independent": {
+    "lambda_min_range": [
+      0.00505291674684161,
+      0.13727945599283412
+    ],
+    "max_gradient_inf_norm_replayed": 9.88419738941898e-07,
+    "max_gradient_inf_norm_saved": 9.884197389982766e-07,
+    "max_objective_error": 1.6653345369377348e-16,
+    "max_saved_score_replay_error": 1.2212453270876722e-15,
+    "max_saved_vs_newton_l2": 0.0004022579642961767,
+    "max_saved_vs_newton_radius_ratio": 0.3991111524180312,
+    "max_standardization_error": 2.7755575615628914e-17,
+    "newton_converged": 54,
+    "newton_max_iterations": 9
+  },
+  "bounds_note": "Pre-registered replay-vs-saved continuous bounds are convergence-implied (coefficient radius up to 5.8e-3, text score bound up to 0.11); observed differences are <=1.1e-12 (coefficients) and 9.2e-12 (scores); evidential weight rests on observed differences and exact decision equality. Segment-curvature guard (max training-logit displacement 0.0013 <= log 2) makes the lambda_min/2 strong-convexity bounds formal.",
+  "primary_metric_replayed": {
+    "population": "eligible_dev",
+    "contrast": "qwen9b/n18000 text minus front",
+    "accuracy_difference_pp": 0.921128382268277,
+    "ci95_fraction": [
+      -0.0011396499238964992,
+      0.01881819621363276
+    ],
+    "equal_to_2026_11_15_acceptance": true
+  },
+  "gates": {
+    "coefficient_radius": {
+      "checks": 162,
+      "failures": 0
+    },
+    "coefficient_radius_available": {
+      "checks": 62,
+      "failures": 0
+    },
+    "duplicate_local_heads_identical": {
+      "checks": 36,
+      "failures": 0
+    },
+    "gradient_at_coefficients": {
+      "checks": 108,
+      "failures": 0
+    },
+    "head_records": {
+      "checks": 108,
+      "failures": 0
+    },
+    "independent_newton": {
+      "checks": 54,
+      "failures": 0
+    },
+    "metric_recount_independent": {
+      "checks": 36,
+      "failures": 0
+    },
+    "mutants_rejected": {
+      "checks": 18,
+      "failures": 0
+    },
+    "objective_at_coefficients": {
+      "checks": 108,
+      "failures": 0
+    },
+    "objective_radius": {
+      "checks": 162,
+      "failures": 0
+    },
+    "replay_candidate_selection_counts": {
+      "checks": 36,
+      "failures": 0
+    },
+    "replay_quota_masks": {
+      "checks": 24,
+      "failures": 0
+    },
+    "replay_reported_metrics": {
+      "checks": 2,
+      "failures": 0
+    },
+    "replay_score_identity": {
+      "checks": 42,
+      "failures": 0
+    },
+    "replay_scores_within_bound": {
+      "checks": 24,
+      "failures": 0
+    },
+    "replay_selected_candidate": {
+      "checks": 12,
+      "failures": 0
+    },
+    "replay_structure": {
+      "checks": 92,
+      "failures": 0
+    },
+    "replay_threshold_decision": {
+      "checks": 12,
+      "failures": 0
+    },
+    "replay_threshold_masks": {
+      "checks": 7,
+      "failures": 0
+    },
+    "replay_threshold_runtime_masks": {
+      "checks": 24,
+      "failures": 0
+    },
+    "replay_threshold_value": {
+      "checks": 7,
+      "failures": 0
+    },
+    "scores_from_replayed_coefficients": {
+      "checks": 24,
+      "failures": 0
+    },
+    "scores_from_saved_coefficients": {
+      "checks": 24,
+      "failures": 0
+    },
+    "segment_curvature_guard": {
+      "checks": 108,
+      "failures": 0
+    },
+    "selection_counts_independent": {
+      "checks": 36,
+      "failures": 0
+    },
+    "selection_tie_rule": {
+      "checks": 12,
+      "failures": 0
+    },
+    "standardization_subset_only": {
+      "checks": 108,
+      "failures": 0
+    },
+    "threshold_search_independent": {
+      "checks": 24,
+      "failures": 0
+    }
+  },
+  "mutants": [
+    {
+      "caught": true,
+      "gate": "raises",
+      "mutant": "one embedding byte flipped"
+    },
+    {
+      "caught": true,
+      "gate": "raises",
+      "mutant": "two embedding row IDs swapped"
+    },
+    {
+      "caught": true,
+      "gate": "raises",
+      "mutant": "float64 array in place of float32"
+    },
+    {
+      "caught": true,
+      "gate": "raises",
+      "mutant": "Fortran-ordered array"
+    },
+    {
+      "caught": true,
+      "gate": "raises",
+      "mutant": "unsafe member name"
+    },
+    {
+      "caught": true,
+      "gate": "raises",
+      "mutant": "supplement replaces different bytes"
+    },
+    {
+      "caught": true,
+      "gate": "gradient_at_coefficients",
+      "mutant": "text coefficient +1e-3"
+    },
+    {
+      "caught": true,
+      "gate": "gradient_at_coefficients",
+      "mutant": "one fitting label flipped"
+    },
+    {
+      "caught": true,
+      "gate": "selection_counts_independent",
+      "mutant": "selection count +1"
+    },
+    {
+      "caught": true,
+      "gate": "threshold_search_independent",
+      "mutant": "frozen threshold +1e-6"
+    },
+    {
+      "caught": true,
+      "gate": "selection_tie_rule",
+      "mutant": "selected candidate changed"
+    },
+    {
+      "caught": true,
+      "gate": "scores_from_saved_coefficients",
+      "mutant": "one saved score +1e-8"
+    },
+    {
+      "caught": true,
+      "gate": "coefficient_radius_available",
+      "mutant": "replay radius entry deleted"
+    },
+    {
+      "caught": true,
+      "gate": "coefficient_radius_available",
+      "mutant": "replay radius under a wrong key"
+    },
+    {
+      "caught": true,
+      "gate": "replay_threshold_value",
+      "mutant": "replayed threshold +0.5"
+    },
+    {
+      "caught": true,
+      "gate": "replay_scores_within_bound",
+      "mutant": "one replayed score +0.5"
+    },
+    {
+      "caught": true,
+      "gate": "replay_quota_masks",
+      "mutant": "replayed score moved into the routed set"
+    },
+    {
+      "caught": true,
+      "gate": "metric_recount_independent",
+      "mutant": "reported correct count +1"
+    }
+  ],
+  "archived_zip_rerun": {
+    "run": ".validation/budget-return-2026-11-18/learnability-refit/run-06-archived-zip",
+    "status": "PASS_FULL_TEXT_REFIT_REPRODUCED",
+    "summary_equal_except": [
+      "inputs"
+    ],
+    "differing_input_fields": [
+      "released_helper",
+      "supplement_source"
+    ]
+  },
+  "tests": {
+    "files": [
+      "tests/test_reproduce_learnability_refit.py"
+    ],
+    "passed": 42,
+    "python": ".venv-cheap-baselines (Python 3.13.3, NumPy 2.3.5)"
+  },
+  "run_history": [
+    {
+      "run": "run-01",
+      "outcome": "stopped writing JSON: radius looked up under a wrong key and fell back to infinity"
+    },
+    {
+      "run": "run-02",
+      "outcome": "4 selection-set threshold masks differed at a 1-2 ulp cut-point tie; independent Newton stalled at the float floor on text/n1800/l2=0.1/startlux9b"
+    },
+    {
+      "run": "run-03",
+      "outcome": "masks compared self-consistently (7/7 pass); Newton stall remained"
+    },
+    {
+      "run": "run-04",
+      "outcome": "all gates PASS; Root review then requested strict radius entries, a segment-curvature guard and a tracked preregistration copy"
+    },
+    {
+      "run": "run-05",
+      "outcome": "final: strict radius gate, log-2 logit displacement guard, 5 extra mutants; all 28 gates PASS"
+    },
+    {
+      "run": "run-06-archived-zip",
+      "outcome": "rerun from evidence-root archives; numeric summary identical to run-05"
+    }
+  ],
+  "evidence": {
+    "report": "reports/learnability-refit-2026-11-18/RESULTS_ZH.md",
+    "report_sha256": "5039357ee3c2603c4c7b8e0f4006517dc5bb10c397e6bbdb41a422ee62d87fed",
+    "summary": "reports/learnability-refit-2026-11-18/refit-summary.json",
+    "summary_sha256": "98bd826e94b3b1a3809326b702f79fc54c23adaf63455e9143ed8925a85e4641",
+    "summary_equals_run_05": true,
+    "script": "scripts/reproduce_learnability_refit.py",
+    "script_sha256": "8f4b767dc509623696057233f5811c907abc53f1d2d530e965f8ba469ff66038",
+    "tests_sha256": "cdca3bc7e87a0c8caed020e745f0f8349120e8a913a398e8acb638e5b9afc7e9",
+    "full_run": ".validation/budget-return-2026-11-18/learnability-refit/run-05",
+    "full_run_receipt_sha256": "c1e871f6ce8b7001c82ed609d28e0359db2fc2f4ccf639d94acba630902b648f",
+    "replayed_models_sha256": "d54b723edee59cde88c97251317e6752ada67a1681a4c73bdaa5ef96d3fc9b90",
+    "replayed_results_sha256": "6cc64633db184b2b8bdf00bfb6ae2c3e584f3295a4e5320d66175c0ed1f34cc1"
+  },
+  "preserved": {
+    "records/anli-learnability-2026-11-15-acceptance.json": "7e5614c4ef07bd1e700d4b9cf932080ded4ffde4e7c11d934433037ad41aa999",
+    "reports/learnability-2026-11-15/results.json": "27bcca5b43a3064a50f20e567342f7dd3d6403761ae1a6a0fa6fe7ab14d1d15b",
+    "baseline_comparison": ".validation/budget-return-2026-11-18/claude/baseline-diff.json"
+  },
+  "limitations": [
+    "The historical replay and the reproduction share inputs and the recipe definition; the independent code shares no project source.",
+    "Cross-platform floating-point differences are reported against pre-registered bounds; decisions are compared exactly.",
+    "Embeddings are verified byte-for-byte against the freeze; regenerating them from the MiniLM weights is outside this check.",
+    "All evaluation outcomes were viewed before this run; it confirms the frozen computation and supports no new method selection.",
+    "No serving, latency or SLO inference follows from this CPU replay."
+  ],
+  "root_acceptance": {
+    "accepted_on": "2026-11-18",
+    "status": "PASS",
+    "reviewed": [
+      "Strict finite radius entries",
+      "Checked logit-displacement curvature bound",
+      "Exact masks and metrics across the full replay",
+      "Unchanged preregistered numeric tolerances",
+      "Corrected run history and platform attribution",
+      "Tracked preregistration and archived-ZIP rerun"
+    ],
+    "tests_reviewed": "92 focused tests passed; 18 refit mutants rejected",
+    "full_audit_archive": "records/audits/learnability-refit-2026-11-18"
+  }
+}

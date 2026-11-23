@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "original_bundle_unchanged": true,
+  "script_sha256": "6b1e50c61d68c6eedb30b4bebff6c228954958daf3f6cebd4a10521d71001d28",
+  "cases": [
+    {
+      "case": "reported_correct",
+      "field": "matrix.startlux9b-clinc.correct",
+      "delta": 1,
+      "exit_code": 1,
+      "failure": "AssertionError: ('startlux9b-clinc', 'correct')",
+      "modified_archive_sha256": "81de6a882362f5f355182f37484a03534cf5de875ed944b1190e4d4866ce1199",
+      "expected_archive_sha_override_used": true,
+      "result": "DETECTED_AT_INTENDED_METRIC_COMPARISON"
+    },
+    {
+      "case": "paired_ci",
+      "field": "comparisons_descriptive.clinc:kev4b-minus-startlux4b.lower",
+      "delta": 0.01,
+      "exit_code": 1,
+      "failure": "AssertionError: ('clinc:kev4b-minus-startlux4b', 'lower', -0.19, -0.18)",
+      "modified_archive_sha256": "05fb2e598988861a31648f5a505bae7f7bde0f795e85d2f8e5c12c8a2f15bdaf",
+      "expected_archive_sha_override_used": true,
+      "result": "DETECTED_AT_INTENDED_METRIC_COMPARISON"
+    }
+  ]
+}

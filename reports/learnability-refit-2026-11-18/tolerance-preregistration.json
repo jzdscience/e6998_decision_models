@@ -1,0 +1,42 @@
+{
+ "created_epoch": 1794989711.164352,
+ "created_utc": "2026-11-18T08:15:11Z",
+ "rationale": {
+  "coefficient_radius": "strong convexity: ||a-b|| <= ||g(a)-g(b)||/mu; factor 2 covers Hessian variation over a segment this short and recomputation noise",
+  "decision_scale": "all continuous tolerances are far below adjacent-score gaps that decide quotas and thresholds; decisions themselves are compared exactly",
+  "same_coefficients": "only BLAS/libm summation order differs; realistic error is 1e-15 to 1e-13, rigorous worst case for 1544-term dot products with |z|<=100 stays below 1e-10",
+  "standardization_abs": "sequential float64 column sums over n<=18000 rows: worst case about n*2^-53*max|x| = 1.5e-11 for log1p(length) features"
+ },
+ "rules": {
+  "coefficient_radius": "for points a,b each recomputed independently: ||a-b||_2 <= coefficient_radius_factor*(||g(a)||_2+||g(b)||_2)/lambda_min(H(beta_star)) + rounding_floor_abs, H = data Hessian at the independent Newton optimum beta_star plus diag(0,l2*I)",
+  "exact": [
+   "all raw input bytes (compact ZIP, 3 parts, joined archive, 355 members, overlay, 152 pinned source files, released helper)",
+   "array dtype '<f4', C order, shape (count,1536), finiteness, receipt row IDs and global row order",
+   "head kind/n/positives/l2, recipe, ID and premise fingerprints, cell inventory, L2 grid",
+   "36 candidate selection count records, 12 selected indices, 12 threshold null/deferred/net records and selection-set threshold masks",
+   "24 evaluation score identity fields, exact-quota deferral sets, frozen-threshold deferral sets",
+   "every reported metric and bootstrap interval from evaluate_suite on replayed scores (frozen_scores_sha256 equal iff scores are bitwise equal)"
+  ],
+  "independent_solver": "damped Newton from (logit(mean y), 0); must reach gradient inf-norm <= independent_newton_gradient_inf_norm within independent_newton_max_iterations; used only to certify coefficients, never to produce alternative selections or evaluation metrics",
+  "iterations": "historical replay iteration counts reported; compared exactly only when the replay is bitwise identical",
+  "refit_objective": "|f(a)-f(b)| <= max(||g(a)||_2^2,||g(b)||_2^2)/lambda_min + rounding_floor_abs",
+  "refit_scores": "per element |gain_a-gain_b| <= 0.25*sqrt(1+||x_std||^2)*(r_local+r_fallback) + rounding_floor_abs, r = coefficient radius bound of each head; thresholds use the bound of their selection-set cut example",
+  "same_coefficients": "independent recomputation at saved coefficients: mean/scale <= standardization_abs; objective <= objective_same_coefficients_abs; gradient inf-norm vs recorded <= gradient_norm_same_coefficients_abs and <= protocol_gradient_inf_norm + convergence_recompute_slack_abs; selection gains/threshold value/evaluation scores <= score_/threshold_same_coefficients_abs"
+ },
+ "tolerances": {
+  "coefficient_radius_factor": 2.0,
+  "convergence_recompute_slack_abs": 1e-09,
+  "embedding_row_l2_norm_abs": 1e-05,
+  "gradient_norm_same_coefficients_abs": 1e-09,
+  "independent_newton_gradient_inf_norm": 1e-10,
+  "independent_newton_max_iterations": 100,
+  "objective_same_coefficients_abs": 1e-09,
+  "protocol_gradient_inf_norm": 1e-06,
+  "rounding_floor_abs": 1e-09,
+  "score_same_coefficients_abs": 1e-09,
+  "standardization_abs": 1e-10,
+  "threshold_same_coefficients_abs": 1e-09
+ },
+ "tolerances_canonical_sha256": "db43c0357fe600db2f1db643a89db90150ab3f825de49050e4900a95b1979b44",
+ "written_before": "any overlay, historical replay, independent refit or numeric comparison on the returned arrays"
+}

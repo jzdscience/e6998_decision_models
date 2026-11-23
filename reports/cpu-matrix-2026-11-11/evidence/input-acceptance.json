@@ -1,0 +1,105 @@
+{
+  "status": "PASS_INPUTS_READY_FOR_FIT_GATE",
+  "accepted_at_utc": "2026-11-12T07:33:52.899990+00:00",
+  "checks": 25287,
+  "run_output": "/Users/zhanj289/Desktop/COMS6998/project/solo-experiments-2026-10-30/decision-study/results/aux-cpu-matrix-v1",
+  "protocol_sha256": "5cec1a95ab196356ce3f4f280a55d01a0a0ddcc675dd4cf83700c4b331a5fe04",
+  "protocol_fingerprint": "97922f051528f6cf1522f2f24c5815c6280d92c2236bb133d2e49387a3aa52e2",
+  "prepared_manifest_hash": "9777ad73785c1ca23145e705ac3fe3667e36530c62778f2c1fda2d338c800d00",
+  "preflight_manifest_hash": "cb245b584f97df96c91d937fd6514201f86d6f4795b7312f7098aa1882cea349",
+  "all_five_payloads_equal_independent_oracle": true,
+  "training_selections": {
+    "squad400": {
+      "n": 400,
+      "group_count": 236,
+      "original_role_counts": {
+        "calibration": 209,
+        "validation": 191
+      },
+      "labels": {
+        "answerable": 200,
+        "unanswerable": 200
+      },
+      "sorted_ids_hash": "e754227bdae5c58a9a889f577a264877ab60cd979b4dd4d4968237651fa197dd"
+    },
+    "squad1600": {
+      "n": 1600,
+      "group_count": 341,
+      "original_role_counts": {
+        "calibration": 801,
+        "validation": 799
+      },
+      "labels": {
+        "answerable": 800,
+        "unanswerable": 800
+      },
+      "sorted_ids_hash": "0ed9132b918138b65cc108b43c50c6e4d03de6eab7d3fd1d34ce74f0b9ff97de"
+    },
+    "anli400": {
+      "n": 400,
+      "group_count": 376,
+      "original_role_counts": {
+        "calibration": 400
+      },
+      "labels": {
+        "contradiction": 133,
+        "entailment": 134,
+        "neutral": 133
+      },
+      "sorted_ids_hash": "341646580229f8c436d175b71a8742e8f3e46c537d5f81f7e985b5b7fe00bc47"
+    },
+    "anli1600": {
+      "n": 1600,
+      "group_count": 1244,
+      "original_role_counts": {
+        "calibration": 1600
+      },
+      "labels": {
+        "contradiction": 533,
+        "entailment": 534,
+        "neutral": 533
+      },
+      "sorted_ids_hash": "f3bbcb2d477d59613034babc98aea508b99542b7d70b5f22ad4e22f6fd73365d"
+    }
+  },
+  "evaluation_rows": {
+    "squad1": 2000,
+    "squad2": 4000,
+    "anli": 3200
+  },
+  "all_training_evaluation_group_and_input_overlaps_zero": true,
+  "unique_exact_fields": 20736,
+  "token_statistics_independently_matched": 338,
+  "token_expectations": {
+    "unique_fields": 20736,
+    "content_tokens": 1112210,
+    "chunk_count": 21083,
+    "multi_chunk_fields": 332,
+    "max_content_tokens": 789,
+    "max_chunks_per_field": 4,
+    "max_model_tokens": 256
+  },
+  "smoke_max_abs_diff": 1.1734664440155029e-07,
+  "scientific_source_identity_checked_files": 22,
+  "source_mismatches": {},
+  "read_only_snapshot_unchanged": true,
+  "artifact_sha256": {
+    "prepared/evaluation-anli.jsonl": "ca306912c4fc71b2e97dd8111441b1e0037ec737f0b12c32084c7c369f53a98b",
+    "prepared/evaluation-squad1.jsonl": "5511617ecf72169ec4f42d49b856fbb5b1e99c228ad61eede8d9b93e3d0b6a55",
+    "prepared/evaluation-squad2.jsonl": "67fc4b4fd702afc801fd199f2dde733bae421585ac89478fc8b1cfedf551a757",
+    "prepared/manifest.json": "a22afe423e669d3788fc2a2c039358444942921242f066460ef012b4912a5df1",
+    "prepared/protocol.json": "5cec1a95ab196356ce3f4f280a55d01a0a0ddcc675dd4cf83700c4b331a5fe04",
+    "prepared/run.json": "4175674e5bf8dd4c798f92a401a0cdb7baa1cf14ce9dbd0336f8dc2dfd4f5d71",
+    "prepared/training-anli.jsonl": "8ef2e9950552fe4e63e1ee5642aac0261b66c84a54cb0f0786d663b342709b48",
+    "prepared/training-squad.jsonl": "eb33f25941362053145cee8106f6d93adf99434a3fb30993f9dbf5b77382c528",
+    "preflight/manifest.json": "f3d3916109f7913b9ba4a02567a1836ee0efa68195ce82120f3fc6c623a18cab",
+    "preflight/run.json": "7f5df51614cc8b35d76ad096a4dd4081677c869f3a0769eb11a26823e1cf1190"
+  },
+  "oracle_sha256": "f9da817a84b706f8d25c22d0aace5676947ffea159dad6887e1a9acaa668b489",
+  "token_oracle_sha256": "6516a77d3d75898e8c4de53632b6110b68de0f217901421bdda75de8574b4ac6",
+  "audit_script_sha256": "26f88a384ecb83f8e7af42538453350c1f02054b8f821d6e069c7f1d1b1fa886",
+  "production_imports": [],
+  "sealed_gold_read": false,
+  "classifier_fitting_or_scoring_performed": false,
+  "scope": "Accepts persisted prepared/preflight inputs only; formal fitting, predictions, freeze and evaluation require their later gates."
+}

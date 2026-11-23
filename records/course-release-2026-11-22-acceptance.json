@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-22",
+  "repository": "https://github.com/jzdscience/e6998_decision_models",
+  "release_tag": "course-submission-2026-11-22",
+  "history": "One new root commit; original source provenance supplied externally.",
+  "author": "Ju Zhang",
+  "code_inventory_sha256": "47f5b5452a2cb16e802a2451e4390e5d1b993bcd3c2a46e2d77fdadd5b2aebfa",
+  "code_inventory_files": 460,
+  "protected_scientific_files_unchanged": 332,
+  "original_archives_verified": 30,
+  "original_archive_integrity_record": "materials/archive/migration-2026-11-22/integrity-check.json",
+  "verification": {
+    "fresh_environment": true,
+    "reachable_commits_before_and_after_restore": 1,
+    "historical_commits_verified": 10,
+    "pytest_passed": 1050,
+    "pytest_skipped": 22,
+    "subtests_passed": 64,
+    "baseline_tests_passed": 65,
+    "standalone_restore_tests_passed": 6,
+    "strict_steps_passed": [
+      "tests",
+      "lab",
+      "audits-1106",
+      "audits-9b",
+      "report-9b",
+      "figures",
+      "audits-learnability"
+    ],
+    "portable_checks_without_materials": "PASS",
+    "local_demo_http_status": 200,
+    "original_encoder_cache_smoke_passed": 1
+  },
+  "paper": {
+    "pages": 20,
+    "tex_sha256": "4929b32f72e87eabd18cfe03d5e342dc46015a3a62d3c1d712112e0c7425fc11",
+    "pdf_sha256": "ed9e2257c93a387edd4b5c46f44de891049078abe762d00257ad9d14fca8f40e",
+    "public_url_change_only": true,
+    "changed_page_visual_review": {
+      "pass": true,
+      "pages": [
+        8
+      ],
+      "checks": [
+        "no overlaps",
+        "no clipping",
+        "readable repository URL"
+      ],
+      "reviewer": "Codex root"
+    }
+  },
+  "new_gpu_runs": 0,
+  "limits": [
+    "Raw archives, prepared data, model weights and historical source bundle are outside Git.",
+    "The seven CPU steps replay fixed-source Study 4 metrics; the separately accepted full text-head refit was not rerun during this publication."
+  ],
+  "provenance_manifest": "records/AUDIT_SOURCE_HISTORY.json",
+  "publication_verification": "Remote main/tag and anonymous-clone checks are recorded separately under materials/archive/migration-2026-11-22/public-release after push."
+}

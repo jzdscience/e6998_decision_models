@@ -1,0 +1,172 @@
+{
+  "record": "direct-matrix-integration-2026-11-11",
+  "status": "PASS",
+  "accepted_at_utc": "2026-11-12T05:44:40.583490+00:00",
+  "scientific_acceptance": {
+    "path": "records/direct-matrix-formal-2026-11-11-acceptance.json",
+    "sha256": "2e301b6774834631609f4b520b8030fa50a8f1a436ba5bde9545f8d0fe2f0ef7"
+  },
+  "delegated_implementation": {
+    "id": "fe0568bb-c792-4737-90ee-2f05353ddf1a",
+    "model": "claude-opus-5-5",
+    "effort": "max",
+    "completion": {
+      "exit_code": 0,
+      "finished_epoch": 1794462338.704268,
+      "id": "fe0568bb-c792-4737-90ee-2f05353ddf1a",
+      "model": "claude-opus-5-5",
+      "effort": "max"
+    },
+    "handoff_sha256": "f7b4e86e691f15b5c1b81287690114366879f28fcf18967ef1264c4f3c03ce1c",
+    "handoff_review": "ACCEPTED; documented length, interval-method differences and replay requirements retained; no remaining numerical or integration blocker"
+  },
+  "independent_reviewer": "Codex",
+  "paper": {
+    "tex_sha256": "ed19376a59b343de1e21ab61c254a275310363cbaa53aa57b3aaa7b869073ad9",
+    "pdf_sha256": "b215bb38555357a39837d35ec1cc8ee163f2ae95f5ab3c8cb0f0e483f05f1f2e",
+    "independent_build": {
+      "status": "PASS",
+      "tex_sha256": "ed19376a59b343de1e21ab61c254a275310363cbaa53aa57b3aaa7b869073ad9",
+      "pdf_sha256": "f00bb94ac8d88522873ba15d7ef068a48efcdda1e658da6e84c5f81d298d5334",
+      "pages": 14,
+      "undefined_references": 0,
+      "overfull": 0,
+      "type3_fonts": 0,
+      "unresolved_pdf_references": 0,
+      "source_stable_during_build": true,
+      "page_map": {
+        "Table 2:": 6,
+        "Table 4:": 7,
+        "Team responsibilities": 11,
+        "Table 7:": 13,
+        "Table 10:": 14
+      },
+      "build_directory": "/Users/zhanj289/Desktop/COMS6998/decision_study_repo/.validation/direct-matrix-formal-2026-11-11/paper/codex-final"
+    },
+    "delivered_pdf_review": {
+      "status": "PASS",
+      "delivered_pdf_sha256": "b215bb38555357a39837d35ec1cc8ee163f2ae95f5ab3c8cb0f0e483f05f1f2e",
+      "independently_rebuilt_pdf_sha256": "f00bb94ac8d88522873ba15d7ef068a48efcdda1e658da6e84c5f81d298d5334",
+      "tex_sha256": "ed19376a59b343de1e21ab61c254a275310363cbaa53aa57b3aaa7b869073ad9",
+      "all_14_pages_extracted_text_equal": true,
+      "visually_reviewed_final_page": 6,
+      "other_reviewed_pages_unchanged": [
+        5,
+        14
+      ],
+      "table_legible_without_clipping": true
+    },
+    "table_check": {
+      "status": "PASS",
+      "checked_tex": "/Users/zhanj289/Desktop/COMS6998/decision_study_repo/paper/main.tex",
+      "llm_cells": 20,
+      "new_cells": 8,
+      "cpu_values_preserved": 4,
+      "dagger_placement": "PASS",
+      "protected_tables_unchanged": [
+        "tab:risk",
+        "tab:routing",
+        "tab:serving",
+        "tab:allrouting",
+        "tab:oracle",
+        "tab:prob"
+      ],
+      "display_percentages": {
+        "kev4b": [
+          "77.50",
+          "81.35",
+          "80.55",
+          "54.09"
+        ],
+        "startlux4b": [
+          "93.50",
+          "91.25",
+          "91.78",
+          "74.19"
+        ],
+        "startlux9b": [
+          "95.83",
+          "92.15",
+          "93.65",
+          "76.69"
+        ],
+        "qwen4b": [
+          "88.00",
+          "86.00",
+          "85.95",
+          "55.41"
+        ],
+        "qwen9b": [
+          "93.00",
+          "86.65",
+          "87.60",
+          "66.22"
+        ]
+      }
+    },
+    "table_negative_controls": {
+      "status": "PASS",
+      "script_sha256": "d032cfe879b2bf2e60a2d960fe6b1fe8fbea4b50561b26b357eb778103a15235",
+      "cases": [
+        {
+          "case": "wrong_new_accuracy",
+          "exit_code": 1,
+          "failure": "AssertionError: ('kev4b-squad2', ['80.56'], '80.55')"
+        },
+        {
+          "case": "missing_retrospective_mark",
+          "exit_code": 1,
+          "failure": "AssertionError: ('startlux9b-clinc', 'retrospective marker')"
+        }
+      ]
+    }
+  },
+  "report": {
+    "directory": "reports/direct-matrix-2026-11-11",
+    "manifest_sha256": "c736105e66db576eb70d03f1baf328c188b538a4a8cc957fb5b5d497bb7c7a88",
+    "verified_files": 9,
+    "independent_prose_review": "PASS; numerical claims, sources and commands verified; clarified tracked protocol JSON requirement"
+  },
+  "scope": {
+    "baseline_files": 412,
+    "unchanged_baseline_files": 399,
+    "modified_baseline_files": [
+      "README.md",
+      "README_ZH.md",
+      "docs/ARTIFACTS_ZH.md",
+      "docs/CURRENT_STATE.md",
+      "docs/EXPERIMENT_LOG.md",
+      "docs/PRESENTATION_ZH.md",
+      "docs/RUN_DIRECT_MATRIX_ZH.md",
+      "docs/START_HERE_ZH.md",
+      "paper/README.md",
+      "paper/main.pdf",
+      "paper/main.tex",
+      "records/BUNDLE_INDEX.json",
+      "reports/README.md"
+    ],
+    "unexpected_changes": [],
+    "scientific_source_and_configs_unchanged": true,
+    "historic_reports_and_receipts_unchanged": true,
+    "figure_bytes_unchanged": true,
+    "demo_code_and_bundles_unchanged": true,
+    "checked_relative_document_links": 96,
+    "git_diff_check": "PASS",
+    "committed": false,
+    "pushed": false
+  },
+  "codex_wording_corrections": [
+    "Matrix uses pinned inference settings and cap64, rather than claiming all historical runtime settings were identical",
+    "Gold-first-read claim is limited to this follow-up",
+    "The 0.50 9B allocation is explicitly limited to the serving follow-up, distinct from matrix 0.80",
+    "Independent replay requires the tracked protocol JSON in addition to the external ZIP and NumPy"
+  ],
+  "limitations": [
+    "Eight new cells remain retrospective and all40 paired intervals are uncorrected and descriptive",
+    "CLINC matrix intervals resample individual inputs; original Study1 stratified intervals remain unchanged",
+    "No primary endpoint, routing policy or service claim changed",
+    "CPU non-CLINC cells remain outside the original protocol",
+    "This matrix has not been added to Decision Lab"
+  ],
+  "local_validation_directory": ".validation/direct-matrix-formal-2026-11-11 (ignored)"
+}

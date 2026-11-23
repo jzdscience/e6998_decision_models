@@ -1,0 +1,593 @@
+{
+ "cells": {
+  "qwen9b/n1800/front": {
+   "replayed_threshold": null,
+   "selected_l2": 1.0,
+   "selection_correct": [
+    825,
+    820,
+    819
+   ],
+   "threshold": null,
+   "threshold_deferred": 0,
+   "threshold_net_correct": 0
+  },
+  "qwen9b/n1800/text": {
+   "cutoff_mask_rows": 11,
+   "independent_cut_gain_minus_frozen_threshold": 1.1102230246251565e-16,
+   "independent_cut_gain_minus_replayed_threshold": 0.0,
+   "replayed_threshold": 0.25803283185603054,
+   "selected_l2": 0.1,
+   "selection_correct": [
+    819,
+    827,
+    825
+   ],
+   "threshold": 0.25803283185603076,
+   "threshold_abs_difference": 2.220446049250313e-16,
+   "threshold_deferred": 11,
+   "threshold_net_correct": 1
+  },
+  "qwen9b/n18000/front": {
+   "replayed_threshold": null,
+   "selected_l2": 1.0,
+   "selection_correct": [
+    823,
+    822,
+    815
+   ],
+   "threshold": null,
+   "threshold_deferred": 0,
+   "threshold_net_correct": 0
+  },
+  "qwen9b/n18000/text": {
+   "cutoff_mask_rows": 32,
+   "independent_cut_gain_minus_frozen_threshold": -2.220446049250313e-16,
+   "independent_cut_gain_minus_replayed_threshold": 0.0,
+   "replayed_threshold": 0.10088580034277106,
+   "selected_l2": 0.01,
+   "selection_correct": [
+    821,
+    822,
+    825
+   ],
+   "threshold": 0.10088580034342765,
+   "threshold_abs_difference": 6.565858967633176e-13,
+   "threshold_deferred": 32,
+   "threshold_net_correct": 1
+  },
+  "qwen9b/n6000/front": {
+   "replayed_threshold": null,
+   "selected_l2": 1.0,
+   "selection_correct": [
+    825,
+    812,
+    811
+   ],
+   "threshold": null,
+   "threshold_deferred": 0,
+   "threshold_net_correct": 0
+  },
+  "qwen9b/n6000/text": {
+   "replayed_threshold": null,
+   "selected_l2": 0.1,
+   "selection_correct": [
+    821,
+    823,
+    821
+   ],
+   "threshold": null,
+   "threshold_deferred": 0,
+   "threshold_net_correct": 0
+  },
+  "startlux9b/n1800/front": {
+   "cutoff_mask_rows": 14,
+   "independent_cut_gain_minus_frozen_threshold": 0.0,
+   "independent_cut_gain_minus_replayed_threshold": 0.0,
+   "replayed_threshold": 0.07945435463642003,
+   "selected_l2": 0.01,
+   "selection_correct": [
+    828,
+    828,
+    830
+   ],
+   "threshold": 0.07945435463642014,
+   "threshold_abs_difference": 1.1102230246251565e-16,
+   "threshold_deferred": 14,
+   "threshold_net_correct": 2
+  },
+  "startlux9b/n1800/text": {
+   "replayed_threshold": null,
+   "selected_l2": 0.1,
+   "selection_correct": [
+    824,
+    827,
+    826
+   ],
+   "threshold": null,
+   "threshold_deferred": 0,
+   "threshold_net_correct": 0
+  },
+  "startlux9b/n18000/front": {
+   "cutoff_mask_rows": 87,
+   "independent_cut_gain_minus_frozen_threshold": 0.0,
+   "independent_cut_gain_minus_replayed_threshold": -1.1102230246251565e-16,
+   "replayed_threshold": 0.027109315183046045,
+   "selected_l2": 0.01,
+   "selection_correct": [
+    828,
+    829,
+    833
+   ],
+   "threshold": 0.027109315183045934,
+   "threshold_abs_difference": 1.1102230246251565e-16,
+   "threshold_deferred": 87,
+   "threshold_net_correct": 5
+  },
+  "startlux9b/n18000/text": {
+   "cutoff_mask_rows": 87,
+   "independent_cut_gain_minus_frozen_threshold": -2.220446049250313e-16,
+   "independent_cut_gain_minus_replayed_threshold": 1.1102230246251565e-16,
+   "replayed_threshold": 0.09880094455197275,
+   "selected_l2": 0.01,
+   "selection_correct": [
+    829,
+    830,
+    832
+   ],
+   "threshold": 0.09880094455059762,
+   "threshold_abs_difference": 1.3751222383007189e-12,
+   "threshold_deferred": 87,
+   "threshold_net_correct": 4
+  },
+  "startlux9b/n6000/front": {
+   "cutoff_mask_rows": 66,
+   "independent_cut_gain_minus_frozen_threshold": -1.1102230246251565e-16,
+   "independent_cut_gain_minus_replayed_threshold": 0.0,
+   "replayed_threshold": 0.0360512615656956,
+   "selected_l2": 0.01,
+   "selection_correct": [
+    828,
+    829,
+    831
+   ],
+   "threshold": 0.036051261565695714,
+   "threshold_abs_difference": 1.1102230246251565e-16,
+   "threshold_deferred": 66,
+   "threshold_net_correct": 4
+  },
+  "startlux9b/n6000/text": {
+   "cutoff_mask_rows": 87,
+   "independent_cut_gain_minus_frozen_threshold": -1.1102230246251565e-16,
+   "independent_cut_gain_minus_replayed_threshold": -1.1102230246251565e-16,
+   "replayed_threshold": 0.02657089045335259,
+   "selected_l2": 1.0,
+   "selection_correct": [
+    831,
+    831,
+    831
+   ],
+   "threshold": 0.02657089045335259,
+   "threshold_abs_difference": 0.0,
+   "threshold_deferred": 87,
+   "threshold_net_correct": 3
+  }
+ },
+ "environment": {
+  "historical_replay": {
+   "blas": "accelerate",
+   "lapack": "accelerate",
+   "machine": "arm64",
+   "numpy": "2.3.5",
+   "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+   "python": "3.13.3 (main, Apr  8 2025, 13:54:08) [Clang 16.0.0 (clang-1600.0.26.6)]",
+   "threads": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+   }
+  },
+  "independent": {
+   "blas": "accelerate",
+   "implementation": "CPython",
+   "lapack": "accelerate",
+   "machine": "arm64",
+   "numpy": "2.3.5",
+   "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+   "python": "3.13.3",
+   "threads": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+   }
+  },
+  "node_recorded": {
+   "blas": "not recorded in the bundle",
+   "numpy": "2.3.5",
+   "python_environment": ".venv-cheap-baselines on RHEL8 x86_64 (sc1ns051is14)"
+  }
+ },
+ "gates": {
+  "coefficient_radius": {
+   "checks": 162,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "coefficient_radius_available": {
+   "checks": 62,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "duplicate_local_heads_identical": {
+   "checks": 36,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "gradient_at_coefficients": {
+   "checks": 108,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "head_records": {
+   "checks": 108,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "independent_newton": {
+   "checks": 54,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "metric_recount_independent": {
+   "checks": 36,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "mutants_rejected": {
+   "checks": 18,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "objective_at_coefficients": {
+   "checks": 108,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "objective_radius": {
+   "checks": 162,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "replay_candidate_selection_counts": {
+   "checks": 36,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "replay_quota_masks": {
+   "checks": 24,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "replay_reported_metrics": {
+   "checks": 2,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "replay_score_identity": {
+   "checks": 42,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "replay_scores_within_bound": {
+   "checks": 24,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "replay_selected_candidate": {
+   "checks": 12,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "replay_structure": {
+   "checks": 92,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "replay_threshold_decision": {
+   "checks": 12,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "replay_threshold_masks": {
+   "checks": 7,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "replay_threshold_runtime_masks": {
+   "checks": 24,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "replay_threshold_value": {
+   "checks": 7,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "scores_from_replayed_coefficients": {
+   "checks": 24,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "scores_from_saved_coefficients": {
+   "checks": 24,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "segment_curvature_guard": {
+   "checks": 108,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "selection_counts_independent": {
+   "checks": 36,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "selection_tie_rule": {
+   "checks": 12,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "standardization_subset_only": {
+   "checks": 108,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  },
+  "threshold_search_independent": {
+   "checks": 24,
+   "examples": [],
+   "failures": 0,
+   "status": "PASS"
+  }
+ },
+ "historical_replay": {
+  "bitwise_identical_files": {
+   "models": false,
+   "results": false,
+   "scores-eligible_dev": false,
+   "scores-train_holdout": false
+  },
+  "heads": 54,
+  "heads_bitwise_identical": 0,
+  "heads_with_equal_iterations": 54,
+  "max_abs_coefficient_difference": {
+   "front": 1.27675647831893e-15,
+   "text": 1.10982056877873e-12
+  },
+  "max_l2_coefficient_difference": {
+   "front": 1.894711961311747e-15,
+   "text": 8.595558750416597e-12
+  },
+  "max_score_difference": 9.231504449758177e-12,
+  "score_vectors": 24,
+  "score_vectors_bitwise_identical": 0,
+  "score_vectors_rank_order_identical": 24
+ },
+ "independent": {
+  "lambda_min_range": [
+   0.00505291674684161,
+   0.13727945599283412
+  ],
+  "max_gradient_inf_norm_replayed": 9.88419738941898e-07,
+  "max_gradient_inf_norm_saved": 9.884197389982766e-07,
+  "max_objective_error": 1.6653345369377348e-16,
+  "max_saved_score_replay_error": 1.2212453270876722e-15,
+  "max_saved_vs_newton_l2": 0.0004022579642961767,
+  "max_saved_vs_newton_radius_ratio": 0.3991111524180312,
+  "max_standardization_error": 2.7755575615628914e-17,
+  "newton_converged": 54,
+  "newton_max_iterations": 9
+ },
+ "inputs": {
+  "arrays": {
+   "all_finite": true,
+   "arrays": 176,
+   "c_order": true,
+   "dimension": 1536,
+   "dtype": "<f4",
+   "identity_sha256": "6423ac72d284b28a30c9e063f5d6f595808440c630273cd331d1c60fee6ad412",
+   "ids_match_collection_and_prepared_order": true,
+   "max_row_norm_deviation": 6.121899875921599e-09,
+   "rows": 22437
+  },
+  "compact_bundle_sha256": "08d88006855aef956bac8722293e24f333afd6cb4249f400dd9393cdf9649874",
+  "freeze_sha256": "a1b4d4e2b17ce3f57cda7de7d8c1190f21e89601da04ab2b084647b901f6a967",
+  "overlay": {
+   "added": 176,
+   "identical_existing": 179
+  },
+  "pinned_source": {
+   "commit": "41dfb7547698691634fa0e5a4b8f87824436fc8f",
+   "files_verified": 152
+  },
+  "released_helper": {
+   "array_count": 176,
+   "full_refit_performed": false,
+   "scope": "Accepted embedding bytes only; full text-head refit has NOT been performed.",
+   "status": "PASS_ARCHIVED_ONLY"
+  },
+  "supplement_archive_sha256": "b1db99604470463184c7ffda38e07e1f0858dd4db6050d9bc9d39e0ec4f687d5",
+  "supplement_manifest_sha256": "111757ba0d78ac3ffa29e56df83ce6206888fe310e81136bb0ca64adb6cead72",
+  "supplement_source": "returned parts with manifest and capture receipt"
+ },
+ "limitations": [
+  "The historical replay and the reproduction share inputs and the recipe definition; the independent code shares no project source.",
+  "Cross-platform floating-point differences are reported against pre-registered bounds; decisions are compared exactly.",
+  "Embeddings are verified byte-for-byte against the freeze; regenerating them from the MiniLM weights is outside this check.",
+  "All evaluation outcomes were viewed before this run; it confirms the frozen computation and supports no new method selection.",
+  "No serving, latency or SLO inference follows from this CPU replay."
+ ],
+ "metrics": {
+  "eligible_dev": {
+   "cells_recounted": 12,
+   "frozen_scores_sha256_equal": false,
+   "primary_ci95": [
+    -0.0011396499238964992,
+    0.01881819621363276
+   ],
+   "primary_text_minus_front_pp": 0.921128382268277
+  },
+  "train_holdout": {
+   "cells_recounted": 12,
+   "frozen_scores_sha256_equal": false,
+   "primary_ci95": [
+    -0.012115256426280049,
+    0.002200524255965418
+   ],
+   "primary_text_minus_front_pp": null
+  }
+ },
+ "mutants": [
+  {
+   "caught": true,
+   "gate": "raises",
+   "mutant": "one embedding byte flipped"
+  },
+  {
+   "caught": true,
+   "gate": "raises",
+   "mutant": "two embedding row IDs swapped"
+  },
+  {
+   "caught": true,
+   "gate": "raises",
+   "mutant": "float64 array in place of float32"
+  },
+  {
+   "caught": true,
+   "gate": "raises",
+   "mutant": "Fortran-ordered array"
+  },
+  {
+   "caught": true,
+   "gate": "raises",
+   "mutant": "unsafe member name"
+  },
+  {
+   "caught": true,
+   "gate": "raises",
+   "mutant": "supplement replaces different bytes"
+  },
+  {
+   "caught": true,
+   "gate": "gradient_at_coefficients",
+   "mutant": "text coefficient +1e-3"
+  },
+  {
+   "caught": true,
+   "gate": "gradient_at_coefficients",
+   "mutant": "one fitting label flipped"
+  },
+  {
+   "caught": true,
+   "gate": "selection_counts_independent",
+   "mutant": "selection count +1"
+  },
+  {
+   "caught": true,
+   "gate": "threshold_search_independent",
+   "mutant": "frozen threshold +1e-6"
+  },
+  {
+   "caught": true,
+   "gate": "selection_tie_rule",
+   "mutant": "selected candidate changed"
+  },
+  {
+   "caught": true,
+   "gate": "scores_from_saved_coefficients",
+   "mutant": "one saved score +1e-8"
+  },
+  {
+   "caught": true,
+   "gate": "coefficient_radius_available",
+   "mutant": "replay radius entry deleted"
+  },
+  {
+   "caught": true,
+   "gate": "coefficient_radius_available",
+   "mutant": "replay radius under a wrong key"
+  },
+  {
+   "caught": true,
+   "gate": "replay_threshold_value",
+   "mutant": "replayed threshold +0.5"
+  },
+  {
+   "caught": true,
+   "gate": "replay_scores_within_bound",
+   "mutant": "one replayed score +0.5"
+  },
+  {
+   "caught": true,
+   "gate": "replay_quota_masks",
+   "mutant": "replayed score moved into the routed set"
+  },
+  {
+   "caught": true,
+   "gate": "metric_recount_independent",
+   "mutant": "reported correct count +1"
+  }
+ ],
+ "schema_version": 1,
+ "scope": "Full numerical refit of all 12 Study 4 configurations (36 candidate pairs, 72 serialized heads, 54 unique problems) from the 176 returned frozen arrays, with selection, thresholds, 24 score vectors, deferral masks and reported metrics. Does not regenerate embeddings from model weights, re-select a method, or measure serving.",
+ "status": "PASS_FULL_TEXT_REFIT_REPRODUCED",
+ "tolerances": {
+  "coefficient_radius_factor": 2.0,
+  "convergence_recompute_slack_abs": 1e-09,
+  "embedding_row_l2_norm_abs": 1e-05,
+  "gradient_norm_same_coefficients_abs": 1e-09,
+  "independent_newton_gradient_inf_norm": 1e-10,
+  "independent_newton_max_iterations": 100,
+  "objective_same_coefficients_abs": 1e-09,
+  "protocol_gradient_inf_norm": 1e-06,
+  "rounding_floor_abs": 1e-09,
+  "score_same_coefficients_abs": 1e-09,
+  "standardization_abs": 1e-10,
+  "threshold_same_coefficients_abs": 1e-09
+ },
+ "tolerances_sha256": "db43c0357fe600db2f1db643a89db90150ab3f825de49050e4900a95b1979b44"
+}

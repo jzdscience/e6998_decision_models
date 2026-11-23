@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "archive": "audit-source-history-2026-11-22.bundle",
+  "sha256": "5102c937a390176c948b8c3b708f4d77173918799930c1e90c7fd9fcb05d29f0",
+  "bytes": 6205275,
+  "required_commits": [
+    "797aff1edfe17d7daaf93551e6cfc236035b6945",
+    "1b70899bbcf15ee686df04b36e0c333a2fc21e5c",
+    "8b5370d8aea7ed57dc42c92f4fe07bcf023a8e07",
+    "7c81947d8ed51b18ace9ba8ae0dad0476c9b6b19",
+    "4b4e38ab9c040fe7eb02ae5075e87c595399d980",
+    "d1633be3e371c98ce491ae2a1b16bb8b935fb286",
+    "41dfb7547698691634fa0e5a4b8f87824436fc8f",
+    "cb817901f35401855cea7bd92cccc8551f46044d",
+    "5db9d5650c82667390e950126972a644bccf72bf",
+    "ced73ff0ae3d62f300cb99c84dba3439f7ea01d4"
+  ],
+  "bundle_heads": {
+    "refs/heads/anli-budget-serving-2026-11-16": "cb817901f35401855cea7bd92cccc8551f46044d"
+  },
+  "purpose": "Frozen source provenance for original audits and legacy runtime regression tests. External to the submission Git repository.",
+  "restore": "python3 scripts/restore_audit_history.py --bundle /path/to/audit-source-history-2026-11-22.bundle",
+  "history_policy": "Import objects only; do not create branches, tags, remotes or ancestry links to the original commits."
+}

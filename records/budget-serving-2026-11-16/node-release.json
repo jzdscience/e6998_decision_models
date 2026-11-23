@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-16",
+  "status": "PUBLISHED_SOFTWARE_NODE_PENDING",
+  "branch": "anli-budget-serving-2026-11-16",
+  "commit": "cb817901f35401855cea7bd92cccc8551f46044d",
+  "parent": "41dfb7547698691634fa0e5a4b8f87824436fc8f",
+  "remote": "https://github.com/jzdscience/e6998_llm_genai_decision_study.git",
+  "publication": "Normal new-branch push; git ls-remote returned the exact commit. No force push or merge into main.",
+  "claude": {
+    "model": "claude-opus-5-5",
+    "effort": "max",
+    "release_session_exit": 0
+  },
+  "root_acceptance": {
+    "reviewed": [
+      "Freeze bindings and inventory",
+      "Attempt history",
+      "Malformed HTTP response recording and replay",
+      "Trace writer",
+      "50-path release diff and clean worktree"
+    ],
+    "committed_inventory_files_verified": 48,
+    "inventory_mismatches": [],
+    "preserved_frozen_scientific_files": 312,
+    "other_baseline_change": "Finder metadata decision_study/.DS_Store only",
+    "paper_table8_tex_and_pdf_accepted_hashes_unchanged": true,
+    "tests_reviewed_from_logs": "Clean release: 828 passed, 46 conditional skips, 64 subtests; main budget/archive: 107 passed, 2 Linux-native skips; 7 final isolated mutants caught"
+  },
+  "node_source_directory": "/home/zhanj289/e6998/decision-study-budget-serving",
+  "runtime_root": "/home/zhanj289/e6998/decision-study",
+  "command": "bash scripts/run_budget_serving.sh /home/zhanj289/e6998/decision-study",
+  "output": "/home/zhanj289/e6998/decision-study/results/aux-anli-budget-serving-v1",
+  "return_files": "Download the files named by exports/TRANSFER-*.json, including embedding archive parts, together with the manifest.",
+  "limits": [
+    "Real GPU preflight and formal cells pending",
+    "Native Linux ownership checked automatically on node",
+    "Embedding archive is not a full text-head refit",
+    "Offline audit requires this exact released source"
+  ]
+}

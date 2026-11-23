@@ -1,0 +1,140 @@
+{
+  "status": "PASS_PAPER_DEMO_INTEGRATION",
+  "accepted_at": "2026-11-18T18:37:57.575460+00:00",
+  "repo_head": "5db9d5650c82667390e950126972a644bccf72bf",
+  "commit_or_push": false,
+  "execution": {
+    "primary": "Claude Code Opus5.5",
+    "effort": "max",
+    "session": "2583bfb5-dd25-4b6f-b1ec-bcdfc664267e",
+    "final_cli_exit": 0,
+    "acceptance": "Codex Root with bounded independent reviews"
+  },
+  "evidence": [
+    "records/budget-serving-return-2026-11-18-acceptance.json",
+    "records/learnability-embeddings-refit-2026-11-18-acceptance.json"
+  ],
+  "paper": {
+    "pages": 20,
+    "figure7_page": 14,
+    "table10_page": 15,
+    "table8_page": 12,
+    "original_tables_1_to_9_byte_identical": true,
+    "original_figures_1_to_6_source_byte_identical": true,
+    "new_table_display_values_checked": 160,
+    "source_matches_passing_build": true,
+    "pdf_matches_passing_build": true,
+    "undefined_references": 0,
+    "overfull_boxes": 0,
+    "type3_fonts": 0,
+    "underfull_boxes_cosmetic": 47
+  },
+  "demo": {
+    "url": "http://127.0.0.1:7860/",
+    "new_tab": "Budget serving",
+    "measured_cells": 60,
+    "offers": 269195,
+    "rate_slo_combinations_checked": 8,
+    "median_values_checked_against_counts": 40,
+    "existing_tabs_checked": 7,
+    "mobile_widths_checked": [
+      360,
+      390
+    ],
+    "page_errors": 0,
+    "console_errors": 0,
+    "model_calls": 0,
+    "source_verified_portable_bundle": true
+  },
+  "validation": {
+    "strict_steps_passed": 8,
+    "pytest_passed": 1038,
+    "pytest_skipped_conditional": 22,
+    "subtests_passed": 64,
+    "baseline_tests_passed": 65,
+    "new_tests": 48,
+    "isolated_mutants_detected": 12,
+    "serial_repeats_of_conflicted_test_passed": 3,
+    "prior_failures_preserved": [
+      {
+        "cause": "TMPDIR was set within source checkout; isolation guards correctly refused it",
+        "log": ".validation/budget-integration-2026-11-18/claude/reproduce-strict-full.log"
+      },
+      {
+        "cause": "Concurrent full suites contended for fixed fake-service TCP18380; timestamp overlap verified",
+        "log": ".validation/budget-integration-2026-11-18/claude/reproduce-strict-full-2.log"
+      }
+    ]
+  },
+  "preservation": {
+    "baseline_files": 602,
+    "unchanged": 585,
+    "changed_intended": [
+      "decision_study/lab/learnability_view.py",
+      "README.md",
+      "README_ZH.md",
+      "decision_study/lab/app.py",
+      "decision_study/lab/cli.py",
+      "docs/CURRENT_STATE.md",
+      "docs/EXPERIMENT_LOG.md",
+      "docs/LAB_CURRENT_ZH.md",
+      "docs/PRESENTATION_ZH.md",
+      "docs/README.md",
+      "docs/START_HERE_ZH.md",
+      "paper/README.md",
+      "paper/figures/make_figures.py",
+      "paper/main.pdf",
+      "paper/main.tex",
+      "reports/README.md",
+      "scripts/reproduce_cpu.sh"
+    ],
+    "missing": [],
+    "frozen_reports_records_configs_and_scientific_source_preserved": true
+  },
+  "scope": [
+    "Retrospective service study on1737already-viewed eligible-dev inputs; no new independentquality claim.",
+    "Three-repeat ranges are descriptive, notconfidence intervals.",
+    "Fullrefit uses archived embeddings; embeddings were not regenerated from modelweights.",
+    "Allchanges remainlocal; noGPU run, commit, push or externalpublication."
+  ],
+  "artifact_sha256": {
+    "README.md": "2f84d4247c607043982be413e62497397cdd27dedf3b3d82fbf012fd1280c7bb",
+    "README_ZH.md": "cc386c5e217bbe65e0d5c5ada6ee7f1ccc635e686b2792eca478e31a48764af4",
+    "decision_study/lab/app.py": "d14c6b79a58d6aa9b61e59ad8df51329a67b9d6b71815a8f5d0a2166c8851215",
+    "decision_study/lab/cli.py": "41030b329cb5d8df4740efa837e38110a475afd17a80f8255a4c25cf63180d2e",
+    "decision_study/lab/learnability_view.py": "e5cab8520ec1afe4ba960ab180110748143267e91cec377e5c9b988e7dfddaad",
+    "decision_study/lab/serving_budget.py": "1a7acdbea49e75d5acaeed8e2314aa932a15b223dcc62dadf410a83f0c8aadfa",
+    "decision_study/lab/serving_budget_view.py": "84fae03ce1c9437bb24eb35a333684c06e32ae526fa0aa779e5163fd985d42fc",
+    "docs/CURRENT_STATE.md": "5a68db93d625642b7d2138b07130160f75ef2d44526a736676c258bac44bf50f",
+    "docs/EXPERIMENT_LOG.md": "02d340d1e7b06d12c9a3d8dc0ad495cddd401d50f6bf960e0f5fc49f9be30876",
+    "docs/LAB_CURRENT_ZH.md": "d8fc90c549cfa2e9f4b65325b7a4db9f10f57b540fad93221be9fca836c0586f",
+    "docs/PRESENTATION_ZH.md": "50b94667c448688d03fc930546b4c718494a53ffe8364ab7924000e6bd1f42d9",
+    "docs/README.md": "f2bc38760be882cbd17977a9c2cb03c4a3d2f6e6acd66aa4764a6937834197ba",
+    "docs/START_HERE_ZH.md": "e21104fd592ad9747f7dc580f74237bc9edf38613b32dcdb568d5a5456146822",
+    "paper/README.md": "7164adeb6005b96050c9937627b54ab1559fd4323583fe74c19ce36711e72d74",
+    "paper/figures/fig_budget_serving.pdf": "c215510b31b75eda64fd63e8b0a0f0816fecc74563dbfa09257c2d0004fb71b4",
+    "paper/figures/make_figures.py": "dc4580e4374b264657af50e1911051c7dd782bb97396cfffadd849ba58d4c58c",
+    "paper/main.pdf": "833f29b7b3f24af145844c535f8e6be6fba6886c20e43100b531dd306e0bcfa2",
+    "paper/main.tex": "870c0b930a598a6ba134a8b544a1de227a79f11befeb2134e25aa426673a5f3a",
+    "reports/README.md": "71df293379d73b625334376d38170c3bce013aba1a6ec0ca65d829367f2050ca",
+    "reports/decision-lab-budget-serving-2026-11-18/accepted/budget-serving-audit-receipt.json": "df167c48dd7c26fca354fa99b418e120d8d9217123c8329f1ba23e9a4854ccbc",
+    "reports/decision-lab-budget-serving-2026-11-18/accepted/budget-serving-cells.csv": "f05d91a7708e8a5e19919e52fa254bead4437d7b44e3e1a0e0aa96f1db188b9d",
+    "reports/decision-lab-budget-serving-2026-11-18/accepted/budget-serving-paired.csv": "ede3de4e3b890692af408d45f30727d1c614a625251a77279134652980640d09",
+    "reports/decision-lab-budget-serving-2026-11-18/accepted/budget-serving-summary.csv": "35be1fad26230cd65b9c04d4d3459ca051d357ec01e9e0838e4d04878c0c9bf4",
+    "reports/decision-lab-budget-serving-2026-11-18/accepted/learnability-refit-summary.json": "98bd826e94b3b1a3809326b702f79fc54c23adaf63455e9143ed8925a85e4641",
+    "reports/decision-lab-budget-serving-2026-11-18/budget_serving.json": "5c639474c86377616ad15d8d5d45af97df2c5b775f41982d441adc4e4a75d8d7",
+    "reports/decision-lab-budget-serving-2026-11-18/manifest.json": "03e9d9becd976d2156a061d1d46b9b4cc10a39970e1efa9292bebcacfe36b6af",
+    "scripts/reproduce_cpu.sh": "2845aaeef2b814c17094946b2ed3a12b8831305c8fc72202360d1ff97b2aeda4",
+    "tests/test_lab_budget_serving.py": "d8d8413d7a81f251e53c2209163f086adef6ee9f22ef2868bba3fe872d1fa0b2"
+  },
+  "validation_sha256": {
+    "root-browser-check.json": "ff28195a8a776ac606fb289bd40e1c393d43b754dbfe668c400a50d15564241f",
+    "root-reproduce-strict.log": "111b31c9d5e46c5ab6e979c7f27d0b1fd9b1d59c654b81fc18fbccc734f72df2",
+    "root-reproduce-strict-exit.json": "839baa0d5f068f758c881ae9b76ff29f2fb75ac40ab7ddb014ae70a0564f1866",
+    "paper-review-final.md": "c22545e7d23bb3cedb50160ea3674d1088515b20b57a145dde63d028395c51bf",
+    "lab-review.md": "8a8d3aa9a6926066ef24d957383fb1e03fce5f5d94e9492aa2873d2ada96a3b8",
+    "claude/HANDOFF.md": "cfa4a6bfcf27cbab5982f0007a2a2fe83b637e4a90cb507ac459b2ee483fd330",
+    "claude/mutation/mutation-results.json": "dde8a09d413247d1933fd876ab9af6b59d099d90af4ae8fdfbe9481643476654",
+    "claude/browser/browser-report.json": "55559a0bd7381d2929b82909ad283c192ff6e53714f17bdea9ae99dd21d8cc9c"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "status": "PASS_PAPER_DEMO_EDITORIAL_REVIEW",
+  "accepted_at": "2026-11-18T21:57:11.967999+00:00",
+  "repo_head": "5db9d5650c82667390e950126972a644bccf72bf",
+  "commit_or_push": false,
+  "execution": {
+    "primary": "Claude Code Opus 5.5",
+    "effort": "max",
+    "session": "378f9652-1d34-4664-a7e9-32590694589b",
+    "cli_exit": 0,
+    "closeout_cli_exit": 0,
+    "closeout_note": "Root bounded the completed implementation turn and resumed the same max-effort session for status documentation and handoff only.",
+    "acceptance": "Codex Root with independent scientific and documentation delta reviews"
+  },
+  "scope": [
+    "Remove the standalone Reproducibility section and operational bundle table; retain Code and data availability in Section 4 and move operational detail to docs/REPRODUCIBILITY.md.",
+    "Review and edit the complete manuscript and all eight demo tabs for scientific accuracy and natural prose.",
+    "Preserve frozen results, all ten experimental table bodies, figures, protocols, receipts, and scientific implementation."
+  ],
+  "course_requirement_check": {
+    "sources": [
+      "../Project-Deliverables-slides.pdf",
+      "../COMSE6998_007_2026_3_syllabus.pdf"
+    ],
+    "separate_reproducibility_section_required": false,
+    "repository_reproducibility_and_tutorial_retained": true,
+    "note": "Course reviewer read the complete syllabus and deliverables slides; Methods and reproducible repository/tutorial remain required."
+  },
+  "paper": {
+    "pages": 19,
+    "experimental_tables": 10,
+    "experimental_tabular_bodies_byte_identical": true,
+    "figures": 7,
+    "figure_pdf_files_byte_identical": 6,
+    "availability_section": 4,
+    "conclusion_section": 8,
+    "ta_table": 11,
+    "table8_page": 12,
+    "table10_page": 15,
+    "ta_table_page": 19,
+    "source_matches_inspected_b10": true,
+    "pdf_matches_inspected_b10": true,
+    "independent_build": {
+      "status": "PASS",
+      "exit_code": 0,
+      "command": "TMPDIR=/private/tmp bash scripts/reproduce_cpu.sh --strict --only lab,figures,paper",
+      "steps": [
+        "lab",
+        "figures",
+        "paper"
+      ],
+      "output_dir": "/private/tmp/decision-study-repro.2SuGEN",
+      "figures_byte_identical": [
+        "fig_budget_serving.pdf",
+        "fig_budget_transfer.pdf",
+        "fig_learning_curve.pdf",
+        "fig_rescue_harm.pdf",
+        "fig_serving.pdf",
+        "fig_upgrade_serving.pdf"
+      ],
+      "source_identical": true,
+      "pdf_identical": false,
+      "pdf_warnings": {
+        "overfull": 0,
+        "undefined": 0
+      },
+      "type3_font_count": 0,
+      "pdf_text_and_page_breaks_identical": true,
+      "pdf_binary_difference_note": "Independent build uses a different build timestamp; extracted layout text and page breaks match. The published PDF is byte-identical to the inspected b10 build."
+    },
+    "scientific_review": "PASS at final source SHA; corrected allocation disclosure, statistical wording, fitted/frozen distinction, and scope of throughput claims; no result values changed.",
+    "visual_review": "All 19 pages inspected; final changed pages rechecked; no cropping or overlapping text."
+  },
+  "demo": {
+    "url": "http://127.0.0.1:7860/",
+    "tabs_checked": 8,
+    "api_configurations_checked": 56,
+    "learnability_configurations_checked": 48,
+    "budget_rate_slo_combinations_checked": 8,
+    "budget_median_values_checked": 40,
+    "mobile_widths_checked": [
+      360,
+      390
+    ],
+    "v1_exploratory_sandbox_checked": true,
+    "page_errors": 0,
+    "console_errors": 0,
+    "external_requests": 0,
+    "model_calls": 0,
+    "final_server_source_matches_checked_source": true,
+    "analytics_enabled": false
+  },
+  "validation": {
+    "focused_lab_tests_passed": 192,
+    "focused_lab_tests_skipped": 8,
+    "skip_reason": "Optional archived V1 evidence unavailable to these tests; live V1 views and policy sandbox were checked independently.",
+    "reproduce_script_tests_passed": 6,
+    "final_overview_semantic_test_passed": 1,
+    "total_distinct_tests_passed": 199,
+    "selected_strict_steps_passed": [
+      "lab",
+      "figures",
+      "paper"
+    ],
+    "full_suite_note": "The earlier same-day integration acceptance ran all eight strict steps. This editorial change was checked with focused tests and selected strict steps, without rerunning GPU experiments or raw statistical analyses.",
+    "prose_review": "Full manuscript and demo copy manually reviewed; mechanical phrase checks used as a supplement, not a claim about authorship.",
+    "new_guide_local_links_checked": 21,
+    "git_diff_check": "PASS"
+  },
+  "preservation": {
+    "baseline_files": 614,
+    "unchanged_files": 596,
+    "changed_files": [
+      "README.md",
+      "README_ZH.md",
+      "decision_study/lab/app.py",
+      "decision_study/lab/followup_view.py",
+      "decision_study/lab/learnability_view.py",
+      "decision_study/lab/serving_budget_view.py",
+      "docs/CURRENT_STATE.md",
+      "docs/EXPERIMENT_LOG.md",
+      "docs/LAB_CURRENT_ZH.md",
+      "docs/PRESENTATION_ZH.md",
+      "docs/README.md",
+      "docs/START_HERE_ZH.md",
+      "paper/README.md",
+      "paper/main.pdf",
+      "paper/main.tex",
+      "reports/README.md",
+      "tests/test_lab_app.py",
+      "tests/test_lab_learnability.py"
+    ],
+    "missing_files": [],
+    "protected_changes": [],
+    "scientific_table_numeric_sequences": {
+      "tab:data": true,
+      "tab:direct": true,
+      "tab:risk": true,
+      "tab:prob": true,
+      "tab:routing": true,
+      "tab:oracle": true,
+      "tab:allrouting": true,
+      "tab:learn": true,
+      "tab:serving": true,
+      "tab:budgetserving": true
+    },
+    "removed_bundle_table": true,
+    "removed_standalone_reproducibility": true,
+    "unknown_references": [],
+    "duplicate_labels": [],
+    "citation_keys_preserved": true,
+    "model_revisions_retained_in_paper": {
+      "139fdd94": true,
+      "416088f7": true,
+      "18a17f73": true,
+      "851bf6e8": true,
+      "c2022362": true,
+      "1110a243": true
+    },
+    "source_sha256": "4463c63cb1d8f2c92cb1a4f6ecb2d9589a3c71cc772ebbfb56e31c7a7a956608",
+    "pdf_sha256": "47f46e93820f2da210efcc94f8f4a71208aafaab7b27311464012e52ec6dec2e",
+    "status": "PASS"
+  },
+  "prior_acceptance": "records/budget-integration-2026-11-18-acceptance.json",
+  "artifacts": {
+    "README.md": "a9a318f8a07a91c7d87d341a2864978006b5909410cca52fe6f671d2d19df309",
+    "README_ZH.md": "a7ab8263d551c1cd2c19b35087f5d3ff918ba4e20d65c095143dfe580f7c95ca",
+    "decision_study/lab/app.py": "2ad661343d21dd79514d0dfcb36275a5ecdae7df8075aeccdfa71a8d8425baed",
+    "decision_study/lab/followup_view.py": "c9e594b4e184f35809097a7ed41823116a4096a7a5aa58f0ab1864d9b02ad8df",
+    "decision_study/lab/learnability_view.py": "768579ced383d3ddfa402cee05a36474e33cd52a06c25bcb9f8ee2d0b050e6ff",
+    "decision_study/lab/serving_budget_view.py": "fa3663cef29a6960653bd88d07fc041070f12a5740ab19163d0364b0237c5d84",
+    "docs/CURRENT_STATE.md": "47e5889615d20cba50849f0d392eafa424b297c618cc6e76155cdea9d0d35405",
+    "docs/EXPERIMENT_LOG.md": "492eb0e14a0530a0e239dec02671083f1640607d6d0ff05e6b75766a680a0b4e",
+    "docs/LAB_CURRENT_ZH.md": "0fd053bab1205f80b32490af934a0fc1668ad12aac685e5d17a94d2b360e753d",
+    "docs/PRESENTATION_ZH.md": "2985c60473812471f5fdf9a7a7ef30ad5db1be8cb93cdb2ce784b4c1433f8946",
+    "docs/README.md": "abc3f843d26535834e8df76981057caf4f72582e06cad72b7e6c1a4aec4b9cde",
+    "docs/REPRODUCIBILITY.md": "dbb6db5079bc79b5d06153ad77dda97435b070aeecb6b976b160db3e484c2ca0",
+    "docs/START_HERE_ZH.md": "3fb25091b879754041058997c666069fed476387a6483d507c955d89e6f6af89",
+    "paper/README.md": "6ffa2cc3e1c4a33e804da09f69c31aed4c69c02a496d8c52ae9eb8cac30630c6",
+    "paper/main.pdf": "47f46e93820f2da210efcc94f8f4a71208aafaab7b27311464012e52ec6dec2e",
+    "paper/main.tex": "4463c63cb1d8f2c92cb1a4f6ecb2d9589a3c71cc772ebbfb56e31c7a7a956608",
+    "reports/README.md": "117a8fb125b53d2ef519a1542aa6608910c0f632a7f622a14aafd8c1ec6c2907",
+    "tests/test_lab_app.py": "4f4cd89f49a8724e79033440f61a3c3b7c122d11633ca82289a7e4eea592a854",
+    "tests/test_lab_learnability.py": "1546c96fb31d11109bbe2ac822c3111ca8b1bbf086e9d1bcd8bb8c04807d03d9",
+    ".validation/paper-demo-polish-2026-11-18/root-live-api.json": "22a611d1a1b463b162cb069c51c3f546e1290abcf7094046228007ecb1b9c5c3",
+    ".validation/paper-demo-polish-2026-11-18/root-browser-check.json": "0bd12702831a60a20f5b9597d75ad6432a35c26e07003ac645c35c2931d1eece",
+    ".validation/paper-demo-polish-2026-11-18/root-sandbox.json": "29a19c60da70531016b73a64ad34a210fdcd1077dd7c8dec7ed6b9c35eebe197",
+    ".validation/paper-demo-polish-2026-11-18/root-final-smoke.json": "a5a6a3f65e71372bd689e2ff0bd8a174758ab904c70ec53d9a99d59bdb74e88f",
+    ".validation/paper-demo-polish-2026-11-18/root-strict.json": "4708d036df3e8895326a5da04b0b6797d0a66f8896904943b6aeb6b895c9d7ba",
+    ".validation/paper-demo-polish-2026-11-18/root-preservation.json": "928fb6b103de4ff185a199d2294f4dd4a4aa2ab7de76168b2e3d0fa5c5fed4e1",
+    ".validation/paper-demo-polish-2026-11-18/root-docs-review.json": "1bfa89a7fcd1dfdd4607d72733693b663952ccf09707f9774bcaebe7f325aa8b",
+    ".validation/paper-demo-polish-2026-11-18/root-overview-test.log": "5437559608b147d19e40eb23c13346ee8820bd7fac413285cd114325ff79df4a",
+    ".validation/paper-demo-polish-2026-11-18/claude/HANDOFF.md": "36d1479e358a10478e95a0b8b39ab421ec67efcc945a57b0c90776b37b37b2cd",
+    ".validation/paper-demo-polish-2026-11-18/claude/tests/pytest-lab.log": "af74d1a8d272a9f942cc269df184ec5009fce8c172ed6d821ada5e5bc609b525",
+    ".validation/paper-demo-polish-2026-11-18/claude/tests/pytest-reproduce-cpu.log": "04478de98b6df1d9e097c0beff49c2fa4a99b3930a1f0d934abb2c8c77958d62",
+    ".validation/paper-demo-polish-2026-11-18/claude/tests/reproduce-strict-lab-figures-paper.log": "8c5889f5868139bc879f185f9fc7ac70260458e3f5f39f7e06df1239187c4cf9"
+  },
+  "limitations": [
+    "This revision is local and uncommitted/unpushed; fresh-install instructions were not exercised in a newly downloaded environment.",
+    "The independent PDF build has a different metadata timestamp; layout text and page breaks match. Published PDF matches the visually inspected b10 build exactly.",
+    "Scientific limitations, uncertainty and retrospective selection remain stated in the paper and demo."
+  ]
+}

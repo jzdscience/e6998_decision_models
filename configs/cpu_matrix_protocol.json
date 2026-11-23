@@ -1,0 +1,789 @@
+{
+  "schema_version": 1,
+  "protocol": "cpu-matrix-v1",
+  "revision": 1,
+  "status": "approved_before_formal_fitting",
+  "authorized_by": "Ju (2026-11-11): complete the 12 missing CPU baseline cells (SQuAD 2.0 S1 test, S2 holdout, ANLI test) with Codex review and Claude Code implementation under a separate retrospective protocol.",
+  "scope": "Four fixed CPU recipes (TF-IDF + logistic regression and frozen MiniLM + logistic regression, each with 400 and 1,600 task labels) on SQuAD 2.0 answerability S1 test (2,000), S2 holdout (4,000) and ANLI official test (3,200): 8 classifier fits, 12 cells, 36,800 new predictions. The 4 existing CLINC CPU cells and all 20 LLM cells stay unchanged. No routing, no service or SLO measurement, no new routers.",
+  "retrospective_notice": "Every evaluation set was evaluated in earlier studies (S1 in Study 1, S2 in Study 2, ANLI in Study 3 and the direct matrix). Isolation holds for this run only: all eight classifiers and all predictions are frozen before this run's first test-label read. The earlier blank CPU cells meant 'not evaluated under the CLINC-only scope', not 'inapplicable'.",
+  "seed": 6998,
+  "rank_namespace": "cpu-matrix-v1",
+  "tasks": {
+    "squad": {
+      "labels": [
+        "answerable",
+        "unanswerable"
+      ],
+      "strata": [
+        "answerable",
+        "unanswerable"
+      ],
+      "fields": {
+        "prefix": "Passage:\n",
+        "delimiter": "\n\nQuestion:\n",
+        "field_a": "passage",
+        "field_b": "question",
+        "first_text_hash": "context_hash"
+      },
+      "evaluation_datasets": [
+        "squad1",
+        "squad2"
+      ]
+    },
+    "anli": {
+      "labels": [
+        "entailment",
+        "neutral",
+        "contradiction"
+      ],
+      "strata": [
+        "R1/entailment",
+        "R1/neutral",
+        "R1/contradiction",
+        "R2/entailment",
+        "R2/neutral",
+        "R2/contradiction",
+        "R3/entailment",
+        "R3/neutral",
+        "R3/contradiction"
+      ],
+      "fields": {
+        "prefix": "Premise:\n",
+        "delimiter": "\n\nHypothesis:\n",
+        "field_a": "premise",
+        "field_b": "hypothesis",
+        "first_text_hash": "premise_hash"
+      },
+      "evaluation_datasets": [
+        "anli"
+      ]
+    }
+  },
+  "datasets": [
+    "squad1",
+    "squad2",
+    "anli"
+  ],
+  "recipes": [
+    "tfidf400",
+    "tfidf1600",
+    "minilm400",
+    "minilm1600"
+  ],
+  "budgets": [
+    400,
+    1600
+  ],
+  "fits": [
+    "squad-tfidf400",
+    "squad-tfidf1600",
+    "squad-minilm400",
+    "squad-minilm1600",
+    "anli-tfidf400",
+    "anli-tfidf1600",
+    "anli-minilm400",
+    "anli-minilm1600"
+  ],
+  "cells": [
+    "tfidf400-squad1",
+    "tfidf1600-squad1",
+    "minilm400-squad1",
+    "minilm1600-squad1",
+    "tfidf400-squad2",
+    "tfidf1600-squad2",
+    "minilm400-squad2",
+    "minilm1600-squad2",
+    "tfidf400-anli",
+    "tfidf1600-anli",
+    "minilm400-anli",
+    "minilm1600-anli"
+  ],
+  "total_predictions": 36800,
+  "selection": {
+    "rank_string": "{seed}|{rank_namespace}|{task}|{sample_id}",
+    "within_stratum_order": "ascending (sha256(rank_string) hex digest, sample_id)",
+    "quota_rule": "base, remainder = divmod(budget, number_of_strata); the first `remainder` strata in the listed order receive base + 1",
+    "nesting": "each stratum's budget-400 prefix lies inside its budget-1600 prefix, so train400 is an exact subset of train1600",
+    "training_order": "ascending sample_id",
+    "shared_across_families": "TF-IDF and MiniLM recipes of one task and budget use the identical ordered rows",
+    "labels": "fitting labels from the pinned prepared fit_gold.json only",
+    "quotas": {
+      "squad": {
+        "400": [
+          200,
+          200
+        ],
+        "1600": [
+          800,
+          800
+        ]
+      },
+      "anli": {
+        "400": [
+          45,
+          45,
+          45,
+          45,
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        "1600": [
+          178,
+          178,
+          178,
+          178,
+          178,
+          178,
+          178,
+          177,
+          177
+        ]
+      }
+    },
+    "expected_ids_fingerprints": {
+      "squad": {
+        "400": "e754227bdae5c58a9a889f577a264877ab60cd979b4dd4d4968237651fa197dd",
+        "1600": "0ed9132b918138b65cc108b43c50c6e4d03de6eab7d3fd1d34ce74f0b9ff97de"
+      },
+      "anli": {
+        "400": "341646580229f8c436d175b71a8742e8f3e46c537d5f81f7e985b5b7fe00bc47",
+        "1600": "f3bbcb2d477d59613034babc98aea508b99542b7d70b5f22ad4e22f6fd73365d"
+      }
+    }
+  },
+  "sources": {
+    "v2_prepared": {
+      "evidence_path": "results/solo-v2-prepared",
+      "files": {
+        "data/examples.jsonl": "f29fac859f0324e7ed7d4cf54bdc674472a27451695ee9fff545d635d23bb25b",
+        "data/fit_gold.json": "e44283e1775f8085c09ee9770e98038d527e4810a7e50626cc4240ab76078e9b",
+        "data/manifest.json": "75d13d4cf5a0c55bcf18956871cb5fa6c300b155b9eaff75ea5d40cdf525e575"
+      },
+      "verifier": "decision_study.v2.data_v2.verify_fit (inputs and fit_gold; sealed/ never opened)"
+    },
+    "v3_prepared": {
+      "evidence_path": "results/solo-v3-prepared",
+      "files": {
+        "data/examples.jsonl": "a470ad0143224dd87906059651efc74b1c8342445dcfbffcea11768f37618544",
+        "data/fit_gold.json": "11549e5ecf9467fcfe7d6a30366d08acd2a9340ea0ebfcfecca491bb458cda73",
+        "data/manifest.json": "176177766356fd857303a4aa4974358ae652eff9462331d8e1e142fc42fcfaaf"
+      },
+      "verifier": "decision_study.v3.data.verify_fit (inputs and fit_gold; sealed/ never opened)"
+    },
+    "matrix_bundle": {
+      "sha256": "689c0b68f5cb4fa094568ece96aea064e32de58aa8b78eea469db17a7e6875a2",
+      "bytes": 11144379,
+      "archived_as": "records/bundles/direct-matrix-formal-20261112-045015-689c0b68f5cb.zip (evidence root)",
+      "accepted_record": "records/direct-matrix-formal-2026-11-11-acceptance.json"
+    }
+  },
+  "pools": {
+    "squad": {
+      "source": "v2_prepared",
+      "selector": {
+        "task": "squad",
+        "split": [
+          "calibration",
+          "validation"
+        ]
+      },
+      "source_split": "train",
+      "rows": 2000,
+      "groups": 347,
+      "role_label_counts": {
+        "calibration/answerable": 500,
+        "calibration/unanswerable": 500,
+        "validation/answerable": 500,
+        "validation/unanswerable": 500
+      },
+      "ids_fingerprint": "3f41a3dfdd2e5cfebede9f0226ea82a02245aa8de4b199e820dcf2228fccb1b2",
+      "note": "Former V2 calibration 1,000 plus validation 1,000 (all official-train articles) are repurposed as one fitting-only pool. No tuning, threshold or validation claim uses them."
+    },
+    "anli": {
+      "source": "v3_prepared",
+      "selector": {
+        "task": "anli",
+        "split": [
+          "calibration"
+        ]
+      },
+      "source_split": "train",
+      "rows": 1800,
+      "groups": 1352,
+      "role_label_counts": {
+        "R1/contradiction": 200,
+        "R1/entailment": 200,
+        "R1/neutral": 200,
+        "R2/contradiction": 200,
+        "R2/entailment": 200,
+        "R2/neutral": 200,
+        "R3/contradiction": 200,
+        "R3/entailment": 200,
+        "R3/neutral": 200
+      },
+      "ids_fingerprint": "7a8ce4af6a456d9def6ef80cebfce6c9b224677e0d9620debb2a0a0cdcec15f7",
+      "note": "V3 calibration only (200 per round x class). It inherits V3's exclusion of every training premise or input that occurs in any official test round and its duplicate/conflict resolution. V3 validation 900 and development 90 stay unused."
+    }
+  },
+  "evaluation_sets": {
+    "squad1": {
+      "label": "SQuAD 2.0 answerability, Study 1 test (official dev articles)",
+      "member": "data/formal/squad1.jsonl",
+      "member_sha256": "cc0c2b6effee816ea35791a1ffb81b311315a434af00a6bd4ce2ec1355f755dc",
+      "count": 2000,
+      "groups": 35,
+      "cluster": "article",
+      "ids_fingerprint": "44571010cf3fbe51ad5c597a3866dfbfd4292cf36545744ad67a39e9ea10807b",
+      "rows_fingerprint": "6c5a3982225a9827b153a62e09fb11a2df57f1421b2da6825def87087801c887",
+      "cross_check": null
+    },
+    "squad2": {
+      "label": "SQuAD 2.0 answerability, Study 2 article-disjoint holdout (official train articles)",
+      "member": "data/formal/squad2.jsonl",
+      "member_sha256": "69f55de5c3c9cc0dc307bbe8e61f2c9e958e45f7c94fee912de3a330262db2cc",
+      "count": 4000,
+      "groups": 57,
+      "cluster": "article",
+      "ids_fingerprint": "1bbffd622956738a338b6177f58de792b3f979f162e9d73570f90a4c7ca289d0",
+      "rows_fingerprint": "abe8084c079f8f7773b0f0fdc0bc1de724067e2cec814701b044dadbe32d4b43",
+      "cross_check": {
+        "source": "v2_prepared",
+        "selector": {
+          "task": "squad",
+          "split": "holdout"
+        }
+      }
+    },
+    "anli": {
+      "label": "ANLI official test R1-R3 (Study 3)",
+      "member": "data/formal/anli.jsonl",
+      "member_sha256": "b344213dc61d4a56049d4c6013f2ce63fdff2b36b4cb2a19545c6d20f6137288",
+      "count": 3200,
+      "groups": 2854,
+      "cluster": "normalized premise",
+      "ids_fingerprint": "738ba054c268bd983394f8985f195069c5c7ccbaedfe0bb5120a71e0dcfdb14d",
+      "rows_fingerprint": "bb6e85e58aebafd59a009a7d61eb0ad1f5f2943fb5dcfc2238113a2436819d79",
+      "cross_check": {
+        "source": "v3_prepared",
+        "selector": {
+          "task": "anli",
+          "split": "holdout"
+        }
+      }
+    }
+  },
+  "gold": {
+    "squad1": {
+      "member": "sealed/squad1-gold.json",
+      "subset_fingerprint": "127d81ccdf81873484d915f3603afd8081bede3059c0cefdec0e14f6f138240a"
+    },
+    "squad2": {
+      "member": "sealed/squad2-gold.json",
+      "subset_fingerprint": "27c4a9c22bfd48a0fcf4c1632b2f3f52840739cf41730221ece124aee7f9ac0f"
+    },
+    "anli": {
+      "member": "sealed/anli-gold.json",
+      "subset_fingerprint": "50fda03ee9250e00094abb676f6bb1ea5c36c96ee744277f9ec7dd0b8fdd50dd"
+    },
+    "access": "Read only by evaluate (and audit), after freeze.json verifies and evaluation-access.json is written; the subset fingerprints are the direct-matrix pins of the same exported members."
+  },
+  "references": {
+    "startlux4b-squad1": {
+      "kind": "historical_reference",
+      "count": 2000,
+      "compact_predictions_hash": "8c0d0a8fca0d934bb49706e806a4ab84bb3287327200d3f78af6ba6cc3779b0b",
+      "accepted_correct": 1825,
+      "member": "references/startlux4b-squad1.jsonl"
+    },
+    "startlux9b-squad1": {
+      "kind": "new_retrospective",
+      "count": 2000,
+      "compact_predictions_hash": "0eae3ff2c2822d6b2033ca63c58ddd6e380cca46e80842e36149265721fb40d8",
+      "accepted_correct": 1843,
+      "member_prefix": "cells/startlux9b-squad1/predictions/startlux/",
+      "completion_member": "cells/startlux9b-squad1/completion.json",
+      "config_hash": "4fdb429fcd90aae01441f2d26245b9c02f1449c8194d4fb7b14547cff8fa0cf7",
+      "predictions_hash": "6945048356900c7487a287c3636bcfe663e2d18c9de2d4cd981ad7858750196f",
+      "completion_hash": "848cd9dd1212b83b343525910548d3ccf11bf6a2e23ae2cdbd404c9c88fe9134",
+      "shards": 80
+    },
+    "startlux4b-squad2": {
+      "kind": "historical_reference",
+      "count": 4000,
+      "compact_predictions_hash": "d80dc833a4271b5ffb54a8e7b58568f6189cdb319b889334a999258684d8dbc1",
+      "accepted_correct": 3671,
+      "member": "references/startlux4b-squad2.jsonl"
+    },
+    "startlux9b-squad2": {
+      "kind": "new_retrospective",
+      "count": 4000,
+      "compact_predictions_hash": "076a0334b89b9a22f0476dd42e0777a67793e0e17a5ed3446c976fceb06c4ec3",
+      "accepted_correct": 3746,
+      "member_prefix": "cells/startlux9b-squad2/predictions/startlux/",
+      "completion_member": "cells/startlux9b-squad2/completion.json",
+      "config_hash": "c09fa87f7abca485e1344debd255ed2b6d723cdd853dce2c659cae0f789d84a6",
+      "predictions_hash": "ae0083aeb9ea9d82034850563c5f9d0f3bbe08fba41e4e83debd53774729a68e",
+      "completion_hash": "c2aa05362b59e4fd475084c9724d5ecb22cd9700ca183331cc7876b6b160adec",
+      "shards": 160
+    },
+    "startlux4b-anli": {
+      "kind": "historical_reference",
+      "count": 3200,
+      "compact_predictions_hash": "e3d26f0d0576ce3685763be34b2e5d41ec54cd5364b4e30cb9558b1712de35ca",
+      "accepted_correct": 2374,
+      "member": "references/startlux4b-anli.jsonl"
+    },
+    "startlux9b-anli": {
+      "kind": "historical_reference",
+      "count": 3200,
+      "compact_predictions_hash": "9908fac7383b3318d2802b25f266f4f2fc731550a05001d7714f2b0cc055ecd9",
+      "accepted_correct": 2454,
+      "member": "references/startlux9b-anli.jsonl"
+    }
+  },
+  "tfidf": {
+    "options": {
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "lowercase": true,
+      "strip_accents": null,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "stop_words": null,
+      "min_df": 1,
+      "max_df": 1.0,
+      "max_features": null,
+      "binary": false,
+      "norm": "l2",
+      "use_idf": true,
+      "smooth_idf": true,
+      "sublinear_tf": false
+    },
+    "dtype": "float64",
+    "sparse": true,
+    "fit_documents": "field_a then field_b texts of the selected training rows of the same task and budget (2N documents in training order); never evaluation text and never the other budget",
+    "transform": "each field separately with the same fitted vectorizer (shared coordinates)",
+    "zero_vectors": "a field without any in-vocabulary term is a zero vector; counted, never dropped or replaced"
+  },
+  "pair_descriptor": {
+    "formula": "L2([u, v, abs(u - v), u * v])",
+    "u": "field_a (SQuAD passage, ANLI premise)",
+    "v": "field_b (SQuAD question, ANLI hypothesis)",
+    "normalization": "per-row L2 of the concatenated descriptor; nothing is fitted",
+    "zero_row": "an all-zero TF-IDF descriptor stays zero (intercept-only prediction) and is counted",
+    "classifier_dtype": "float64"
+  },
+  "encoder": {
+    "repository": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "backend": "onnxruntime",
+    "provider": "CPUExecutionProvider",
+    "dtype": "float32",
+    "embedding_dimension": 384,
+    "pooling": "attention_mask_mean_then_l2",
+    "max_length": 256,
+    "batch_size": 32,
+    "threads": 1,
+    "files": {
+      "onnx/model.onnx": {
+        "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "bytes": 90405214
+      },
+      "tokenizer.json": {
+        "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+        "bytes": 466247
+      },
+      "config.json": {
+        "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+        "bytes": 612
+      },
+      "tokenizer_config.json": {
+        "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+        "bytes": 350
+      },
+      "special_tokens_map.json": {
+        "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+        "bytes": 112
+      },
+      "sentence_bert_config.json": {
+        "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+        "bytes": 53
+      },
+      "1_Pooling/config.json": {
+        "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+        "bytes": 190
+      },
+      "modules.json": {
+        "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+        "bytes": 349
+      }
+    }
+  },
+  "minilm_aggregation": {
+    "content_tokens_per_chunk": 254,
+    "max_model_tokens": 256,
+    "batch_size": 32,
+    "special_token_ids": {
+      "cls": 101,
+      "sep": 102,
+      "pad": 0
+    },
+    "special_tokens": {
+      "cls": "[CLS]",
+      "sep": "[SEP]",
+      "pad": "[PAD]"
+    },
+    "tokenization": "pinned tokenizer.json with truncation and padding disabled; content IDs use add_special_tokens=false; every unique field must also satisfy templated == [CLS] + content + [SEP] with token type 0 and no overflow",
+    "chunking": "consecutive nonoverlapping blocks of at most 254 content IDs covering every content ID exactly once; no cap on chunks, no truncation, no decode or re-tokenization",
+    "chunk_input": "[CLS] + block + [SEP], attention mask 1, token type 0; right padding with PAD and mask 0",
+    "chunk_pooling": "raw attention-mask mean of last_hidden_state including CLS and SEP",
+    "chunk_mean_normalized": false,
+    "chunk_weight": "content_tokens",
+    "field_pooling": "sum over chunks of content_tokens * raw_chunk_mean divided by total content tokens, then one L2 normalization; stored float32",
+    "batch_order": "chunks sorted by (model tokens, unique-text index in SHA-256 order, chunk index)",
+    "deduplication": "exact UTF-8 field text keyed by SHA-256; one shared encoding for every recipe, budget and task",
+    "empty_field": "rejected: every field needs nonempty text and at least one content token",
+    "single_chunk_equivalence": "a one-chunk field equals the publisher pooling (masked mean then L2) up to floating-point tolerance",
+    "limitation": "chunks do not attend to one another; this is content-length-weighted chunk pooling, not full-sequence attention"
+  },
+  "classifier": {
+    "C": 1.0,
+    "l1_ratio": 0.0,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "max_iter": 5000,
+    "fit_intercept": true,
+    "class_weight": null,
+    "random_state": 6998
+  },
+  "classifier_rules": {
+    "threads": 1,
+    "convergence": "a ConvergenceWarning or any n_iter >= max_iter blocks the run; artifacts are preserved",
+    "binary": "sklearn stores one coefficient row for classes_[1]: P(classes_[1]) = sigmoid(x.w + b) and P(classes_[0]) = 1 - P(classes_[1])",
+    "multiclass": "softmax over one coefficient row per class in classes_ order",
+    "label_order": "stored probabilities follow the task label order of this protocol",
+    "argmax": "first maximum in the task label order",
+    "probability_check": "finite, within [0, 1], sum within 1e-9 of 1"
+  },
+  "preflight_expectations": {
+    "unique_fields": 20736,
+    "content_tokens": 1112210,
+    "chunk_count": 21083,
+    "multi_chunk_fields": 332,
+    "max_content_tokens": 789,
+    "max_chunks_per_field": 4,
+    "max_model_tokens": 256
+  },
+  "evaluation": {
+    "metrics": "accuracy = correct / n over the full fixed denominator; macro-F1, per-label precision/recall/F1 (0 when undefined), confusion matrices; ANLI per-round accuracy as diagnostics only",
+    "reference_models": [
+      "startlux4b",
+      "startlux9b"
+    ],
+    "bootstrap": {
+      "repetitions": 2000,
+      "seed": 6998,
+      "confidence_level": 0.95,
+      "cluster": "group_id",
+      "method": "decision_study.direct_matrix.stats.paired_difference: sorted cluster keys, numpy default_rng(seed), pooled question-weighted ratio per draw, 2.5/97.5 percentiles",
+      "units": {
+        "squad1": "article",
+        "squad2": "article",
+        "anli": "normalized premise"
+      }
+    },
+    "comparisons": [
+      {
+        "id": "squad1:tfidf400-minus-startlux4b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad1",
+        "candidate": "tfidf400",
+        "reference": "startlux4b"
+      },
+      {
+        "id": "squad1:tfidf400-minus-startlux9b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad1",
+        "candidate": "tfidf400",
+        "reference": "startlux9b"
+      },
+      {
+        "id": "squad1:tfidf1600-minus-startlux4b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad1",
+        "candidate": "tfidf1600",
+        "reference": "startlux4b"
+      },
+      {
+        "id": "squad1:tfidf1600-minus-startlux9b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad1",
+        "candidate": "tfidf1600",
+        "reference": "startlux9b"
+      },
+      {
+        "id": "squad1:minilm400-minus-startlux4b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad1",
+        "candidate": "minilm400",
+        "reference": "startlux4b"
+      },
+      {
+        "id": "squad1:minilm400-minus-startlux9b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad1",
+        "candidate": "minilm400",
+        "reference": "startlux9b"
+      },
+      {
+        "id": "squad1:minilm1600-minus-startlux4b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad1",
+        "candidate": "minilm1600",
+        "reference": "startlux4b"
+      },
+      {
+        "id": "squad1:minilm1600-minus-startlux9b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad1",
+        "candidate": "minilm1600",
+        "reference": "startlux9b"
+      },
+      {
+        "id": "squad2:tfidf400-minus-startlux4b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad2",
+        "candidate": "tfidf400",
+        "reference": "startlux4b"
+      },
+      {
+        "id": "squad2:tfidf400-minus-startlux9b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad2",
+        "candidate": "tfidf400",
+        "reference": "startlux9b"
+      },
+      {
+        "id": "squad2:tfidf1600-minus-startlux4b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad2",
+        "candidate": "tfidf1600",
+        "reference": "startlux4b"
+      },
+      {
+        "id": "squad2:tfidf1600-minus-startlux9b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad2",
+        "candidate": "tfidf1600",
+        "reference": "startlux9b"
+      },
+      {
+        "id": "squad2:minilm400-minus-startlux4b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad2",
+        "candidate": "minilm400",
+        "reference": "startlux4b"
+      },
+      {
+        "id": "squad2:minilm400-minus-startlux9b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad2",
+        "candidate": "minilm400",
+        "reference": "startlux9b"
+      },
+      {
+        "id": "squad2:minilm1600-minus-startlux4b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad2",
+        "candidate": "minilm1600",
+        "reference": "startlux4b"
+      },
+      {
+        "id": "squad2:minilm1600-minus-startlux9b",
+        "family": "cpu_minus_llm",
+        "dataset": "squad2",
+        "candidate": "minilm1600",
+        "reference": "startlux9b"
+      },
+      {
+        "id": "anli:tfidf400-minus-startlux4b",
+        "family": "cpu_minus_llm",
+        "dataset": "anli",
+        "candidate": "tfidf400",
+        "reference": "startlux4b"
+      },
+      {
+        "id": "anli:tfidf400-minus-startlux9b",
+        "family": "cpu_minus_llm",
+        "dataset": "anli",
+        "candidate": "tfidf400",
+        "reference": "startlux9b"
+      },
+      {
+        "id": "anli:tfidf1600-minus-startlux4b",
+        "family": "cpu_minus_llm",
+        "dataset": "anli",
+        "candidate": "tfidf1600",
+        "reference": "startlux4b"
+      },
+      {
+        "id": "anli:tfidf1600-minus-startlux9b",
+        "family": "cpu_minus_llm",
+        "dataset": "anli",
+        "candidate": "tfidf1600",
+        "reference": "startlux9b"
+      },
+      {
+        "id": "anli:minilm400-minus-startlux4b",
+        "family": "cpu_minus_llm",
+        "dataset": "anli",
+        "candidate": "minilm400",
+        "reference": "startlux4b"
+      },
+      {
+        "id": "anli:minilm400-minus-startlux9b",
+        "family": "cpu_minus_llm",
+        "dataset": "anli",
+        "candidate": "minilm400",
+        "reference": "startlux9b"
+      },
+      {
+        "id": "anli:minilm1600-minus-startlux4b",
+        "family": "cpu_minus_llm",
+        "dataset": "anli",
+        "candidate": "minilm1600",
+        "reference": "startlux4b"
+      },
+      {
+        "id": "anli:minilm1600-minus-startlux9b",
+        "family": "cpu_minus_llm",
+        "dataset": "anli",
+        "candidate": "minilm1600",
+        "reference": "startlux9b"
+      },
+      {
+        "id": "squad1:minilm400-minus-tfidf400",
+        "family": "feature_family_at_budget",
+        "dataset": "squad1",
+        "candidate": "minilm400",
+        "reference": "tfidf400"
+      },
+      {
+        "id": "squad1:minilm1600-minus-tfidf1600",
+        "family": "feature_family_at_budget",
+        "dataset": "squad1",
+        "candidate": "minilm1600",
+        "reference": "tfidf1600"
+      },
+      {
+        "id": "squad2:minilm400-minus-tfidf400",
+        "family": "feature_family_at_budget",
+        "dataset": "squad2",
+        "candidate": "minilm400",
+        "reference": "tfidf400"
+      },
+      {
+        "id": "squad2:minilm1600-minus-tfidf1600",
+        "family": "feature_family_at_budget",
+        "dataset": "squad2",
+        "candidate": "minilm1600",
+        "reference": "tfidf1600"
+      },
+      {
+        "id": "anli:minilm400-minus-tfidf400",
+        "family": "feature_family_at_budget",
+        "dataset": "anli",
+        "candidate": "minilm400",
+        "reference": "tfidf400"
+      },
+      {
+        "id": "anli:minilm1600-minus-tfidf1600",
+        "family": "feature_family_at_budget",
+        "dataset": "anli",
+        "candidate": "minilm1600",
+        "reference": "tfidf1600"
+      },
+      {
+        "id": "squad1:tfidf1600-minus-tfidf400",
+        "family": "budget_within_family",
+        "dataset": "squad1",
+        "candidate": "tfidf1600",
+        "reference": "tfidf400"
+      },
+      {
+        "id": "squad1:minilm1600-minus-minilm400",
+        "family": "budget_within_family",
+        "dataset": "squad1",
+        "candidate": "minilm1600",
+        "reference": "minilm400"
+      },
+      {
+        "id": "squad2:tfidf1600-minus-tfidf400",
+        "family": "budget_within_family",
+        "dataset": "squad2",
+        "candidate": "tfidf1600",
+        "reference": "tfidf400"
+      },
+      {
+        "id": "squad2:minilm1600-minus-minilm400",
+        "family": "budget_within_family",
+        "dataset": "squad2",
+        "candidate": "minilm1600",
+        "reference": "minilm400"
+      },
+      {
+        "id": "anli:tfidf1600-minus-tfidf400",
+        "family": "budget_within_family",
+        "dataset": "anli",
+        "candidate": "tfidf1600",
+        "reference": "tfidf400"
+      },
+      {
+        "id": "anli:minilm1600-minus-minilm400",
+        "family": "budget_within_family",
+        "dataset": "anli",
+        "candidate": "minilm1600",
+        "reference": "minilm400"
+      }
+    ],
+    "multiplicity": "36 descriptive unadjusted intervals (24 CPU minus StartLux-4B/9B, 6 MiniLM minus TF-IDF at a matched budget, 6 budget 1,600 minus 400 within a family). About 2 of 36 would exclude zero by chance alone under no differences. None is primary; the 40 LLM matrix intervals are a separate family and stay unchanged.",
+    "claim_limit": "Intervals are conditional on the single fitted model per condition (no training-sample or initialization uncertainty). Task-supervised CPU classifiers versus frozen zero-shot LLMs is not a same-condition comparison. No equivalence, significance-winner, routing, serving or general CPU-capability claim."
+  },
+  "environment": {
+    "certifi": "2026.10.23",
+    "charset-normalizer": "3.5.2",
+    "cloudpickle": "3.1.2",
+    "filelock": "4.2.9",
+    "flatbuffers": "25.12.19",
+    "fsspec": "2026.9.0",
+    "hf-xet": "1.8.0",
+    "huggingface-hub": "0.36.0",
+    "idna": "3.20",
+    "joblib": "1.6.0",
+    "narwhals": "2.28.0",
+    "numpy": "2.3.5",
+    "onnxruntime": "1.31.1",
+    "packaging": "26.3",
+    "protobuf": "7.36.2",
+    "pyyaml": "6.0.3",
+    "requests": "2.34.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.16.3",
+    "threadpoolctl": "3.7.0",
+    "tokenizers": "0.23.3",
+    "tqdm": "4.70.1",
+    "typing-extensions": "4.16.0",
+    "urllib3": "2.8.0"
+  },
+  "interpretation": {
+    "budgets": "Nested and stratified: SQuAD 200/800 per label; ANLI near-balanced over 9 round x label strata (400: four strata 45, five 44; 1,600: seven 178, two 177). TF-IDF400 fits its own vocabulary/IDF on its 400 rows only.",
+    "features": "TF-IDF pair features are a task-adapted lexical baseline, not byte-identical to the CLINC single-utterance recipe. MiniLM fields longer than 254 content tokens use content-weighted pooling of nonoverlapping chunks without cross-chunk attention.",
+    "cost": "Only batch CPU timings (vectorizer, encoding once for all recipes, classifier fit, prediction) are recorded; no HTTP latency, SLO or capacity claim.",
+    "training_labels": "CPU classifiers learn from 400 or 1,600 task labels; the LLM cells were zero-shot."
+  }
+}

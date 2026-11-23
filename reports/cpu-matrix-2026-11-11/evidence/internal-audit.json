@@ -1,0 +1,100 @@
+{
+  "audit_hash": "1060f59d86d5cad10794a5769443819631181c0a049365f3d0ff218e04c3c4f2",
+  "checks": {
+    "deterministic_refit": {
+      "anli-minilm1600": {
+        "max_coef_abs_diff": 0.0,
+        "max_intercept_abs_diff": 0.0,
+        "n_iter": [
+          28
+        ]
+      },
+      "anli-minilm400": {
+        "max_coef_abs_diff": 0.0,
+        "max_intercept_abs_diff": 0.0,
+        "n_iter": [
+          21
+        ]
+      },
+      "anli-tfidf1600": {
+        "max_coef_abs_diff": 0.0,
+        "max_intercept_abs_diff": 0.0,
+        "n_iter": [
+          10
+        ]
+      },
+      "anli-tfidf400": {
+        "max_coef_abs_diff": 0.0,
+        "max_intercept_abs_diff": 0.0,
+        "n_iter": [
+          12
+        ]
+      },
+      "squad-minilm1600": {
+        "max_coef_abs_diff": 0.0,
+        "max_intercept_abs_diff": 0.0,
+        "n_iter": [
+          13
+        ]
+      },
+      "squad-minilm400": {
+        "max_coef_abs_diff": 0.0,
+        "max_intercept_abs_diff": 0.0,
+        "n_iter": [
+          11
+        ]
+      },
+      "squad-tfidf1600": {
+        "max_coef_abs_diff": 0.0,
+        "max_intercept_abs_diff": 0.0,
+        "n_iter": [
+          6
+        ]
+      },
+      "squad-tfidf400": {
+        "max_coef_abs_diff": 0.0,
+        "max_intercept_abs_diff": 0.0,
+        "n_iter": [
+          10
+        ]
+      }
+    },
+    "encoder_spot_check": {
+      "max_abs_diff": 1.601874828338623e-07,
+      "multi_chunk_fields": 64,
+      "single_chunk_fields": 64,
+      "tolerance": 1e-05
+    },
+    "rescore": "12 CPU cells, 6 LLM reference cells and 36 comparisons equal evaluation.json exactly",
+    "saved_model_replay_max_abs_diff": {
+      "anli-minilm1600/anli": 0.0,
+      "anli-minilm400/anli": 0.0,
+      "anli-tfidf1600/anli": 0.0,
+      "anli-tfidf400/anli": 0.0,
+      "squad-minilm1600/squad1": 0.0,
+      "squad-minilm1600/squad2": 0.0,
+      "squad-minilm400/squad1": 0.0,
+      "squad-minilm400/squad2": 0.0,
+      "squad-tfidf1600/squad1": 0.0,
+      "squad-tfidf1600/squad2": 0.0,
+      "squad-tfidf400/squad1": 0.0,
+      "squad-tfidf400/squad2": 0.0
+    },
+    "tfidf_independent_analyzer_max_abs_diff": {
+      "anli-tfidf1600": 3.3306690738754696e-16,
+      "anli-tfidf400": 4.440892098500626e-16,
+      "squad-tfidf1600": 7.771561172376096e-16,
+      "squad-tfidf400": 9.992007221626409e-16
+    }
+  },
+  "evaluation_hash": "f250d72f9d28bb2080c7c7a263495ce53684eb14d1b9569e264dc0d5e5e93366",
+  "freeze_hash": "cc23a5f023afbeb08b66e84afcebe43a2822fd59873c158ad66be66c8b338bb5",
+  "protocol": "cpu-matrix-v1",
+  "scope": "Self-audit by the implementation; independent acceptance is separate.",
+  "status": "PASS",
+  "tolerances": {
+    "encoder_spot": 1e-05,
+    "refit": 1e-10,
+    "replay": 1e-12
+  }
+}
