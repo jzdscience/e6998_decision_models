@@ -87,7 +87,7 @@ bash scripts/run_lab.sh                   # http://127.0.0.1:7860
 
 On Ju's Mac the active checkout is `/Users/zhanj289/Desktop/COMS6998/project/repo`.
 Use `bash scripts/run_lab.sh --port 7861` if 7860 is occupied; Ctrl-C stops the service.
-The eight top-level tabs replay accepted measurements and saved predictions. The V1 sandbox
+The nine top-level tabs replay accepted measurements and saved predictions. The V1 sandbox
 recomputes exploratory thresholds on saved data; it does not call a model or measure new latency.
 
 Start with **Direct accuracy**, **ANLI learnability** and **Budget serving**. They cover all

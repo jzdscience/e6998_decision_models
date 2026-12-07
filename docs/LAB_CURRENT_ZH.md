@@ -3,7 +3,8 @@
 这个 CPU 演示读取已验收的便携证据。V1 的原始回放与阈值探索保留，V2/V3 显示主比较、冻结政策、实际转交
 预算、案例和性能证据；2026-11-10 新增的 Follow-ups 页显示 CLINC CPU 基线、CPU/GPU 服务测量和 ANLI 9B
 服务研究。11/15 加入 **ANLI learnability** 与 **Direct accuracy** 两页。11/18 加入 **Budget serving** 页，并在
-ANLI learnability 页补充 Study 4 完整重拟合的状态。页面不运行模型，也不修改任何实验参数。
+ANLI learnability 页补充 Study 4 完整重拟合的状态。12/4 加入 **Serving animation** 页，用动画展示五项服务测量。
+页面不运行模型，也不修改任何实验参数。
 
 ## 在本机启动
 
@@ -49,9 +50,12 @@ localhost，公开分享与统计上报关闭。
 6. **Budget serving**：默认 500 ms、40 请求/秒。先读选中负载的五个部署与逐轮差，再切 80 请求/秒看客户端拒绝与
    容量说明，最后切到 1,000 ms 对比 random 31.675/秒、budget 8.858/秒。下方账本部分区分阈值约 25%、预算 10% 与
    random 未用满的上限。
-7. **Direct accuracy**：切换四个原评价集，比较完整的 20 个 LLM 格与 16 个 CPU 格。ANLI 仍是官方 test
+7. **Serving animation**：Lab 的第一个标签页，打开链接时默认显示；用 `--no-serving-animation` 关闭时，首页仍是
+   Overview。页内默认是预算服务、80 请求/秒、500 ms。页内按钮切换五项服务测量、速率和时限，
+   适合在讲完数字后展示排队、拒绝和 10% 上限的过程。详见下文“Serving animation 页”。
+8. **Direct accuracy**：切换四个原评价集，比较完整的 20 个 LLM 格与 16 个 CPU 格。ANLI 仍是官方 test
    的 3,200 题，不能和新研究的 1,737 题 eligible-dev 混用。
-8. **V1 replay**：原有案例、阈值探索和性能页。滑块是在已见数据上的探索，不改变冻结 gate，也没有任意
+9. **V1 replay**：原有案例、阈值探索和性能页。滑块是在已见数据上的探索，不改变冻结 gate，也没有任意
    滑块工作点的实测时延承诺。
 
 案例按已知结果类型挑选以帮助解释，不代表总体发生比例；总体指标来自完整评价池。
@@ -88,6 +92,20 @@ localhost，公开分享与统计上报关闭。
   饱和归因于单一因素，也不报美元成本。
 - 页面最下方是这项证据的适用范围：回顾性选择、重复使用同一批 1,737 题、各部署显存份额不同、80 请求/秒的容量因素
   无法拆开、没有美元成本。Study 4 完整重拟合的状态卡在 ANLI learnability 页。
+
+## Serving animation 页
+
+- 每种部署一条通道，每个点是一个请求：到达、在客户端排队、经过模型，再落入结果栏（答对且按时、答对但迟到、答错、
+  被拒绝）。页内有五个子页：Study 1 闭环 benchmark、Study 2 SQuAD 开放到达、CLINC CPU/GPU、ANLI 9B 服务和预算服务。
+- 点的密度与到达率成正比，每个点的结果按该单元记录的比例分配；点的移动和排队速度只是示意，不是实测时延。
+  大数字、百分比、表格和折线图都是记录值，切换后约 3 秒滚动到记录值。
+- 数据在 Lab 启动时从八份已跟踪的仓库文件读取（`decision_study/lab/serving_animation.py` 的 `SOURCES`）：
+  `benchmark-2026-11-02/summary.csv`、`v2-complete-2026-11-03/chart_data.json`、
+  `followups-2026-11-06/evidence/service/aggregates.csv`、`upgrade-9b-serving-2026-11-09/` 的 `summary.csv` 与
+  `evidence/metrics/cells.csv`、`budget-serving-2026-11-18/` 的 `summary.csv` 与 `cells.csv`、
+  `decision-lab-followups-2026-11-10/followups.json`。9B 服务的逐单元计数与汇总表不一致时启动失败，不显示页面。
+- 页面是一个自包含的 HTML（`decision_study/lab/serving_animation.html`），放在 iframe 中运行，不请求任何网络资源。
+  不需要这一页时：`bash scripts/run_lab.sh --no-serving-animation`。
 
 ## 数据与复核
 
