@@ -1,7 +1,6 @@
 # When Can Open Decision Models Replace Generative LLM Calls?
 
 COMS E6998-007, Fall 2026, final project. Ju Zhang, Weiyu Chen, Yizhi Hu (Columbia University).
-中文说明见 [README_ZH.md](README_ZH.md).
 
 Decision models score a fixed set of candidate labels in one forward pass and return a probability
 distribution. This repository evaluates them as replacements for generative LLM calls on
