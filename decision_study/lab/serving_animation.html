@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serving animation | Decision Lab</title>
+<style>
+/* VOICE work: a course demo read like a newspaper graphics desk, exact and plain
+   IDEA a serving control-room console: one lane of live request traffic per deployment, same arrivals
+   PICTURE request lanes: dots arrive, wait in the client queue, pass the model blocks, land in an outcome tally
+   COLOUR steel panel #d5dbe0, white lanes, black ink, alarm red #e8251a for late and rejected
+   TYPE Inter Tight 600 for titles and figures, Inter for text
+   LAYOUT tabs, finding, controls, lanes full width with readouts at right; chart and notes in two columns below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272b);--lane:light-dark(#ffffff,#1b1f22);--ink:light-dark(#0d0f10,#eef1f3);--mute:light-dark(#4f5961,#a9b2ba);--line:light-dark(#aab3bb,#4a525a);--soft:light-dark(#eef1f3,#2b3136);--red:light-dark(#d81f14,#ff5a4a);--rjf:light-dark(#f4bcb6,#6e2d27);--grey:light-dark(#98a2aa,#6f7981);--erf:light-dark(#dfe3e6,#3a4147);--c0:light-dark(#0d0f10,#eef1f3);--c1:light-dark(#1f5fa8,#6ea9f2);--c2:light-dark(#b37400,#f0b440);--c3:light-dark(#a8326c,#f07ab4);--c4:light-dark(#7d8790,#9aa4ad)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--panel)}
+.brand{font:600 15px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 12px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.tabs{display:flex;gap:6px;padding-bottom:4px}
+.tabs button{flex:none}
+button{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:var(--lane);color:var(--ink);border-radius:6px;cursor:pointer}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1{font:600 clamp(28px,3.6vw,46px)/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:18px 0 8px;text-wrap:balance;max-width:22em}
+.sub{margin:0 0 14px;color:var(--mute);max-width:75ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.seg span{font-size:14px;color:var(--mute);margin-right:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:4px 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.console{background:var(--lane);border-radius:8px;padding:10px 12px 6px}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:14px;align-items:center}
+.lane{padding:8px 0;border-top:1px solid var(--soft)}
+.lane:first-of-type{border-top:0}
+.lh{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:14px}
+.lh b{font-weight:600;font-size:15px}
+.lh .sw{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:4px}
+.lh .info{color:var(--mute)}
+canvas{display:block;width:100%}
+.lane canvas{height:72px}
+#hdr{height:22px}
+.ro{text-align:right;line-height:1.15}
+.ro .big{display:block;font:600 clamp(24px,2.6vw,32px)/1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ro .u,.ro .rg{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
+.now{margin:12px 0 0;font-size:15px}
+.now b{font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+h2{font:600 22px/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+h3{font:600 17px/1.3 Inter,sans-serif;margin:22px 0 8px}
+.cap{font-size:14px;color:var(--mute);margin:0 0 8px}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.side p,.side li{max-width:68ch}
+.side ul{padding-left:20px;margin:8px 0}
+.side li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--soft);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--mute)}
+td.hi{font-weight:600}
+.meter{display:grid;grid-template-columns:12em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.meter .tr{position:relative;height:14px;background:var(--soft);border-radius:3px}
+.meter .fl{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:3px;transition:width .6s}
+.meter .mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.meter .v{text-align:right;font-variant-numeric:tabular-nums}
+.tl{position:relative;height:34px;margin:30px 0 26px;background:var(--soft);border-radius:4px}
+.tl .q,.tl .m{position:absolute;top:0;bottom:0;transition:width 1.4s linear}
+.tl .q{left:0;background:var(--grey)}
+.tl .m{background:var(--ink)}
+.tl .slo{position:absolute;top:-24px;bottom:-6px;border-left:2px solid var(--red);font-size:13px;color:var(--red);padding-left:4px;white-space:nowrap}
+.tl .ax{position:absolute;bottom:-24px;font-size:13px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.foot{font-size:14px;color:var(--mute)}
+.foot code{overflow-wrap:anywhere;font-size:13px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lrow{grid-template-columns:minmax(0,1fr);gap:4px}.ro{text-align:left;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.ro .big,.ro .u,.ro .rg{display:inline}#hdrbox{display:none}table{font-size:13px}th,td{padding:6px 4px}.meter{grid-template-columns:9em minmax(0,1fr) 3.5em}}
+@media(prefers-reduced-motion:reduce){.meter .fl,.tl .q,.tl .m{transition:none}}
+.pal{position:absolute;width:0;height:0;overflow:hidden}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<p class="brand">Serving animation · recorded serving studies</p>
+<nav class="scroll" aria-label="Studies"><div class="tabs" id="tabs"></div></nav>
+<h1 id="title">At 80 requests/s, only direct StartLux-4B keeps up</h1>
+<p class="sub" id="sub"></p>
+<div class="ctl">
+<div class="seg" id="segTask"></div>
+<div class="seg" id="segRate"></div>
+<div class="seg" id="segSlo"></div>
+<div class="seg"><button id="play" aria-pressed="false">Pause</button><button id="reset">Restart</button></div>
+</div>
+<div class="legend" id="legend"></div>
+<div class="console" role="group" aria-label="Request flow animation">
+<div class="lrow" id="hdrbox"><canvas id="hdr" aria-hidden="true"></canvas><span></span></div>
+<div id="lanes"></div>
+</div>
+<p class="now" id="now"></p>
+</div>
+</header>
+<main class="band">
+<div class="wrap cols">
+<section>
+<h2 id="chTitle"></h2>
+<p class="cap" id="chCap"></p>
+<div id="chart"></div>
+</section>
+<section class="side" id="side"></section>
+</div>
+</main>
+<footer class="band foot">
+<div class="wrap">
+<p>How the animation works: dot density is proportional to the arrival rate (to throughput in Study 1). Each large number rolls to its recorded value over 3 seconds. Each dot's outcome follows the proportions recorded for that cell, and a dot takes its colour only after processing. Movement and queueing speeds are illustrative, not measured latencies. The large numbers, percentages, tables and chart values are all recorded values.</p>
+<p>Sources, read from <code>reports/</code> in this repository when the Lab starts: <code>benchmark-2026-11-02/summary.csv</code>, <code>v2-complete-2026-11-03/chart_data.json</code>, <code>followups-2026-11-06/evidence/service/aggregates.csv</code>, <code>upgrade-9b-serving-2026-11-09/summary.csv</code> and <code>evidence/metrics/cells.csv</code>, <code>budget-serving-2026-11-18/summary.csv</code> and <code>cells.csv</code>, <code>decision-lab-followups-2026-11-10/followups.json</code>.</p>
+</div>
+</footer>
+<div class="pal" aria-hidden="true"><span id="pInk" style="color:var(--ink)"></span><span id="pMute" style="color:var(--mute)"></span><span id="pLine" style="color:var(--line)"></span><span id="pSoft" style="color:var(--soft)"></span><span id="pRed" style="color:var(--red)"></span><span id="pRjf" style="color:var(--rjf)"></span><span id="pGrey" style="color:var(--grey)"></span><span id="pErf" style="color:var(--erf)"></span><span id="pLane" style="color:var(--lane)"></span></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf = (x, d = 2) => x == null ? '–' : Number(x).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (x, d = 1) => x == null ? '–' : (x * 100).toFixed(d) + '%';
+const ms = x => Math.round(x).toLocaleString('en-US') + ' ms';
+const int = x => Math.round(x).toLocaleString('en-US');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const NAME = {
+  s1: {startlux_direct: ['StartLux-4B direct', ['4B']], startlux_to_qwen: ['StartLux-4B → Qwen3.5-4B', ['4B', 'Q-4B']], kev_direct: ['Kev-4B direct', ['Kev']], kev_to_qwen: ['Kev-4B → Qwen3.5-4B', ['Kev', 'Q-4B']], qwen_direct: ['Qwen3.5-4B direct', ['Q-4B']]},
+  s2: {local_only: ['StartLux-4B alone', ['4B']], resident_idle: ['Both models loaded, only StartLux called', ['4B', 'Q-4B']], selected_cascade: ['Frozen gain cascade → Qwen3.5-4B', ['4B', 'Q-4B']], qwen_only: ['Qwen3.5-4B alone', ['Q-4B']]},
+  clinc: {minilm400: ['MiniLM + LR, 400 labels (CPU)', ['CPU']], minilm1600: ['MiniLM + LR, 1,600 labels (CPU)', ['CPU']], startlux4b: ['StartLux-4B (GPU)', ['4B']], qwen4b: ['Qwen3.5-4B (GPU)', ['Q-4B']]},
+  nineb: {startlux4b: ['StartLux-4B direct', ['4B']], startlux9b: ['StartLux-9B direct', ['9B']], cascade: ['StartLux-4B → Qwen3.5-9B cascade', ['4B', 'Q-9B']]},
+  budget: {direct4b: ['Direct StartLux-4B', ['4B']], direct9b: ['Direct StartLux-9B', ['9B']], threshold: ['Cascade, no cap', ['4B', '9B']], budget: ['Cascade, 10% cap', ['4B', '9B']], random: ['Random deferral, 10% cap', ['4B', '9B']]}
+};
+
+const ST = [
+  {id: 'study-1', key: 's1', tab: 'Study 1 · Closed loop', rates: [1, 8], slo: false, tasks: true,
+   deps: ['startlux_direct', 'startlux_to_qwen', 'kev_direct', 'kev_to_qwen', 'qwen_direct'], def: {rate: 8, task: 'clinc'},
+   title: 'StartLux-4B handles 1.8–1.9× the throughput of Qwen3.5-4B',
+   sub: 'At concurrency 8: 59.1 vs 32.7 inputs per second on CLINC, 57.9 vs 30.8 on SQuAD. Closed loop, so nothing queues or is rejected. Large numbers: inputs per second, mean of 3 runs.'},
+  {id: 'study-2', key: 's2', tab: 'Study 2 · SQuAD open arrival', rates: [10, 25, 40], slo: false,
+   deps: ['local_only', 'resident_idle', 'selected_cascade', 'qwen_only'], def: {rate: 40},
+   title: 'At 40 requests/s, the cascade drops to 4.9 on-time responses per second',
+   sub: 'StartLux alone completes 40.4 per second on time. SQuAD answerability, 500 ms deadline; "on time" counts any successful response within 500 ms, right or wrong. Large numbers: mean of 3 runs.'},
+  {id: 'clinc', key: 'clinc', tab: 'CLINC · CPU vs GPU', rates: [5, 25, 100], slo: false,
+   deps: ['minilm400', 'minilm1600', 'startlux4b', 'qwen4b'], def: {rate: 100},
+   title: 'At 100 requests/s, only the CPU classifiers keep up',
+   sub: 'MiniLM on one CPU thread returns 91–93 correct answers on time per second; both GPU models fall below 0.5. CLINC intent classification, 500 ms deadline. Large numbers: median of 5 runs.'},
+  {id: 'nine-b', key: 'nineb', tab: 'ANLI · 9B serving', rates: [10, 20, 40, 80], slo: true,
+   deps: ['startlux4b', 'startlux9b', 'cascade'], def: {rate: 40, slo: 500},
+   title: 'The cascade falls behind at 40 requests/s; StartLux-9B at 80',
+   sub: 'At 40 requests/s the 4B → Qwen-9B cascade gives 0.37 correct answers on time per second; at 80, StartLux-9B gives 0.29 and StartLux-4B 38. ANLI test set, 500 ms deadline (switchable). Large numbers: median of 3 runs.'},
+  {id: 'budget', key: 'budget', tab: 'ANLI · Budget serving', rates: [10, 20, 40, 80], slo: true,
+   deps: ['direct4b', 'direct9b', 'threshold', 'budget', 'random'], def: {rate: 80, slo: 500},
+   title: 'At 80 requests/s, only direct StartLux-4B keeps up',
+   sub: 'From 10 to 40 requests/s the five deployments differ by less than one correct answer per second; at 80, direct StartLux-4B delivers about 56 and the rest stay below 0.5. Large numbers: correct answers on time per second, median of 3 runs.'}
+];
+const COLORS = ['--c0', '--c1', '--c2', '--c3', '--c4'];
+const st = {si: 4, rate: 80, slo: 500, task: 'clinc', playing: !reduce};
+
+function laneData() {
+  const s = ST[st.si], k = s.key;
+  return s.deps.map((dep, i) => {
+    const [name, boxes] = NAME[k][dep];
+    const L = {dep, name, boxes, color: COLORS[i], share: 0, idle: false, open: true};
+    if (k === 's1') {
+      const r = D.s1.find(x => x.task === st.task && x.conc === st.rate && x.dep === dep);
+      Object.assign(L, {open: false, fr: {tc: r.acc, wr: 1 - r.acc}, share: r.fb, metric: r.thr, lo: r.thrMin, hi: r.thrMax,
+        unit: 'inputs/s', vis: r.thr, info: `accuracy ${pct(r.acc)}, deferred ${pct(r.fb)}, p95 ${ms(r.p95)}`});
+    } else if (k === 's2') {
+      const r = D.s2.find(x => x.rate === st.rate && x.dep === dep), o = r.offered;
+      Object.assign(L, {fr: {tc: r.on / o, lc: r.late / o, rj: r.rej / o, er: r.fail / o}, metric: r.gp, lo: r.gpMin, hi: r.gpMax,
+        unit: 'on time/s', vis: st.rate, share: dep === 'selected_cascade' ? r.defer : 0, idle: dep === 'resident_idle',
+        info: `rejected ${pct(r.rej / o)}, p95 ${ms(r.p95)}` + (dep === 'selected_cascade' ? `, deferred ${pct(r.defer)}` : '')});
+    } else {
+      const src = k === 'clinc' ? D.clinc : k === 'nineb' ? D.nineb : D.budget;
+      const r = src.find(x => x.rate === st.rate && x.dep === dep && (!s.slo || x.slo === st.slo)), o = r.offered;
+      const fr = {tc: r.tc / o, lc: (r.correct - r.tc) / o, wr: (r.succ - r.correct) / o, rj: r.rej / o, er: Math.max(0, o - r.succ - r.rej) / o};
+      let info = `rejected ${pct(r.rej / o)}, p95 ${ms(r.p95)}`, share = 0;
+      if (k === 'clinc') info = `rejected ${pct(r.rej / o)}, accuracy of successful answers ${pct(r.acc)}, p95 ${ms(r.p95)}`;
+      if (k === 'nineb' && dep === 'cascade') { share = r.defer; info += `, deferred ${pct(r.defer)}`; }
+      if (k === 'budget') {
+        if (['threshold', 'budget', 'random'].includes(dep)) share = Math.min(1, r.att9b / Math.max(1, o - r.rej));
+        info = `rejected ${pct(r.rej / o)}, accuracy ${pct(r.acc)}, ${nf(r.apo, 3)} 9B calls per request`;
+      }
+      Object.assign(L, {fr, share, metric: r.cg, lo: r.cgMin, hi: r.cgMax, unit: 'correct on time/s', vis: st.rate, info, row: r});
+    }
+    return L;
+  });
+}
+
+/* ---------- animation ---------- */
+let pal = {};
+function readPal() {
+  const g = id => getComputedStyle($(id)).color;
+  pal = {ink: g('pInk'), mute: g('pMute'), line: g('pLine'), soft: g('pSoft'), red: g('pRed'), rjf: g('pRjf'), grey: g('pGrey'), erf: g('pErf'), lane: g('pLane')};
+}
+const CAT = ['tc', 'lc', 'wr', 'er', 'rj'];
+const fill = c => ({tc: pal.ink, lc: pal.red, wr: pal.grey, er: pal.erf, rj: pal.rjf})[c];
+
+function geo(W) {
+  const bw = Math.max(44, Math.min(90, W * 0.1));
+  const qx0 = W * 0.06, qx1 = W * 0.32, f0 = W * 0.35, f1 = f0 + bw, s0 = f1 + Math.max(10, W * 0.04), s1 = s0 + bw;
+  return {W, bw, qx0, qx1, f0, f1, s0, s1, o0: s1 + Math.max(12, W * 0.05), o1: W - 4, cy: 36};
+}
+function rng(seed) { let s = seed % 2147483647; return () => (s = s * 16807 % 2147483647) / 2147483647; }
+
+let lanes = [], scale = 1, lastStudy = -1;
+const ROLL = 3000;
+function makeLane(L, canvas) {
+  return Object.assign(L, {cv: canvas, ctx: canvas.getContext('2d'), t: 0, next: 0, n: 0, cnt: {}, tal: {}, nc: 0, rc: 0, dots: [], r: rng(6998), w: rng(1337)});
+}
+function lam(L) { return Math.max(0.2, L.vis * scale); }
+function spawn(L, t0) {
+  L.n++;
+  let best = null, bv = -1e9;
+  for (const c of CAT) { const p = L.fr[c] || 0; if (p <= 0) continue; const v = p * L.n - (L.cnt[c] || 0); if (v > bv) { bv = v; best = c; } }
+  L.cnt[best] = (L.cnt[best] || 0) + 1;
+  const d = {fate: best, t0};
+  if (best === 'rj') { d.tq = t0 + 0.3; d.end = d.tq + 0.55; }
+  else {
+    L.nc++;
+    d.route = L.share > 0 && L.rc + 0.5 < L.share * L.nc;
+    if (d.route) L.rc++;
+    const late = best === 'lc' && L.open;
+    d.tq = t0 + 0.4;
+    d.tf = d.tq + (late ? 2.2 + L.w() * 1.8 : L.open ? 0.05 + L.w() * 0.25 : 0.02);
+    d.ts = d.tf + 0.5;
+    d.to = d.route ? d.ts + 0.5 : d.ts;
+    d.end = d.to + 0.4;
+  }
+  L.dots.push(d);
+}
+function step(L, dt) {
+  L.t += dt;
+  while (L.next <= L.t) { spawn(L, L.next); L.next += -Math.log(1 - L.r()) / lam(L); }
+  const keep = [];
+  for (const d of L.dots) { if (d.end <= L.t) L.tal[d.fate] = (L.tal[d.fate] || 0) + 1; else keep.push(d); }
+  L.dots = keep;
+}
+const lerp = (a, b, p) => a + (b - a) * Math.max(0, Math.min(1, p));
+function along(pts, p) {
+  const n = pts.length - 1, q = Math.max(0, Math.min(1, p)) * n, i = Math.min(n - 1, Math.floor(q)), f = q - i;
+  return [lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f)];
+}
+function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+
+function draw(L) {
+  const cv = L.cv, dpr = devicePixelRatio || 1, W = cv.clientWidth, H = 72;
+  if (!W) return;
+  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = H * dpr; }
+  const c = L.ctx, g = geo(W), two = L.boxes.length > 1, cy = g.cy, t = L.t;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.clearRect(0, 0, W, H);
+  c.strokeStyle = pal.line; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(0, cy); c.lineTo(g.qx0, cy); c.moveTo(g.qx1, cy); c.lineTo(g.f0, cy); c.stroke();
+  if (L.open) { rr(c, g.qx0, 12, g.qx1 - g.qx0, 48, 6); c.stroke(); }
+  const yb = two ? 20 : cy, ys = 49;
+  c.beginPath();
+  if (two) { c.moveTo(g.f1, cy); c.lineTo(g.f1 + 8, yb); c.lineTo(g.o0 - 8, yb); c.lineTo(g.o0, cy); c.moveTo(g.f1, cy); c.lineTo(g.f1 + 8, ys); c.lineTo(g.s0, ys); c.moveTo(g.s1, ys); c.lineTo(g.o0 - 8, ys); c.lineTo(g.o0, cy); }
+  else { c.moveTo(g.f1, cy); c.lineTo(g.o0, cy); }
+  c.stroke();
+  c.font = '600 13px "Inter Tight", Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  const box = (x, y, h, idle) => {
+    rr(c, x, y, g.bw, h, 5); c.fillStyle = pal.soft; c.fill();
+    c.setLineDash(idle ? [4, 3] : []); c.strokeStyle = idle ? pal.mute : pal.ink; c.lineWidth = 1.3; c.stroke(); c.setLineDash([]);
+  };
+  const lab = (x, y, h, label, idle) => {
+    c.lineWidth = 4; c.strokeStyle = pal.soft; c.lineJoin = 'round';
+    c.strokeText(label, x + g.bw / 2, y + h / 2); c.fillStyle = idle ? pal.mute : pal.ink; c.fillText(label, x + g.bw / 2, y + h / 2);
+  };
+  box(g.f0, two ? 10 : 12, two ? 52 : 48, false);
+  if (two) box(g.s0, 38, 24, L.idle);
+  // outcome tally
+  const tot = CAT.reduce((a, k) => a + (L.tal[k] || 0), 0), bw = g.o1 - g.o0;
+  rr(c, g.o0, cy - 10, bw, 20, 3); c.fillStyle = pal.soft; c.fill();
+  if (tot) { let x = g.o0; for (const k of CAT) { const w = bw * (L.tal[k] || 0) / tot; if (w > 0) { c.fillStyle = fill(k); c.fillRect(x, cy - 10, w, 20); x += w; } } }
+  // dots
+  const per = Math.max(4, Math.floor((g.qx1 - g.qx0 - 8) / 7));
+  let qi = 0;
+  const qpos = i => { const row = Math.floor(i / per) % 5, col = i % per; return [g.qx1 - 6 - col * 7, 18 + row * 9]; };
+  for (const d of L.dots) {
+    let x, y, col = pal.mute, ring = false, alpha = 1;
+    if (d.fate === 'rj') {
+      if (t < d.tq) { const p = (t - d.t0) / (d.tq - d.t0); x = lerp(0, g.qx0 - 2, p); y = cy; }
+      else { const p = (t - d.tq) / (d.end - d.tq); x = g.qx0 - 2 - p * 6; y = cy + p * 34; alpha = 1 - p; }
+      col = t < d.tq ? pal.mute : pal.red; ring = t >= d.tq;
+    } else if (t < d.tq) {
+      const p = (t - d.t0) / (d.tq - d.t0), tgt = L.open ? qpos(qi)[0] : g.f0; x = lerp(0, tgt, p); y = cy;
+    } else if (t < d.tf) {
+      if (L.open) { [x, y] = qpos(qi); qi++; } else { x = g.f0; y = cy; }
+    } else if (t < d.ts) {
+      const p = (t - d.tf) / 0.5; x = lerp(g.f0 + 6, g.f1 - 6, p); y = cy + Math.sin(p * 9 + d.t0) * 8;
+    } else if (t < d.to) {
+      const p = (t - d.ts) / 0.5; x = lerp(g.s0 + 6, g.s1 - 6, p); y = 50 + Math.sin(p * 9 + d.t0) * 4;
+    } else {
+      const p = (t - d.to) / 0.4;
+      const pts = d.route ? [[g.s1, ys], [g.o0 - 8, ys], [g.o0 + 4, cy]] : two ? [[g.f1, cy], [g.f1 + 8, yb], [g.o0 - 8, yb], [g.o0 + 4, cy]] : [[g.f1, cy], [g.o0 + 4, cy]];
+      [x, y] = along(pts, p); col = fill(d.fate);
+      if (d.fate === 'er') col = pal.grey;
+    }
+    c.globalAlpha = alpha; c.beginPath(); c.arc(x, y, 3, 0, 7);
+    if (ring) { c.strokeStyle = col; c.lineWidth = 1.5; c.stroke(); } else { c.fillStyle = col; c.fill(); }
+  }
+  c.globalAlpha = 1;
+  c.font = '600 13px "Inter Tight", Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  lab(g.f0, two ? 10 : 12, two ? 52 : 48, L.boxes[0], false);
+  if (two) lab(g.s0, 38, 24, L.boxes[1], L.idle);
+}
+function drawHdr() {
+  const cv = $('hdr'), dpr = devicePixelRatio || 1, W = cv.clientWidth, H = 22;
+  if (!W) return;
+  cv.width = Math.round(W * dpr); cv.height = H * dpr;
+  const c = cv.getContext('2d'), g = geo(W), two = lanes.some(l => l.boxes.length > 1), open = lanes.length && lanes[0].open;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  c.font = '13px Inter, sans-serif'; c.fillStyle = pal.mute; c.textBaseline = 'middle';
+  c.textAlign = 'left'; c.fillText('Arrival', 0, 11);
+  c.textAlign = 'center';
+  if (open) c.fillText(W > 420 ? 'Client queue' : 'Queue', (g.qx0 + g.qx1) / 2, 11);
+  c.fillText('Model', ((two ? g.s1 : g.f1) + g.f0) / 2, 11);
+  c.fillText(W > 760 ? 'Outcome (share of all requests)' : 'Outcome', (g.o0 + g.o1) / 2, 11);
+}
+
+function roll(L, now) {
+  if (L.done) return;
+  if (L.t0 == null) L.t0 = now;
+  const p = Math.min(1, (now - L.t0) / ROLL), e = 1 - (1 - p) ** 3;
+  L.shown = L.from + (L.metric - L.from) * e;
+  if (now - (L.tick || 0) > 60 || p === 1) { L.el.textContent = nf(L.shown); L.tick = now; }
+  if (p === 1) L.done = true;
+}
+let last = 0;
+function loop(ts) {
+  const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+  if (st.playing) for (const L of lanes) step(L, dt);
+  for (const L of lanes) { draw(L); roll(L, ts); }
+  requestAnimationFrame(loop);
+}
+
+/* ---------- UI ---------- */
+function segs() {
+  const s = ST[st.si];
+  $('tabs').innerHTML = ST.map((x, i) => `<button data-i="${i}" aria-pressed="${i === st.si}">${esc(x.tab)}</button>`).join('');
+  $('segTask').innerHTML = s.tasks ? '<span>Dataset</span>' + [['clinc', 'CLINC'], ['squad', 'SQuAD']].map(([v, l]) => `<button data-task="${v}" aria-pressed="${st.task === v}">${l}</button>`).join('') : '';
+  $('segRate').innerHTML = `<span>${s.key === 's1' ? 'Concurrent clients' : 'Arrival rate (requests/s)'}</span>` + s.rates.map(r => `<button data-rate="${r}" aria-pressed="${st.rate === r}">${r}</button>`).join('');
+  $('segSlo').innerHTML = s.slo ? '<span>Deadline</span>' + [500, 1000].map(v => `<button data-slo="${v}" aria-pressed="${st.slo === v}">${nf(v, 0)} ms</button>`).join('') : '';
+  const lg = s.key === 's1' ? [['mute', 'In progress'], ['ink', 'Correct'], ['grey', 'Wrong']]
+    : s.key === 's2' ? [['mute', 'In progress'], ['ink', 'On time'], ['red', 'Late'], ['rjf', 'Rejected']]
+    : [['mute', 'In progress'], ['ink', 'Correct and on time'], ['red', 'Correct but late'], ['grey', 'Wrong'], ['rjf', 'Rejected']];
+  $('legend').innerHTML = lg.map(([v, l]) => `<span><i style="background:var(--${v})"></i>${l}</span>`).join('');
+}
+function render(fresh) {
+  const s = ST[st.si];
+  const prev = {}; if (!fresh && lastStudy === st.si) for (const L of lanes) prev[L.dep] = L.shown;
+  lastStudy = st.si;
+  $('title').textContent = s.title; $('sub').textContent = s.sub;
+  segs();
+  const data = laneData();
+  const max = Math.max(...(s.key === 's1' ? D.s1.map(r => r.thr) : s.rates));
+  scale = 16 / max;
+  $('lanes').innerHTML = data.map(L => `<div class="lane"><div class="lh"><b><span class="sw" style="background:var(${L.color})"></span>${esc(L.name)}</b><span class="info">${esc(L.info)}</span></div>
+<div class="lrow"><canvas role="img" aria-label="${esc(L.name)}: ${nf(L.metric)} ${esc(L.unit)}"></canvas><div class="ro"><span class="big">${nf(reduce ? L.metric : (prev[L.dep] ?? 0))}</span><span class="u">${esc(L.unit)}</span><span class="rg">runs ${nf(L.lo)}–${nf(L.hi)}</span></div></div></div>`).join('');
+  const cvs = [...$('lanes').querySelectorAll('canvas')];
+  const bigs = [...$('lanes').querySelectorAll('.big')];
+  lanes = data.map((L, i) => Object.assign(makeLane(L, cvs[i]), {el: bigs[i], from: prev[L.dep] ?? 0, shown: reduce ? L.metric : (prev[L.dep] ?? 0), done: reduce}));
+  for (const L of lanes) for (let k = 0; k < (reduce ? 400 : 240); k++) step(L, 1 / 30);
+  readPal(); drawHdr(); for (const L of lanes) draw(L);
+  const sorted = [...lanes].sort((a, b) => b.metric - a.metric);
+  const head = s.key === 's1' ? `${st.task === 'clinc' ? 'CLINC' : 'SQuAD'}, concurrency ${st.rate}` : `${st.rate} requests/s` + (s.slo ? `, ${nf(st.slo, 0)} ms deadline` : '');
+  $('now').innerHTML = `<b>${esc(head)}:</b> ` + sorted.map(L => `${esc(L.name)} ${nf(L.metric)}`).join('; ') + ` (${esc(lanes[0].unit)})`;
+  chart(); side();
+  $('play').textContent = st.playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(!st.playing));
+  if (reduce) { $('play').hidden = true; $('reset').hidden = true; }
+}
+
+/* ---------- chart ---------- */
+function series() {
+  const s = ST[st.si], k = s.key;
+  const src = k === 's2' ? D.s2 : k === 'clinc' ? D.clinc : k === 'nineb' ? D.nineb : D.budget;
+  return s.deps.map((dep, i) => ({dep, name: NAME[k][dep][0], color: COLORS[i], pts: s.rates.map(rate => {
+    const r = src.find(x => x.dep === dep && x.rate === rate && (!s.slo || x.slo === st.slo));
+    return k === 's2' ? {rate, y: r.gp, lo: r.gpMin, hi: r.gpMax} : {rate, y: r.cg, lo: r.cgMin, hi: r.cgMax};
+  })}));
+}
+let ro = null;
+function chart() {
+  const s = ST[st.si], box = $('chart');
+  if (ro) { ro.disconnect(); ro = null; }
+  if (s.key === 's1') {
+    $('chTitle').textContent = 'Throughput, latency and memory';
+    $('chCap').textContent = `${st.task === 'clinc' ? 'CLINC' : 'SQuAD'}, mean of 3 runs. Throughput in inputs per second.`;
+    const rows = s.deps.map(dep => ({dep, a: D.s1.find(x => x.task === st.task && x.dep === dep && x.conc === 1), b: D.s1.find(x => x.task === st.task && x.dep === dep && x.conc === 8)}));
+    box.innerHTML = `<div class="scroll"><table><thead><tr><th>Deployment</th><th>Accuracy</th><th>Deferred</th><th>Throughput, conc. 1</th><th>Throughput, conc. 8</th><th>p95, conc. 8</th><th>Peak memory</th></tr></thead><tbody>` +
+      rows.map(({dep, a, b}) => `<tr><td>${esc(NAME.s1[dep][0])}</td><td>${pct(b.acc)}</td><td>${pct(b.fb)}</td><td class="${st.rate === 1 ? 'hi' : ''}">${nf(a.thr)}</td><td class="${st.rate === 8 ? 'hi' : ''}">${nf(b.thr)}</td><td>${ms(b.p95)}</td><td>${nf(b.peakGiB, 1)} GiB</td></tr>`).join('') + '</tbody></table></div>';
+    return;
+  }
+  $('chTitle').textContent = s.key === 's2' ? 'On-time responses per second, by arrival rate' : 'Correct answers on time per second, by arrival rate';
+  $('chCap').innerHTML = `Dots are ${s.key === 's2' ? 'means of 3 runs' : 'medians'}; vertical lines span the lowest to the highest run${s.slo ? `; deadline ${nf(st.slo, 0)} ms` : ''}. Click a rate on the x-axis to switch the animation above.` +
+    '<br>' + series().map(x => `<span style="white-space:nowrap;margin-right:12px"><span style="display:inline-block;width:14px;height:3px;background:var(${x.color});vertical-align:4px;margin-right:6px"></span>${esc(x.name)}</span>`).join(' ');
+  box.innerHTML = '<div class="fig"><svg id="svg"></svg></div>';
+  const svg = $('svg'), S = series();
+  const drawC = () => {
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+    const m = {l: 46, r: 14, t: 12, b: 42}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const ymax = Math.max(...S.flatMap(x => x.pts.map(p => p.hi))) * 1.06;
+    const stepv = [1, 2, 5, 10, 20, 25, 50].find(v => ymax / v <= 6) || 50;
+    const X = i => m.l + iw * (i + 0.5) / s.rates.length, Y = v => m.t + ih * (1 - v / ymax), bwid = iw / s.rates.length;
+    let h = '';
+    const si = s.rates.indexOf(st.rate);
+    h += `<rect x="${X(si) - bwid / 2}" y="${m.t}" width="${bwid}" height="${ih}" style="fill:var(--soft)"/>`;
+    for (let v = 0, j = 0; v <= ymax; v += stepv, j++) {
+      h += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line);stroke-width:${v ? .5 : 1}"/>`;
+      if (W >= 520 || j % 2 === 0) h += `<text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+    }
+    s.rates.forEach((r, i) => { h += `<text x="${X(i)}" y="${H - m.b + 18}" text-anchor="middle" style="fill:var(--ink);font-weight:${i === si ? 600 : 400}">${r}</text>`; });
+    h += `<text x="${m.l + iw / 2}" y="${H - 6}" text-anchor="middle">Arrival rate (requests/s)</text>`;
+    S.forEach((x, k) => {
+      const off = (k - (S.length - 1) / 2) * Math.min(7, bwid / 14);
+      h += `<polyline points="${x.pts.map((p, i) => `${X(i) + off},${Y(p.y)}`).join(' ')}" style="fill:none;stroke:var(${x.color});stroke-width:2"/>`;
+      x.pts.forEach((p, i) => { h += `<line x1="${X(i) + off}" x2="${X(i) + off}" y1="${Y(p.lo)}" y2="${Y(p.hi)}" style="stroke:var(${x.color});stroke-width:1.5"/><circle cx="${X(i) + off}" cy="${Y(p.y)}" r="4" style="fill:var(${x.color});stroke:var(--bg);stroke-width:1.5"><title>${esc(x.name)}: ${nf(p.y)} (${nf(p.lo)}–${nf(p.hi)})</title></circle>`; });
+    });
+    s.rates.forEach((r, i) => { h += `<rect data-rate="${r}" x="${X(i) - bwid / 2}" y="${m.t}" width="${bwid}" height="${ih + 26}" style="fill:transparent;cursor:pointer"><title>Switch to ${r} requests/s</title></rect>`; });
+    svg.innerHTML = h;
+  };
+  ro = new ResizeObserver(drawC); ro.observe(svg);
+}
+
+/* ---------- side notes ---------- */
+function meterRows(rows, scaleMax, mark) {
+  return rows.map(([name, v, txt]) => `<div class="meter"><span>${esc(name)}</span><span class="tr"><span class="fl" style="width:${Math.min(100, v / scaleMax * 100)}%"></span>${mark != null ? `<span class="mk" style="left:${mark / scaleMax * 100}%"></span>` : ''}</span><span class="v">${txt}</span></div>`).join('');
+}
+function side() {
+  const s = ST[st.si], k = s.key; let h = '';
+  if (k === 's1') {
+    h = `<h2>Setup</h2><p>One or eight concurrent clients, each sending its next request only after the previous one returns. CLINC and SQuAD each use 200 distinct inputs, sent repeatedly; 3 runs per setting on one L40S.</p>
+<ul><li>StartLux rarely defers (0.5% on CLINC, 5% on SQuAD), so its cascade runs close to StartLux alone.</li>
+<li>Kev defers 33% (CLINC) to 65% (SQuAD); at concurrency 8 its cascade drops to 25.2 and 17.3 inputs per second.</li>
+<li>A cascade keeps both models loaded: peak memory is about 36–38 GiB, against about 18–20 GiB for one model.</li>
+<li>Accuracy is measured on these 200 benchmark inputs, not on the test set.</li></ul>`;
+  } else if (k === 's2') {
+    h = `<h2>Setup</h2><p>Requests arrive by a fixed-seed Poisson process and do not wait for earlier ones to return. 4 deployments × 10/25/40 requests/s × 3 runs of 30 s; 8 workers, at most 64 requests in flight. The workload is a fixed set of 200 validation inputs. At each rate and run, the four deployments share the same arrival schedule.</p>
+<ul><li>With both models loaded but only StartLux called, 40 requests/s still gives 40.4 per second, the same as StartLux alone. The drop appears only when Qwen is actually called.</li>
+<li>At 40 requests/s the cascade rejected 325 requests over 3 runs, and Qwen alone rejected 661.</li>
+<li>The cascade's three r0 cells ran on a second L40S of the same model. Using only runs r1 and r2, the cascade delivers 6.5 per second, in the same direction.</li></ul>`;
+  } else if (k === 'clinc') {
+    h = `<h2>Setup</h2><p>MiniLM + logistic regression runs on a single CPU thread; StartLux-4B and Qwen3.5-4B each get a 0.40 GPU memory share. 5/25/100 requests/s, 5 runs of 180 s each.</p>
+<ul><li>Up to 25 requests/s the four deployments return similar numbers of correct answers on time (22.0–23.5 per second).</li>
+<li>At 100 requests/s, 31,551 requests to StartLux-4B and 47,670 to Qwen3.5-4B were rejected, out of 90,342 over 5 runs.</li>
+<li>MiniLM is a classifier trained only for CLINC; its accuracy on SQuAD and ANLI is far lower. The GPU results hold only for the 0.40 memory share.</li></ul>`;
+  } else if (k === 'nineb') {
+    const L = D.late, T = 1200;
+    h = `<h2>Setup</h2><p>ANLI test set, 3,200 items. StartLux-4B direct (memory share 0.40), StartLux-9B direct (0.50), and a StartLux-4B → Qwen3.5-9B cascade (0.40 + 0.50; its router was chosen after seeing the Study 3 results). 10/20/40/80 requests/s, 3 runs of 120 s each. The three deployments use different memory shares, so the conclusion holds only for this set.</p>
+<h3>One recorded request: correct, but late</h3>
+<p>StartLux-9B at 80 requests/s, run 0, request ${L.offer}. The gold label is ${esc(L.gold)}, and the model also answered ${esc(L.pred)}.</p>
+<div class="tl" role="img" aria-label="Queue ${nf(L.queue)} ms, model call ${nf(L.model)} ms, total ${nf(L.total)} ms"><span class="q" id="tlq" style="width:0"></span><span class="m" id="tlm" style="left:${L.queue / T * 100}%;width:0"></span>
+<span class="slo" style="left:${500 / T * 100}%">500 ms</span><span class="slo" style="left:${1000 / T * 100}%">1,000 ms</span>
+${[0, 600, 1200].map(v => `<span class="ax" style="left:${v / T * 100}%">${nf(v, 0)}</span>`).join('')}</div>
+<p>Grey is the client queue (${nf(L.queue)} ms) and black the model call (${nf(L.model)} ms); with 0.08 ms of other overhead the total is ${nf(L.total)} ms. It missed both deadlines, so it scores nothing. In this cell, ${int(L.count)} of ${int(L.base)} successful answers were correct but took longer than 1,000 ms.</p>`;
+  } else {
+    const rows = D.budget.filter(x => x.rate === st.rate && x.slo === st.slo);
+    const R = dep => rows.find(x => x.dep === dep);
+    const cas = ['threshold', 'budget', 'random'];
+    h = `<h2>Setup</h2><p>The cascade was chosen after seeing the Study 4 results, and requests come from the 1,737 ANLI dev inputs already evaluated, so these results are descriptive only. Direct models each get a 0.90 memory share; cascades get 0.40 + 0.50. 16 client workers, at most 64 in flight; 3 runs of 120 s each.</p>
+<h3>StartLux-9B calls per request, ${st.rate} requests/s</h3>
+${meterRows(cas.map(d => [NAME.budget[d][0], R(d).apo, nf(R(d).apo, 3)]), 0.3, 0.1)}
+<p class="cap">The red line marks 10%. The denominator includes rejected requests. The 10% cap rule: a 9B call is allowed only if the new call total is ≤ floor(requests so far ÷ 10); a denied request keeps the 4B answer.</p>
+<h3>Live deferrals: rescues and harms, ${st.rate} requests/s (3 runs combined)</h3>
+<div class="scroll"><table><thead><tr><th>Deployment</th><th>9B calls</th><th>Rescues</th><th>Harms</th><th>Net gain</th></tr></thead><tbody>${cas.map(d => { const r = R(d); return `<tr><td>${esc(NAME.budget[d][0])}</td><td>${int(r.att9b)}</td><td>${int(r.rescues)}</td><td>${int(r.harms)}</td><td class="hi">${r.rescues - r.harms >= 0 ? '+' : '−'}${int(Math.abs(r.rescues - r.harms))}</td></tr>`; }).join('')}</tbody></table></div>
+<p class="cap">Rescue: 4B wrong, 9B right. Harm: 4B right, 9B wrong.</p>
+${st.rate === 80 ? '<p>At 80 requests/s, the four deployments that call 9B hold a worker for about 252–335 ms per request, while 16 workers at 80 requests/s leave 200 ms per request on average. The design cannot attribute the drop to a single cause.</p>' : ''}`;
+  }
+  $('side').innerHTML = h;
+  if (k === 'nineb') {
+    const L = D.late, T = 1200;
+    const go = () => { $('tlq').style.width = L.queue / T * 100 + '%'; setTimeout(() => { if ($('tlm')) $('tlm').style.width = L.model / T * 100 + '%'; }, reduce ? 0 : 1400); };
+    reduce ? go() : requestAnimationFrame(() => requestAnimationFrame(go));
+  }
+}
+
+/* ---------- events ---------- */
+function pick(i) {
+  st.si = i; const s = ST[i]; lastStudy = -1;
+  st.rate = s.def.rate; if (s.def.slo) st.slo = s.def.slo; if (s.def.task) st.task = s.def.task;
+  render();
+}
+function fromHash() {
+  const i = ST.findIndex(x => x.id === location.hash.slice(1));
+  pick(i >= 0 ? i : 4);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-i],[data-rate],[data-slo],[data-task]');
+  if (!b) return;
+  if (b.dataset.i != null) { pick(+b.dataset.i); return; }
+  if (b.dataset.rate != null) st.rate = +b.dataset.rate;
+  if (b.dataset.slo != null) st.slo = +b.dataset.slo;
+  if (b.dataset.task != null) st.task = b.dataset.task;
+  render();
+});
+$('play').addEventListener('click', () => { st.playing = !st.playing; $('play').textContent = st.playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(!st.playing)); });
+$('reset').addEventListener('click', () => render(true));
+const theme = () => { readPal(); drawHdr(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
+const mo = new MutationObserver(theme); mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+const lro = new ResizeObserver(() => { drawHdr(); for (const L of lanes) draw(L); }); lro.observe($('lanes'));
+fromHash();
+/* Inside the Decision Lab the page is an iframe; keep the frame as tall as its content. */
+try {
+  const host = window.frameElement;
+  if (host) { const fit = () => { host.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 'px'; }; new ResizeObserver(fit).observe(document.body); fit(); }
+} catch (e) { /* not embedded, or embedded cross-origin */ }
+if (!reduce) requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

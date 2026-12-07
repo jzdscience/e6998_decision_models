@@ -381,8 +381,12 @@ FULL_LEAD = ("A decision model answers each input in one forward pass, and a cas
 
 
 def create_app(bundle_dir: Path | str, v1_bundle_dir: Path | str, followup_bundle_dir: Path | str | None = None,
-               learnability_bundle_dir: Path | str | None = None, budget_bundle_dir: Path | str | None = None):
-    """Create the viewer without serving, fitting, opening a browser or calling models."""
+               learnability_bundle_dir: Path | str | None = None, budget_bundle_dir: Path | str | None = None,
+               serving_animation_root: Path | str | None = None):
+    """Create the viewer without serving, fitting, opening a browser or calling models.
+
+    ``serving_animation_root`` is the repository root whose tracked serving reports feed the optional
+    Serving animation tab; without it the tabs stay exactly as before."""
     os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
     try:
         import gradio as gr
@@ -406,6 +410,10 @@ def create_app(bundle_dir: Path | str, v1_bundle_dir: Path | str, followup_bundl
         from .serving_budget import load_bundle as load_budget
         from .serving_budget_view import budget_tab
         budget = load_budget(budget_bundle_dir)
+    serving = None
+    if serving_animation_root is not None:
+        from .serving_animation import load_data as load_serving, serving_animation_tab
+        serving = load_serving(serving_animation_root)
     original = create_v1_app(v1_bundle_dir)
     scope, lead = _scope(followups is not None, learnability is not None, budget is not None)
     with gr.Blocks(title=f"Decision Lab | {scope}", analytics_enabled=False, delete_cache=(3600, 3600)) as app:
@@ -413,7 +421,11 @@ def create_app(bundle_dir: Path | str, v1_bundle_dir: Path | str, followup_bundl
         lead_text = FULL_LEAD if full else 'Compare the quality gained, the errors introduced, and the service cost across ' + lead + '.'
         gr.HTML('<header class="ds-hero"><div class="ds-brand">Decision Lab</div><h1>When is a handoff worth it?</h1><p>'
                 + lead_text + f'</p><div class="ds-status">Recorded {scope}. CPU only. No model calls.</div></header>')
-        with gr.Tabs():
+        # When the animation is on, it is the first tab and the page a visitor sees on opening the link.
+        with gr.Tabs(selected="serving_animation" if serving is not None else "overview"):
+            if serving is not None:
+                with gr.Tab("Serving animation", id="serving_animation"):
+                    serving_animation_tab(gr, serving)
             with gr.Tab("Overview", id="overview"):
                 gr.HTML(render_overview(data, v1, followups, budget, learnability))
             with gr.Tab("V2 · SQuAD", id="v2"):
@@ -446,10 +458,11 @@ def create_app(bundle_dir: Path | str, v1_bundle_dir: Path | str, followup_bundl
 
 def launch(bundle_dir: Path | str, v1_bundle_dir: Path | str, host: str = "127.0.0.1", port: int = 7860,
            followup_bundle_dir: Path | str | None = None, learnability_bundle_dir: Path | str | None = None,
-           budget_bundle_dir: Path | str | None = None):
+           budget_bundle_dir: Path | str | None = None, serving_animation_root: Path | str | None = None):
     if host not in {"127.0.0.1", "localhost", "::1"}:
         raise ValueError("The evidence viewer binds to localhost only")
-    app = create_app(bundle_dir, v1_bundle_dir, followup_bundle_dir, learnability_bundle_dir, budget_bundle_dir)
+    app = create_app(bundle_dir, v1_bundle_dir, followup_bundle_dir, learnability_bundle_dir, budget_bundle_dir,
+                     serving_animation_root)
     import gradio as gr
     theme = gr.themes.Base(primary_hue="teal", neutral_hue="slate", radius_size="sm",
                            font=("Aptos", "Trebuchet MS", "Arial", "sans-serif"))

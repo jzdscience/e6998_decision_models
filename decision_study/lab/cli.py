@@ -75,6 +75,8 @@ def main(argv=None):
                        help="Repository whose tracked accepted sources must rebuild the learnability and budget-serving "
                             "bundles byte for byte")
     serve.add_argument("--port", type=int, default=7860)
+    serve.add_argument("--no-serving-animation", action="store_true",
+                       help="Leave out the Serving animation tab built from the tracked serving reports")
     args = parser.parse_args(argv)
     if args.command == "serve" and not 1 <= args.port <= 65535:
         parser.error("--port must be between 1 and 65535")
@@ -119,7 +121,8 @@ def main(argv=None):
         else:
             from .app import launch
             launch(args.bundle, args.v1_bundle, port=args.port, followup_bundle_dir=args.followup_bundle,
-                   learnability_bundle_dir=args.learnability_bundle, budget_bundle_dir=args.budget_bundle)
+                   learnability_bundle_dir=args.learnability_bundle, budget_bundle_dir=args.budget_bundle,
+                   serving_animation_root=None if args.no_serving_animation else PROJECT)
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(2, f"Decision Lab: {exc}\n")
     return 0
