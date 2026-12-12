@@ -67,7 +67,7 @@ time, and keep `TMPDIR` outside the repository.
 
 ### Windows
 
-The helper scripts are Bash. Use WSL 2, or start the Lab without the script:
+The helper scripts are written in Bash, so on Windows use WSL 2 or start the Lab without the script:
 `python -m decision_study.lab serve --port 7860` from an environment with the `lab` extra.
 
 ## On the GPU node

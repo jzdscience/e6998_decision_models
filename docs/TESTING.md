@@ -1,7 +1,8 @@
 # Testing
 
 The suite runs on a CPU in a few minutes and needs no GPU, model weights, network or raw evidence.
-It holds 925 test functions (about 1,080 collected tests after parametrisation). Each module is
+It holds 928 test functions; in the Lab environment pytest collects 1,095 tests after
+parametrisation, and five modules that need the CPU-baseline libraries skip at import. Each module is
 marked `unit` or `integration` in [tests/conftest.py](../tests/conftest.py), and 416 of the test
 functions are named for a failure path: tampered, corrupt, missing, unsafe, mismatched, stale or
 blocked inputs that the code must refuse.
@@ -96,8 +97,9 @@ skip names its reason, and the tests run once the missing input is present:
 | CPU-baseline libraries (scikit-learn, SciPy, ONNX Runtime) | 5 | `test_cheap_baselines.py`, `test_light_baseline.py`, `test_cpu_matrix_real_smoke.py`, `test_cpu_matrix_lifecycle.py`, `test_cpu_matrix_units.py` | `.venv-cheap-baselines` (see above) |
 | Official dataset cache | 1 | `test_data.py` | A previously verified source cache; the tests never download |
 
-On macOS with Python 3.11 or 3.12, up to 25 node-recovery tests in `test_recover_node_runtime*.py`
-also skip (22 in a fresh clone, where three of them already skip for missing evidence), because
-`os.waitid` with `WNOWAIT`, which the recovery tool uses to supervise child processes, exists in
-CPython on Linux and on macOS only from Python 3.13. In the authors' checkout, which has
+On macOS with Python 3.11 or 3.12, 25 node-recovery tests in `test_recover_node_runtime*.py`
+skip with the reason "needs os.waitid with WNOWAIT", two of which would otherwise skip for missing
+evidence, so a fresh clone reports 77 skips there. The recovery tool supervises its child
+processes with `os.waitid(..., WNOWAIT)`, which CPython provides on Linux and on macOS only from
+Python 3.13. In the authors' checkout, which has
 the evidence root, 22 tests skip in all.
