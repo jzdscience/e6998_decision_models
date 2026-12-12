@@ -23,3 +23,7 @@ include = ["decision_study*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "unit: in-process tests of one module or function (assigned in tests/conftest.py)",
+    "integration: tests that run CLIs, launchers, subprocesses, loopback HTTP fakes, Git, or the Lab over tracked evidence",
+]
