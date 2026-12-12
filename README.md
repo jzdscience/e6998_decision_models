@@ -39,7 +39,8 @@ Then, from the same folder:
 
 1. Run the tests (about three minutes): `.venv-lab/bin/python -m pytest -q`, or
    `-m unit` / `-m integration` for one layer ([TESTING.md](docs/TESTING.md)).
-2. Reproduce the result figures byte for byte:
+2. Reproduce the result figures byte for byte (Python 3.12 or 3.13, because the pinned numpy 2.5.4
+   has no Python 3.11 build):
    `.venv-lab/bin/python -m pip install -r analysis/requirements-figures.txt`, then
    `bash scripts/reproduce_cpu.sh --strict --only lab,report-9b,figures`, which ends with
    `All checks that ran passed.`

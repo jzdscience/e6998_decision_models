@@ -60,8 +60,10 @@ in [analysis/requirements-figures.txt](../analysis/requirements-figures.txt):
 
 matplotlib draws the figures, fontTools subsets the embedded fonts and Pillow writes the PNGs, so
 each of the four pins (matplotlib 3.11.2, numpy 2.5.4, fonttools 4.68.0, pillow 12.3.0) changes
-the output bytes. With other versions the figures are still regenerated, and the byte comparison is
-reported as a skip naming the mismatching packages.
+the output bytes. numpy 2.5.4 requires Python 3.12 or later, so the byte comparison needs a 3.12 or
+3.13 environment; on Python 3.11 install the package without this file. With other versions the
+figures are still regenerated, and the byte comparison is reported as a skip naming the
+mismatching packages.
 
 For the notebook, add the `notebook` extra:
 

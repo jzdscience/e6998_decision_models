@@ -65,7 +65,8 @@ python3 -m venv .venv-cheap-baselines
 The plotting pins are in [analysis/requirements-figures.txt](../analysis/requirements-figures.txt):
 matplotlib 3.11.2, numpy 2.5.4, fonttools 4.68.0 and pillow 12.3.0. fontTools subsets the embedded
 fonts and Pillow writes the PNGs, so all four versions affect the bytes.
-`python analysis/check_figure_pins.py` prints any mismatch. With other versions the script
+`python analysis/check_figure_pins.py` prints any mismatch. numpy 2.5.4 requires Python 3.12 or
+later, so byte-identical figures need a Python 3.12 or 3.13 environment. With other versions the script
 regenerates the figures but reports the byte comparison as a skip that names the mismatching
 packages; strict mode fails on that skip. No GPU is needed for the tests and audits below.
 

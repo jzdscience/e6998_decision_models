@@ -39,6 +39,14 @@ the embedded fonts and Pillow writes the PNGs. Install the pins with
 Before 2026-12-11 the file pinned only matplotlib and numpy, so a fresh environment with
 fontTools 4.69.1 produced six PDFs that differed from the tracked ones.
 
+### `No matching distribution found for numpy==2.5.4`
+
+The figure pins in `analysis/requirements-figures.txt` include numpy 2.5.4, which requires Python
+3.12 or later. On Python 3.11, install the package and its extras without that file
+(`pip install -e '.[lab,test]'`); everything runs, and `reproduce_cpu.sh` regenerates the figures
+and reports the byte comparison as a skip. Use a 3.12 or 3.13 environment for the byte-identical
+check.
+
 ### Node-recovery rehearsal tests fail with `Phase env-vllm needs about 30 GiB free`
 
 Checkouts before 2026-12-11 let five rehearsals in `tests/test_recover_node_runtime*.py` read the

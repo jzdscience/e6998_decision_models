@@ -114,7 +114,8 @@ needs the external evidence described in [ARTIFACTS.md](ARTIFACTS.md).
 outputs, so GitHub shows it without running anything. It prints paper Table 2, the paired StartLux-4B
 versus Qwen3.5-4B differences, the Study 1 primary endpoint and the budget-serving medians, then
 regenerates the six result figures and reports that they match the tracked PDFs byte for byte. To
-execute it yourself:
+execute it yourself (on Python 3.11, leave out `-r analysis/requirements-figures.txt`; the figures
+are still regenerated, without the byte match):
 
 ```bash
 .venv-lab/bin/python -m pip install -e '.[lab,notebook]' -r analysis/requirements-figures.txt
