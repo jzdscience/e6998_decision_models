@@ -4,7 +4,7 @@ PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_DIR"
 BASELINE_PYTHON="${BASELINE_PYTHON:-$PROJECT_DIR/.venv-baselines/bin/python}"
 if [[ ! -x "$BASELINE_PYTHON" ]]; then
-  echo "Missing isolated CPU environment: $BASELINE_PYTHON. See docs/RUN_LIGHT_BASELINE_ZH.md." >&2
+  echo "Missing isolated CPU environment: $BASELINE_PYTHON. See docs/EXPERIMENTS.md (CLINC CPU baselines)." >&2
   exit 2
 fi
 export OPENBLAS_NUM_THREADS=1

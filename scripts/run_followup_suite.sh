@@ -21,7 +21,7 @@ fi
 export PYTHON_BIN="$RUNTIME_ROOT/.venv-controller/bin/python"
 CPU_PYTHON="$REPO_ROOT/.venv-cheap-baselines/bin/python"
 if [[ ! -x "$PYTHON_BIN" || ! -x "$CPU_PYTHON" ]]; then
-  echo "BLOCKED: existing controller and accepted cheap-baseline environments are required; see docs/RUN_FOLLOWUPS_ZH.md." >&2
+  echo "BLOCKED: existing controller and accepted cheap-baseline environments are required; see docs/EXPERIMENTS.md (CPU/GPU service study)." >&2
   exit 2
 fi
 "$CPU_PYTHON" -m pip check

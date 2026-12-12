@@ -91,29 +91,29 @@ def build_run():
     nb = nbf.v4.new_notebook()
     nb.cells = [
         md("""
-        # Decision Model 实验：公司 code-server／Colab／云 VM 运行入口
+        # Decision model experiments: run entry point for code-server, Colab or a cloud VM
 
-        本 notebook 调用同一套 Python 实验包，负责准备数据、启动隔离的模型服务、恢复预测和导出结果。
-        **第一次只跑 `smoke`。拿到 `pilot_bundle.zip` 后先检查验收结果，再跑正式预测。**
+        This notebook calls the same Python experiment package to prepare data, start isolated model services, resume predictions and export results.
+        **Run only `smoke` the first time. Check the acceptance results in `pilot_bundle.zip` before the formal predictions.**
 
-        默认针对公司 code-server 的单张 L40S 48 GB、24 小时可续期 session。也可选择 Colab GPU runtime 或 NVIDIA 云 VM。
-        使用前准备 `decision-study-bundle.zip`；需允许访问官方数据与模型源，且结果目录应位于可跨 session 保留的存储。
-        不需要在 notebook kernel 中手工安装 Torch、vLLM 或三个模型的依赖。
+        The defaults target a provided code-server session with one L40S (48 GB) and a renewable 24-hour allocation. A Colab GPU runtime or an NVIDIA cloud VM also works.
+        Prepare `decision-study-bundle.zip` first. The machine needs access to the official dataset and model sources, and the results directory should sit on storage that survives across sessions.
+        Torch, vLLM and the three models' dependencies do not need to be installed in the notebook kernel.
 
-        真实 GPU 兼容性由 smoke 确认；本包的 CPU 测试通过不等于你的 GPU 已通过验收。
+        The smoke job confirms GPU compatibility. Passing the package's CPU tests does not mean that your GPU has passed acceptance.
         """),
         md("""
-        ## 1. 只修改这些参数
+        ## 1. Change only these parameters
 
-        - 公司 code-server 保留 `PLATFORM="code-server"`、`COST_MODE="provided"`、`HOURLY_USD=0`；记录 GPU 时间，不虚构费用。
-        - 付费 VM／Colab 使用对应 `PLATFORM` 和 `COST_MODE="metered"`，填写正数 `HOURLY_USD`；Colab 用 compute-unit 美元等价估计。
-        - 新 24 小时 session 默认 `SESSION_HOURS_LEFT=22`，预留两小时交接。已有 session 应填写实际剩余可用时间以内的值。
-          只有平台已经续期／重新分配时才设 `NEW_SESSION=True`，执行后改回 `False`；重跑命令不会自动延长原截止时间。
-        - 第一次 `JOB="smoke"`。之后依次 `kev_full`、`startlux_full`、`qwen_test`，最后 `benchmark`。
-        - 48 GB 主方案保留 `GPU_MEMORY_UTILIZATION=0.40`。24 GB Colab 单模型预测可在第一次 smoke 前设为 `0.80`；
-          该设置不能直接用于同卡双模型 cascade。更换 GPU 型号需要新的输出目录并重新运行质量实验。
-        - 所有阶段使用**同一个 `OUTPUT_DIR`**，恢复自动开启。要开始独立实验，选择一个新目录。
-        - CPU 检查可设 `EXECUTE_GPU=False`；这不会生成模型实验结果。
+        - On the provided code-server keep `PLATFORM="code-server"`, `COST_MODE="provided"` and `HOURLY_USD=0`; GPU time is recorded without an invented cost.
+        - On a paid VM or Colab use the matching `PLATFORM` with `COST_MODE="metered"` and a positive `HOURLY_USD`; for Colab enter the dollar equivalent of its compute units.
+        - A new 24-hour session defaults to `SESSION_HOURS_LEFT=22`, which keeps two hours for handover. For an existing session enter a value within the time actually left.
+          Set `NEW_SESSION=True` only after the platform has renewed or reallocated the session, and set it back to `False` afterwards; rerunning a command does not extend the original deadline.
+        - Start with `JOB="smoke"`, then run `kev_full`, `startlux_full` and `qwen_test`, and finally `benchmark`.
+        - The main 48 GB setup keeps `GPU_MEMORY_UTILIZATION=0.40`. Single-model prediction on a 24 GB Colab GPU may use `0.80`, set before the first smoke run;
+          that setting cannot serve the two-model cascade on one GPU. A different GPU model needs a new output directory and a fresh run of the quality experiments.
+        - Use **the same `OUTPUT_DIR`** for every stage; resumption is automatic. Choose a new directory to start an independent experiment.
+        - For CPU checks set `EXECUTE_GPU=False`; this produces no model results.
         """),
         code('''
         PLATFORM = "code-server"                   # "code-server", "colab" or "vm"
@@ -163,8 +163,8 @@ def build_run():
         md("""
         ## 3. Connect persistent results storage
 
-        公司 code-server 请将 `OUTPUT_DIR` 指向会话续期后仍保留的挂载目录。若存储不保留，每阶段导出并下载 ZIP，续期前完成备份。
-        不确定存储策略时先确认目录能跨 session 保留，或使用已验证的外部持久存储。
+        On the provided code-server, point `OUTPUT_DIR` at a mounted directory that survives session renewal. If storage does not persist, export and download the ZIP after each stage and back it up before renewal.
+        If the storage policy is unclear, first confirm that the directory survives across sessions, or use verified external persistent storage.
 
         Colab keeps small experiment artifacts on Drive. Model weights and isolated environments stay on local runtime disk;
         after a runtime reset they can be rebuilt from the saved lock. A disconnect can lose the latest unsynchronized shard,
@@ -243,7 +243,7 @@ def build_run():
 
         **After saving the bundle, stop your cloud VM or disconnect/delete the Colab runtime when no GPU work remains.**
         A finished Python process does not automatically stop VM billing.
-        公司提供的 allocation 不估算美元账单；仍须在实际 session 结束前保存结果。续期后恢复不代表可以省略备份。
+        A provided allocation has no dollar estimate; save the results before the session actually ends. Resuming after renewal does not replace a backup.
         """),
         code('''
         import json
@@ -280,19 +280,19 @@ def build_analysis():
     nb = nbf.v4.new_notebook()
     nb.cells = [
         md("""
-        # Decision Model 实验：结果复算与 Demo
+        # Decision model experiments: recomputing results and the demo
 
-        本 notebook 从导出的结果 ZIP 复算统计、显示图表和回放真实记录。默认只用 CPU，不启动模型服务。
-        图表来自结果包中的逐样本预测；结果不完整时停止分析并列出缺失项，不补造数据。
+        This notebook recomputes statistics from an exported result ZIP, shows the figures and replays recorded cases. By default it uses only the CPU and starts no model service.
+        Figures come from the per-example predictions in the bundle. When results are incomplete, the analysis stops and lists what is missing without filling in data.
 
-        需要 `decision-study-bundle.zip`（代码）和 pilot／experiment／benchmark 结果 ZIP。
+        It needs `decision-study-bundle.zip` (the code) and a pilot, experiment or benchmark result ZIP.
         """),
         md("""
         ## 1. Parameters
 
-        用新的 `OUTPUT_DIR` 导入一个结果包，避免混入其他实验。`RESULT_ZIP` 留空时，Colab 会提示上传；
-        VM 上请填写实际文件路径。已经导入过的结果或原始实验目录可设 `USE_EXISTING_OUTPUT=True`，
-        不再覆盖导入；实时 demo 使用这一模式，仅在最后一节显式开启。
+        Import one result bundle into a new `OUTPUT_DIR` so that no other experiment is mixed in. With `RESULT_ZIP` empty, Colab prompts for an upload;
+        on a VM, enter the actual file path. For results already imported, or for the original experiment directory, set `USE_EXISTING_OUTPUT=True`,
+        which skips the import and overwrites nothing; the live demo uses this mode and is enabled explicitly only in the last section.
         """),
         code('''
         PLATFORM = "code-server"                   # "code-server", "colab" or "vm"

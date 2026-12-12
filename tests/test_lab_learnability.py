@@ -1,7 +1,7 @@
 """Guards for the portable ANLI learnability evidence and its two Decision Lab pages.
 
 Expected numbers are typed from the accepted sources (reports/learnability-2026-11-15/results.json and
-RESULTS_ZH.md, the learnability fitting audit, records/anli-learnability-2026-11-15-acceptance.json) and
+the accepted report, the learnability fitting audit, records/anli-learnability-2026-11-15-acceptance.json) and
 from paper Table 2, independently of the implementation. Tampered copies live in temporary
 directories only; no tracked artifact is modified.
 """
