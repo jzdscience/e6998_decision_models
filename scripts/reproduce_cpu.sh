@@ -17,7 +17,7 @@
 #                 pinned Matplotlib version is installed)
 # 6. figures      Result figures in analysis/figures/ (analysis/requirements-figures.txt pins rendering)
 # 7. audits-learnability  Fixed-source ANLI raw-answer/metric audit; needs its original ZIP and Git commit
-#                        41dfb754. The full refit runs separately (docs/REPRODUCE_LEARNABILITY_ZH.md).
+#                        41dfb754. The full refit runs separately (reports/learnability-refit-2026-11-18/README.md).
 #
 # Optional: --paper-dir PATH also compiles the manuscript in a temporary copy (pdflatex and bibtex).
 # --only paper requires --paper-dir PATH. Relative paths are resolved from the caller directory.
@@ -89,13 +89,14 @@ EVIDENCE_ROOT="${EVIDENCE_ROOT:-$ROOT/../materials/artifacts/decision-study}"
 OUT="$(mktemp -d "${TMPDIR:-/tmp}/decision-study-repro.XXXXXX")"
 FAILED=()
 SKIPPED=()
-# Rendering dependencies are needed only by the figure-producing steps.
-PINNED_MPL=""
-HAVE_MPL=""
+# Rendering dependencies are needed only by the figure-producing steps. Byte comparison needs every
+# pin in analysis/requirements-figures.txt, because matplotlib draws, fontTools subsets the embedded
+# fonts and Pillow encodes the PNGs, and a different version of any of them changes the bytes.
+PIN_MISMATCH=""
 if want figures || want report-9b; then
     [[ -f analysis/requirements-figures.txt ]] || { echo "missing analysis/requirements-figures.txt" >&2; exit 2; }
-    PINNED_MPL="$(sed -n 's/^matplotlib==//p' analysis/requirements-figures.txt)"
-    HAVE_MPL="$("$PY" -c 'import matplotlib; print(matplotlib.__version__)' 2>/dev/null)"
+    PIN_MISMATCH="$("$PY" analysis/check_figure_pins.py analysis/requirements-figures.txt)" \
+        || { echo "cannot read analysis/requirements-figures.txt" >&2; exit 2; }
 fi
 
 step() { STEP_NUMBER=$((STEP_NUMBER + 1)); printf '\n== %s/%s %s\n' "$STEP_NUMBER" "$STEP_TOTAL" "$*"; }
@@ -199,7 +200,7 @@ PYEOF
         fail "an audit script exited non-zero (logs in $OUT)"
     fi
 else
-    skip "external evidence root not found at $EVIDENCE_ROOT (set EVIDENCE_ROOT); see docs/ARTIFACTS_ZH.md"
+    skip "external evidence root not found at $EVIDENCE_ROOT (set EVIDENCE_ROOT); see docs/ARTIFACTS.md"
 fi
 fi
 
@@ -216,7 +217,7 @@ while read -r relative; do
     [[ -f "$EVIDENCE_ROOT/$relative" ]] || MISSING_9B="$MISSING_9B $relative"
 done <<< "$NEEDED_9B"
 if [[ -n "$MISSING_9B" ]]; then
-    skip "9B serving study: raw inputs missing under $EVIDENCE_ROOT:$MISSING_9B (set EVIDENCE_ROOT; see docs/ARTIFACTS_ZH.md)"
+    skip "9B serving study: raw inputs missing under $EVIDENCE_ROOT:$MISSING_9B (set EVIDENCE_ROOT; see docs/ARTIFACTS.md)"
 elif ! git -C "$ROOT" cat-file -e '7c81947d8ed51b18ace9ba8ae0dad0476c9b6b19^{commit}' 2> /dev/null; then
     skip "9B serving study: the integrity audit needs the git history with commit 7c81947 (use a git clone)"
 else
@@ -272,14 +273,14 @@ if "$PY" -I "$RP/build_tables.py" --out "$OUT/report-9b" > "$OUT/report-9b-table
     done
     [[ $tables_ok -eq 1 ]] || fail "9B serving report tables differ from the tracked files"
     if "$PY" "$RP/render_figures.py" --tables "$OUT/report-9b" --out "$OUT/report-9b" > "$OUT/report-9b-figure.log" 2>&1; then
-        if [[ "$HAVE_MPL" == "$PINNED_MPL" ]]; then
+        if [[ -z "$PIN_MISMATCH" ]]; then
             for f in correct_goodput.png correct_goodput.svg; do
                 if cmp -s "$OUT/report-9b/figures/$f" "$RP/figures/$f"; then echo "same  figures/$f"
                 else echo "DIFF  figures/$f"; fail "report figure $f differs from the tracked file"; fi
             done
         else
             echo "report figure regenerated in $OUT/report-9b/figures"
-            skip "byte comparison of the report figure needs matplotlib==$PINNED_MPL (installed: ${HAVE_MPL:-none})"
+            skip "byte comparison of the report figure needs analysis/requirements-figures.txt versions: $PIN_MISMATCH"
         fi
     else
         cat "$OUT/report-9b-figure.log"; fail "report figure script"
@@ -296,14 +297,14 @@ if "$PY" analysis/figures/make_figures.py --out "$OUT/figures" > "$OUT/figures.l
     made_figures="$(cd "$OUT/figures" && ls fig_*.pdf | sort)"
     if [[ "$tracked_figures" != "$made_figures" ]]; then
         fail "the figure script made [$(echo $made_figures)] but analysis/figures holds [$(echo $tracked_figures)]"
-    elif [[ "$HAVE_MPL" == "$PINNED_MPL" ]]; then
+    elif [[ -z "$PIN_MISMATCH" ]]; then
         for pdf in $tracked_figures; do
             if cmp -s "$OUT/figures/$pdf" "analysis/figures/$pdf"; then echo "same  $pdf"
             else echo "DIFF  $pdf"; fail "figure ${pdf%.pdf} differs from the tracked PDF"; fi
         done
     else
         echo "figures regenerated in $OUT/figures"
-        skip "byte comparison of figures needs matplotlib==$PINNED_MPL (installed: ${HAVE_MPL:-none}); see analysis/requirements-figures.txt"
+        skip "byte comparison of figures needs analysis/requirements-figures.txt versions: $PIN_MISMATCH"
     fi
 else
     cat "$OUT/figures.log"; fail "figure script"

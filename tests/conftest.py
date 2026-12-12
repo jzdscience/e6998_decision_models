@@ -47,6 +47,7 @@ INTEGRATION_MODULES = frozenset({
     "test_recover_node_runtime_shared_blobs",  # rehearsal with a shared Hugging Face blob store
     "test_reproduce_cpu",                      # scripts/reproduce_cpu.sh end to end
     "test_restore_audit_history",              # history restoration with real Git bundles
+    "test_results_notebook",                   # executes notebooks/results_walkthrough.ipynb in a kernel
     "test_runtime",                            # V1 runtime with sockets and subprocesses
     "test_runtime_compat",                     # pip metadata reproduced in a subprocess
     "test_service_client",                     # service client against loopback responses
