@@ -82,7 +82,7 @@ stronger predictor or that fewer fallback calls necessarily improve overall effi
 
 ## Evidence
 
-- [Formal results and statistical limits](../formal-2026-11-02/RESULTS_ZH.md)
-- [Benchmark analysis and measurement definitions](BENCHMARK_ZH.md)
-- [Recorded illustrative replay](../formal-2026-11-02/DEMO_REPLAY_ZH.md)
+- [Formal results and statistical limits](../formal-2026-11-02/README.md)
+- [Benchmark analysis and measurement definitions](README.md)
+- [Recorded illustrative replay](../formal-2026-11-02/README.md#recorded-replay-of-four-test-cases)
 - [Raw bundle index](../../records/BUNDLE_INDEX.json)

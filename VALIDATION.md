@@ -1,99 +1,128 @@
-# 验证记录（2026-10-30）
+# Validation record (2026-10-30)
 
-本地软件验证在 macOS / Apple Silicon 上完成，CPU 分析环境为 Python 3.12.14。
-公司 L40S 的实际验收以用户回传包为证据，单独记录在下方；本地测试不替代 GPU 验收。
+This is the pre-release validation record of the Study 1 (V1) pipeline, translated from the Chinese
+original, which is preserved at tag `course-submission-2026-11-22`
+([VALIDATION.md](https://github.com/jzdscience/e6998_decision_models/blob/course-submission-2026-11-22/VALIDATION.md)).
 
-## 已完成
+Local software validation ran on macOS (Apple Silicon), with a CPU analysis environment on Python
+3.12.14. Acceptance on the L40S GPU node is evidenced by the bundles returned from that node and is
+recorded separately below; local tests do not replace GPU acceptance.
 
-- **90 个 CPU 测试、2 个子测试通过**：数据去重与标签冲突、split 隔离、标签/概率映射、
-  温度和同分 gate、强制转交、负收益 oracle、配对统计、恢复与 checksum、
-  配置锁、session 截止时间、服务配置和结果完整性判断；新增 Python 环境修复、
-  固定依赖保留、中断恢复、指定缓存清理与 symlink 保护、固定源码构建副本检查，
-  以及真实 TCP 重启/监听保护和并发报告语义。
-- 官方 CLINC 和 SQuAD 数据实际下载，4 个源文件 SHA256 与固定版本一致。
-  准备出 6,250 个正式输入与 128 个独立开发输入；模型预测配额为
-  Kev 6,250、StartLux 6,250、Qwen 3,450。
-- SQuAD 清理后保留 train 130,183 / dev 11,852 条。按模型可见输入去重，
-  隔离 86 条冲突记录、移除 71 条同标签重复记录；项目测试覆盖 35 篇文章。
-- 用上述真实输入和**明确标记的人工预测**执行了全规模 CPU 集成：
-  15,950 条预测写入/恢复 → 温度与 gate → 2,000 次 bootstrap、100 个随机路由种子
-  → 18 个 PNG/PDF 图文件 → 导出/校验/导入 674 个结果文件。
-  这些仅是软件测试，不能作为模型准确率、校准或速度结果。
-- 三个模型、Kev base 与两个官方代码仓库的 6 个完整 revision 已实际联网核验。
-  启动时仍会核验锁定信息，不会静默退回 main/latest。
-- 两个 notebook 的 CPU 路径执行检查；GPU、安装与实时 demo 分支由参数关闭。
-- Python 源文件编译、notebook 格式和 Bash 启动脚本语法检查。
-- 从源码目录使用不含 NumPy 的系统 Python 执行 `doctor` 和部分 pilot 包导出，
-  确认公司网络预检不依赖先安装分析库。
+## Completed
 
-数据 fingerprint：
+- 90 CPU tests and 2 subtests passed. They cover data deduplication and label conflicts, split
+  isolation, label and probability mapping, temperature and tied-score gates, forced deferral, the
+  negative-gain oracle, paired statistics, resume and checksums, configuration locks, session
+  deadlines, service configuration and result-completeness checks. Newly added tests cover Python
+  environment repair, preservation of pinned dependencies, recovery from interruption, cleanup of
+  named caches with symlink protection, checks of build copies against the pinned source, real TCP
+  restart and listener protection, and the semantics of concurrency reporting.
+- The official CLINC and SQuAD data were downloaded, and the SHA-256 of all 4 source files matched
+  the pinned versions. Preparation produced 6,250 formal inputs and 128 separate development inputs.
+  The prediction quotas are Kev 6,250, StartLux 6,250 and Qwen 3,450.
+- After cleaning, SQuAD keeps 130,183 train and 11,852 dev questions. Deduplication on the
+  model-visible input quarantined 86 conflicting records and removed 71 same-label duplicates; the
+  project test set covers 35 articles.
+- A full-scale CPU integration run used these real inputs with explicitly labelled artificial
+  predictions: writing and resuming 15,950 predictions → temperature and gate → 2,000 bootstrap
+  repetitions and 100 random-routing seeds → 18 PNG/PDF figure files → export, verification and
+  import of 674 result files. These are software tests only and cannot be used as model accuracy,
+  calibration or speed results.
+- The 6 full revisions of the three models, the Kev base model and the two official code
+  repositories were verified online. Startup still verifies the locked information and never falls
+  back silently to main/latest.
+- The CPU paths of both notebooks were executed; the GPU, installation and live-demo branches were
+  switched off by parameters.
+- Python source files were compiled, and the notebook format and the Bash launcher syntax were
+  checked.
+- `doctor` and a partial pilot-bundle export were run from the source directory with a system Python
+  without NumPy, confirming that the network preflight for the GPU node does not depend on installing
+  the analysis libraries first.
+
+Data fingerprint:
 
 ```text
 839927242dd73b0e399e4a87c99ea81bca0965ccd3a71258f4e89886aa03ae57
 ```
 
-测试夹具及其生成结果不包含在交付代码 ZIP 中。代码包附有逐文件
-`SOURCE_SHA256.json`；实际运行后的每个结果包也有独立 checksum 清单。
+Test fixtures and their generated outputs are not included in the delivered code ZIP. The code
+package carries a per-file `SOURCE_SHA256.json`, and every result bundle from a real run also has its
+own checksum manifest.
 
-## 仍需公司 GPU 完成
+## Still to be completed on the GPU node
 
-1. 修正端口预检后的 Kev 并发检查；已通过的串行检查不能替代并发验证。
-2. 其余模型的依赖安装和 GPU 小测试；元数据可达不保证所有 wheel 可达。
-3. StartLux/Qwen 的真实 tokenizer 长度验收、参考/服务路径与输出检查、
-   StartLux 每个 worker 的双向 prompt attention、并发响应归属检查。
-4. 最长输入的显存需求、同卡双模型驻留、正式推理和实际吞吐/延迟。
+1. The Kev concurrency check after the port-preflight fix; the serial check that passed cannot
+   replace concurrency validation.
+2. Dependency installation and small GPU tests for the remaining models; reachable metadata does not
+   guarantee that every wheel is reachable.
+3. Acceptance of real tokenizer lengths for StartLux and Qwen, checks of their reference and serving
+   paths and outputs, bidirectional prompt attention in every StartLux worker, and checks that
+   concurrent responses are attributed to the right requests.
+4. GPU memory needs of the longest inputs, two models resident on one GPU, formal inference, and
+   measured throughput and latency.
 
-早期公司回传已确认 L40S、四个元数据入口和 Kev 依赖安装/检查成功；当时在 Kev
-参考推理的 Triton GCC 编译阶段退出，compiler stderr 已确认是系统 Python 3.12
-缺少 `Python.h`。新增修复入口使用 uv-managed CPython 3.12.8 重建指定环境。
-本机实际下载该 Python，验证了头文件存在并成功编译、加载一个 C 扩展；这是
-macOS CPU 验证，不能替代公司 L40S 上修复后的 Triton/GPU 验收。
-没有正式模型预测。新增回归覆盖 Kev 四位小数传输值的规范化、原响应保留、
-舍入并列选择、非法向量拒绝，以及子进程日志定位和 Triton 检查调用。
-单个 session 的完成量与运行费用没有实测，不承诺一次 24 小时内完成全部实验。
-`provided` 模式只记录分配时间，不把公司算力解释为零经济成本。
+An early return from the GPU node confirmed the L40S, the four metadata endpoints and a successful
+Kev dependency installation and check. That run exited in the Triton GCC compilation step of Kev
+reference inference, and the compiler stderr showed that the system Python 3.12 lacked `Python.h`. A
+new repair entry point rebuilds the selected environment with uv-managed CPython 3.12.8. This Python
+was downloaded locally, its headers were found, and a C extension was compiled and loaded; this is
+macOS CPU validation and cannot replace Triton/GPU acceptance of the repair on the L40S node.
+There are no formal model predictions. New regression tests cover normalisation of Kev's
+four-decimal transport values, preservation of the raw response, selection under rounding ties,
+rejection of invalid vectors, location of subprocess logs and the Triton check call.
+How much a single session completes and what a run costs have not been measured, and completing all
+experiments within one 24-hour session is not promised. The `provided` mode records allocated time
+only and does not treat the provided compute as having zero economic cost.
 
-若 smoke 不通过，交回 `pilot_bundle.zip` 即可据实际日志修复；不要为了通过而
-更改测试集、放宽数值阈值或取消模型版本锁。
+If smoke fails, return `pilot_bundle.zip` so that the repair can follow the actual logs. Do not
+change the test set, loosen numeric thresholds or remove model version locks to make it pass.
 
-恢复脚本命令顺序已通过模拟验证：指定旧缓存清理 → 固定 Python 修复 → 仅 Kev smoke。
-此次没有在公司机器执行删除、环境替换或 GPU 推理；这些操作由用户运行恢复脚本完成。
+The command order of the recovery script was verified by simulation: cleanup of the named legacy
+caches → pinned Python repair → Kev-only smoke. No deletion, environment replacement or GPU inference
+was executed on the GPU node at this point; those operations are carried out by running the recovery
+script on the node.
 
-## 已收到的公司 pilot 包
+## Pilot bundles received from the GPU node
 
-2026-10-30 回传包的 34 个清单文件全部通过 SHA256 校验；数据 fingerprint 匹配。
-Kev 6,378 条输入均通过 token preflight，最大输入为 1,081 tokens，无截断/超限。
-旧流程的 BF16 CUDA 小测试通过，但不覆盖 Triton 编译。
-修复后的 Linux managed Python 3.12.8 已实际检查到 `Python.h`，missing 列表为空；
-修复停在旧安装遗留的 `build/lib/kev/*.py` 导致的源码检查误报。
-固定 Kev commit 的本地 wheel 构建已复现同样的 33 个未跟踪构建副本。
-更新后的检查逐一验证副本与固定 HEAD 的原始 Git blob 一致，再清理这些副本；
-实际复现中重新检查为干净状态，`git diff --exit-code HEAD` 通过。
-回归测试覆盖重复构建、空格文件名、被修改副本、未知文件、真实源码改动、
-文件/父目录符号链接和错误 HEAD；拒绝时保留文件，不使用全目录清理。
-这份早期 pilot 尚未通过完整模型验收，也没有正式预测。
+All 34 manifest files of the bundle returned on 2026-10-30 passed SHA-256 verification, and the data
+fingerprint matched. All 6,378 Kev inputs passed the token preflight; the longest input is 1,081
+tokens, with no truncation and no limit exceeded. The old flow's small BF16 CUDA test passed, but it
+does not cover Triton compilation. The repaired Linux managed Python 3.12.8 was checked and has
+`Python.h`, with an empty missing list. The repair stopped at a false positive in the source check,
+caused by `build/lib/kev/*.py` files left by the old installation. A local wheel build of the pinned
+Kev commit reproduced the same 33 untracked build copies. The updated check verifies, one by one,
+that each copy equals the original Git blob at the pinned HEAD before removing these copies; in the
+reproduction the re-check was clean and `git diff --exit-code HEAD` passed. Regression tests cover
+repeated builds, file names with spaces, modified copies, unknown files, real source changes,
+symbolic links on files or parent directories, and a wrong HEAD; on refusal the files are kept, and
+no whole-directory cleanup is used. This early pilot had not yet passed full model acceptance and
+contains no formal predictions.
 
-### 后续回传：2026-10-30 13:21 PDT
+### Later return: 2026-10-30 13:21 PDT
 
-本次包的 39 个清单文件全部通过 SHA256 校验，ZIP SHA256 为
-`642dfc0e0a550250624c60379a4784a4fdd1a0054fcf30e7fe92c5b17194b139`。
-`repair-kev.json` 为 complete；实际 L40S 上 BF16 运算及 Triton CUDA driver helper
-初始化均通过。128 条开发样本全部返回成功。
+All 39 manifest files of this bundle passed SHA-256 verification; the ZIP SHA-256 is
+`642dfc0e0a550250624c60379a4784a4fdd1a0054fcf30e7fe92c5b17194b139`. `repair-kev.json` is complete,
+and BF16 arithmetic and initialisation of the Triton CUDA driver helper both passed on the L40S. All
+128 development inputs returned successfully.
 
-| 参考实现 vs 服务接口 | CLINC（64 条） | SQuAD（64 条） |
+| Reference implementation vs serving interface | CLINC (64 inputs) | SQuAD (64 inputs) |
 | --- | ---: | ---: |
-| 预测标签一致率 | 63/64（98.4375%） | 64/64（100%） |
-| 平均最大概率差 | 0.003123 | 0.002760 |
-| p95 最大概率差 | 0.008396 | 0.008767 |
+| Predicted-label agreement | 63/64 (98.4375%) | 64/64 (100%) |
+| Mean maximum probability difference | 0.003123 | 0.002760 |
+| p95 maximum probability difference | 0.008396 | 0.008767 |
 
-上述比较满足原定诊断阈值，不是任务准确率或性能 benchmark。
-服务日志记录了正常关闭，但 8/4 并发尝试均被端口预检拒绝，最终回退到串行。
-原报告的 concurrency_check 是串行自比较，不能作为并发验证证据。
-本地 TCP 复现确认：关闭后的 TIME_WAIT 连接能让未设置 SO_REUSEADDR 的 bind
-探测误报占用。新预检允许这种正常重绑定，同时仍拒绝活跃监听端口；未启用
-SO_REUSEPORT，也不会终止陌生进程。远端当时的 TCP 状态未被直接采集。
+These comparisons meet the diagnostic thresholds set in advance. They measure neither task accuracy
+nor serving performance.
+The service log records a normal shutdown, but the concurrency 8 and 4 attempts were both rejected
+by the port preflight, and the run fell back to serial. The original report's concurrency_check was
+a serial self-comparison and cannot be used as evidence of concurrency validation.
+A local TCP reproduction confirmed that a TIME_WAIT connection left after shutdown makes a bind probe
+without SO_REUSEADDR report the port as occupied. The new preflight allows this normal rebinding and
+still rejects ports with an active listener; SO_REUSEPORT is not enabled, and unknown processes are
+never terminated. The TCP state on the node at that time was not captured directly.
 
-新报告明确区分 serial_only 与 verified，客户端并发能力不称为服务器 batching。
-代码更新会使旧 smoke 配置 hash 失效；kev_full 自动重新验收后才开始正式预测。
-包内旧 last_error.json 是此前失败的历史记录，当前阶段以最新 status 和 smoke 为准。
-当前仍无正式预测，StartLux/Qwen 未验收。
+The new report distinguishes `serial_only` from `verified`, and client concurrency capability is not
+reported as server batching. The code update invalidates the old smoke configuration hash, and
+kev_full re-runs acceptance automatically before formal predictions start. The old last_error.json in
+the bundle records the earlier failure; the current stage follows the latest status and smoke. There
+are still no formal predictions, and StartLux and Qwen have not passed acceptance.

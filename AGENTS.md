@@ -26,8 +26,9 @@ current source lives.
 7. After substantive progress, update the current-state page and append to the experiment log,
    keeping local verification, remote execution and acceptance of returned results apart. Existing
    commits and uncommitted changes are preserved; commits and pushes happen only on request.
-8. Documentation is in English. The original Chinese protocols, runbooks and reports are preserved
-   at tag `course-submission-2026-11-22`, and the report SHA manifests still list those files.
+8. All documentation is written in English, and the original Chinese protocols, runbooks and
+   reports are preserved at tag `course-submission-2026-11-22`; the report SHA manifests still list
+   them.
 9. Every test module is classified in [tests/conftest.py](tests/conftest.py) as `unit` or
    `integration`; add new integration modules to that list. [docs/TESTING.md](docs/TESTING.md)
    describes the suite.

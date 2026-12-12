@@ -23,6 +23,9 @@ CPU_LABELS = {"tfidf400": "TF-IDF-400", "tfidf1600": "TF-IDF-1600", "minilm400":
               "minilm1600": "MiniLM-1600"}
 STUDY1_MODELS = {"kev": "Kev-4B", "startlux": "StartLux-4B"}
 STUDY1_TASKS = {"clinc": "CLINC", "squad": "SQuAD S1"}
+BUDGET_LABELS = {"direct4b": "Direct StartLux-4B", "direct9b": "Direct StartLux-9B",
+                 "threshold": "Threshold cascade", "budget": "Budget cascade, 10% cap",
+                 "random": "Random handoff, 10% cap"}
 
 DIRECT_MATRIX = "reports/direct-matrix-2026-11-11/matrix.csv"
 CPU_MATRIX = "reports/cpu-matrix-2026-11-11/matrix.csv"
@@ -135,7 +138,7 @@ def budget_serving_markdown(slo_ms: int = 500, rows: list[dict] | None = None) -
     cell = {(r["condition"], r["rate"]): f"{r['median']} [{r['min']}, {r['max']}]" for r in rows}
     lines = ["| Deployment | " + " | ".join(f"{rate}/s" for rate in rates) + " |",
              "|---|" + "---:|" * len(rates)]
-    lines += [f"| {c} | " + " | ".join(cell[(c, rate)] for rate in rates) + " |" for c in conditions]
+    lines += [f"| {BUDGET_LABELS.get(c, c)} | " + " | ".join(cell[(c, rate)] for rate in rates) + " |" for c in conditions]
     return "\n".join(lines)
 
 
