@@ -1,7 +1,7 @@
 """Guards for the portable budget-serving evidence and its Decision Lab page.
 
-Expected numbers are typed from the accepted report (reports/budget-serving-2026-11-18/RESULTS_ZH.md, its
-main table and repeat-wise difference table), the refit report and the two acceptance records, independently
+Expected numbers are typed from the accepted report (reports/budget-serving-2026-11-18/, its main
+table and repeat-wise difference table, summary.csv and paired.csv), the refit report and the two acceptance records, independently
 of the implementation. Tampered copies live in temporary directories only; no tracked artifact is modified.
 """
 import copy
@@ -25,7 +25,7 @@ PORTABLE = REPO / "reports/decision-lab-budget-serving-2026-11-18"
 CONDITIONS = ("direct4b", "direct9b", "threshold", "budget", "random")
 RATES = (10, 20, 40, 80)
 
-# Main table of RESULTS_ZH.md: median timely-correct answers per second within 500 ms and 1,000 ms, accuracy of
+# Main table of the accepted report (summary.csv): median timely-correct answers per second within 500 ms and 1,000 ms, accuracy of
 # answered requests (%) and StartLux-9B attempts per offer, by deployment and rate.
 TC500 = {"direct4b": (6.90, 14.41, 28.91, 55.86), "direct9b": (7.18, 14.88, 29.63, 0.27),
          "threshold": (7.10, 14.79, 28.82, 0.31), "budget": (6.97, 14.52, 29.11, 0.31),
@@ -40,13 +40,13 @@ ATTEMPTS = {"direct4b": (0.000, 0.000, 0.000, 0.000), "direct9b": (1.000, 1.000,
             "threshold": (0.259, 0.253, 0.250, 0.149), "budget": (0.099, 0.100, 0.100, 0.100),
             "random": (0.092, 0.094, 0.094, 0.079)}
 REJECTED_80 = {"direct4b": 0.0, "direct9b": 38.2, "threshold": 39.6, "budget": 29.3, "random": 20.5}
-# Repeat-wise differences at 500 ms (r0, r1, r2), RESULTS_ZH.md "10 到 40 请求/秒".
+# Repeat-wise differences at 500 ms (r0, r1, r2) from 10 to 40 requests/s (paired.csv).
 PAIRED_500 = {("budget - direct4b", 20): (0.11, 0.21, 0.18), ("budget - direct4b", 40): (0.29, 0.20, 0.26),
               ("budget - direct9b", 20): (-0.36, -0.20, -0.33), ("budget - direct9b", 40): (-0.55, -0.53, -0.58),
               ("budget - random", 20): (0.10, 0.13, 0.16), ("budget - random", 40): (0.20, 0.11, 0.26),
               ("budget - threshold", 20): (-0.28, -0.16, -0.22), ("budget - threshold", 40): (0.19, 0.53, 0.18),
               ("direct9b - direct4b", 20): (0.47, 0.41, 0.51), ("direct9b - direct4b", 40): (0.84, 0.73, 0.84)}
-# Live rescues/harms at 40 requests/s, RESULTS_ZH.md "预算控制与实时 rescue/harm".
+# Live rescues/harms at 40 requests/s from the report's budget-control and live rescue/harm table (cells.csv).
 RESCUE_HARM_40 = {"threshold": ((160, 82), (164, 84), (168, 86)), "budget": ((63, 27), (64, 41), (64, 33)),
                   "random": ((39, 28), (36, 24), (34, 33))}
 

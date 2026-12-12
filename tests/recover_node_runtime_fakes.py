@@ -182,7 +182,8 @@ def python(world, argv0, args):
             for info in sorted(Path(entry).glob("*.egg-info/PKG-INFO")) if entry and Path(entry).is_dir() else []:
                 text = info.read_text()
                 name = re.search(r"^Name: (\S+)", text, re.M)[1]
-                lines.setdefault(canon(name), f"{name}=={re.search(r'^Version: (\S+)', text, re.M)[1]}")
+                version = re.search(r"^Version: (\S+)", text, re.M)[1]
+                lines.setdefault(canon(name), f"{name}=={version}")
         sys.stdout.write(freeze_text(lines.values()))
         return 0
     if args and args[0].endswith("prepare_cuda_toolkit.py"):

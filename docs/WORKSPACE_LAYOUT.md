@@ -16,13 +16,14 @@ project/
 ```
 
 A reviewer can clone `repo`, install its declared dependencies, check the portable evidence,
-start the Decision Lab and generate result figures without `materials/`. The full tests and metric audits need the external audit-source bundle. Metric audits additionally
+start the Decision Lab, run the test suite and generate result figures without `materials/`.
+The original-source metric audits need the external audit-source bundle. Metric audits additionally
 need the raw archives listed in [BUNDLE_INDEX.json](../records/BUNDLE_INDEX.json). Request those
 archives from the project team, preserve their relative layout and verify their SHA-256 values.
 Set `EVIDENCE_ROOT` to the restored evidence directory. Its local default is
 `../materials/artifacts/decision-study`; no reviewer is expected to have the author's filesystem.
 Model reruns additionally require the pinned models, prepared inputs and GPU runtime described in
-the [reproduction guide](REPRODUCIBILITY.md) and the study-specific runbooks.
+the [reproduction guide](REPRODUCIBILITY.md) and the study pages of [EXPERIMENTS.md](EXPERIMENTS.md).
 
 Experiment source, analysis, tests, dependency declarations, scientific protocols, result summaries,
 portable demo data and machine-readable acceptance receipts stay in Git. Course documents, writing,

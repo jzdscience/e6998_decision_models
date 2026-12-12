@@ -1,28 +1,47 @@
-# decision-study 项目约定
+# decision-study working conventions
 
-本目录是当前源码工作仓库。接手时先读 `docs/CURRENT_STATE.md`、
-`docs/EXPERIMENT_LOG.md` 和 `docs/ARTIFACTS_ZH.md`。旧项目树保留原始回传、
-审计与历史记录；其路径不代表当前源码位置。
+These rules apply to anyone, person or coding agent, who changes this repository. Before changing
+experiments, read [docs/CURRENT_STATE.md](docs/CURRENT_STATE.md),
+[docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) and [docs/ARTIFACTS.md](docs/ARTIFACTS.md). Older
+project trees keep the original returns, audits and history; their paths do not describe where the
+current source lives.
 
-- 以发布清单、原始回传和审计结果核实状态；文件夹名、旧报错或单个导出包不能证明完成。
-- V1/V2/V3 均已完成。本次 Git 整理没有授权新的 V4 实验，未来范围见当前状态及计划文档。
-- 保持已发布科学源码和配置身份。尤其不要修改被 V1 绑定的 `adapters.py`、`runner.py`、
-  `runtime.py`、`storage.py`、`common.py` 后伪造旧哈希，也不要放宽发布校验来适配目录。
-- 原始 ZIP、冻结政策、评价收据和已有报告按 SHA 保存。新分析另写，不能覆盖原证据。
-  已查看的 holdout 不再用来选择方法并宣称确认性改进；不得生成虚假模型结果。
-- Git 管源码、协议、精选报告和证据索引；数据、模型、环境、日志及原始结果包放在 Git 外。
-  clone 不包含 prepared 数据或可运行的 GPU 环境，按 `docs/ARTIFACTS_ZH.md` 恢复并核验。
-- 公司 GPU 由用户操作。旧 runtime 有绝对路径绑定，不移动服务器运行目录或改写绑定；
-  session 只在实际新 allocation 后按真实剩余时间初始化，不能从历史记录推断当前可用性。
-- 有实质进展时更新当前状态并追加日志，区分本机验证、远端执行和回传验收。
-  保留用户已有提交及未提交改动；提交和推送按用户请求执行。
+1. Establish status from release manifests, original returned bundles and audit results. A folder
+   name, an old error message or a single exported bundle does not prove that a step finished.
+2. Studies 1–4 and every follow-up are complete and accepted. No new experiment is authorised by
+   repository maintenance; future scope is recorded in the current-state page.
+3. Keep the identity of released scientific source and configuration. Do not edit the V1-bound
+   `adapters.py`, `runner.py`, `runtime.py`, `storage.py` or `common.py` and then rewrite their
+   recorded hashes, and do not relax a release check to make a directory pass it.
+4. Original ZIPs, frozen policies, evaluation receipts and accepted reports are kept by SHA-256. New
+   analyses go into new files. A holdout that has already been seen is never reused to select a
+   method and then claim a confirmatory improvement, and no model result is ever fabricated.
+5. Git holds source, protocols, selected reports and the evidence index. Data, model weights,
+   environments, logs and raw result bundles stay outside Git; a clone has no prepared data or GPU
+   environment. Restore and verify them with [docs/ARTIFACTS.md](docs/ARTIFACTS.md).
+6. The GPU node is operated by the project owner. Its runtime directory has absolute-path bindings,
+   so the runtime is never moved and its bindings are never rewritten. A session is initialised only
+   after a real new allocation, with the time actually remaining; availability is never inferred
+   from history.
+7. After substantive progress, update the current-state page and append to the experiment log,
+   keeping local verification, remote execution and acceptance of returned results apart. Existing
+   commits and uncommitted changes are preserved; commits and pushes happen only on request.
+8. All documentation is written in English, and the original Chinese protocols, runbooks and
+   reports are preserved at tag `course-submission-2026-11-22`; the report SHA manifests still list
+   them.
+9. Every test module is classified in [tests/conftest.py](tests/conftest.py) as `unit` or
+   `integration`; add new integration modules to that list. [docs/TESTING.md](docs/TESTING.md)
+   describes the suite.
 
+## Workspace layout
 
-## 2026-11-22 workspace layout
+Since 2026-11-22 this repository sits in `project/repo/` next to a non-Git `project/materials/`
+folder that holds the paper, course files, presentation and writing notes. Experiment source,
+technical documentation, analysis, selected reports and the audit trust roots stay in Git (see
+[docs/WORKSPACE_LAYOUT.md](docs/WORKSPACE_LAYOUT.md)). The local evidence root defaults to
+`../materials/artifacts/decision-study`. Historical absolute paths inside receipts stay as recorded.
 
-本仓库位于 `project/repo/`，非Git材料位于相邻 `project/materials/`。论文、课程文件和写作讨论移出Git；
-实验源码、技术文档、结果分析、精选报告与审计根信任仍在仓库。当前入口见 `docs/WORKSPACE_LAYOUT.md`。
-本机外部证据默认 `../materials/artifacts/decision-study`；历史验证目录为
-`../materials/archive/validation-2026-11-22`。记录中的历史绝对路径保持原样，不批量改写冻结收据。
-
-课程公共仓库为 `jzdscience/e6998_decision_models`，main从新根提交开始。历史源码通过固定SHA的外部bundle导入对象，不向新仓库推送旧refs。完整测试/历史审计之前运行 `scripts/restore_audit_history.py`；清单见 `records/AUDIT_SOURCE_HISTORY.json`。
+The course repository is `jzdscience/e6998_decision_models`; its `main` branch starts from a new
+root commit. Historical source objects are imported from a SHA-pinned external bundle without
+pushing old refs. Run `scripts/restore_audit_history.py` before the historical source audits; the
+manifest is [records/AUDIT_SOURCE_HISTORY.json](records/AUDIT_SOURCE_HISTORY.json).

@@ -1,51 +1,73 @@
-# 重跑 9B 服务研究的独立审计
+# Independent audit: 9B serving follow-up
 
-两个脚本只用 Python 标准库，直接读取原始 ZIP 与密封 gold，不导入项目的评价、核验或路由代码，不运行模型，
-不拟合，也不写回任何输入。`audit_metrics.py` 的检查是 `assert` 语句，两个脚本在 `python -O` 下都会拒绝运行。
+The two scripts in this folder use only the Python standard library. They read the original result ZIPs and
+the sealed Study 3 (V3) gold directly, import none of the project's evaluation, verification or routing
+code, run no model, fit nothing and write nothing back to their inputs.
 
-| 脚本 | 输入 | 输出 |
+1. `audit_integrity.py` checks the identity and lifecycle evidence of the formal and preflight bundles in
+   2,097 checks: archive sizes and SHA-256, the 36 source files at commit `7c81947`, the 17 prepared files,
+   the three roles' tokenizer reports (3,290 inputs each), the raw preflight evidence, 78 completion receipts,
+   52 engine starts with the `--max-num-seqs 64` limit, the 36 cells with their single attempts and stop
+   checks, the 3,985 GPU samples and the freeze, access and evaluation chain.
+2. `audit_metrics.py` replays all 36 cells from the raw traces with the sealed gold. It recomputes the
+   counts, the 500 ms and 1,000 ms SLO metrics, correct goodput, latency percentiles, the matched historical
+   subset, the three-repeat summaries and the label changes between repeated inputs. It also checks 140,576
+   stage predictions against the raw HTTP responses, replays the routing of 35,860 live cascade requests from
+   the front-model probabilities and compares 9,600 historical predictions with the saved predictions in the
+   Study 3 and size-control archives.
+
+The audits do not re-tokenize inputs or rerun the production evaluation. Their hash checks establish an
+internally consistent artifact chain, and they have no operating-system record of file access. The GPU
+samples are device-level and give no per-process accounting, and the per-cell `finished.json` stop receipts
+are checked for presence and content while `freeze.json` does not bind their hashes.
+
+## Inputs
+
+| Script | Inputs | Outputs |
 |---|---|---|
-| `audit_integrity.py` | 正式包、预检包、V3 回传包（按 `records/BUNDLE_INDEX.json` 的相对路径），以及包含 commit `7c81947` 的 git checkout | `integrity-audit.json`（2,097 项检查） |
-| `audit_metrics.py` | 正式包、V3 密封 gold、V3 回传包、规模对照包 | `audit-receipt.json`、`recomputed.json`、`cells.csv`、`stall-analysis.json`、`stall_late_rows.csv` |
+| `audit_integrity.py` | Formal bundle, revision 4 preflight bundle and Study 3 return bundle, located under `--evidence-root` through the relative paths in [records/BUNDLE_INDEX.json](../../../records/BUNDLE_INDEX.json); a Git checkout that contains commit `7c81947` | `integrity-audit.json` |
+| `audit_metrics.py` | Formal bundle, Study 3 sealed gold, Study 3 return bundle, size-control bundle | `audit-receipt.json`, `recomputed.json`, `cells.csv`, `stall-analysis.json`, `stall_late_rows.csv` |
 
-## 运行
+| Input | Path under `<evidence-root>` | SHA-256 |
+|---|---|---|
+| Formal bundle | `records/bundles/upgrade-formal-20261109-9baeca3eb7f8.zip` | `9baeca3eb7f84a86fdc1f63bc16114c1a91c756bbefe323840152d7901f91be7` |
+| Revision 4 preflight bundle | `records/bundles/upgrade-preflight-r4-20261109-8adafb29ff45.zip` | `8adafb29ff4501e55c4a5c3e9572d97a63a5e6d82e63cf862d86b54d14589ce3` |
+| Study 3 return bundle | `records/bundles/v3-return-20261103-232529-a8d0dc672d83.zip` | `a8d0dc672d83c3edcb85d005e66fa4b3d000132729f98f0beaab6865dfc57a9e` |
+| Size-control bundle | `records/bundles/size-control-complete-20261106-f427f7762bac.zip` | `f427f7762bac745d9316cb02195c09f98ab551794de1da047509be7f9fe7d1ed` |
+| Study 3 sealed gold | `results/solo-v3-prepared/sealed/holdout_gold.json` | `ed3525b721ed564a4cdf733e94ac381cfebb4ba06eb4a3a6844a1a0b37824f14` |
 
-外部证据根的布局见 [ARTIFACTS_ZH.md](../../../docs/ARTIFACTS_ZH.md)。在源码仓库根执行，输出写入一个新的临时
-目录：
+`audit_integrity.py` runs `git show` to check the hashes of the 36 source files at `7c81947`, so it needs a
+checkout with the full history; a source snapshot without `.git` cannot run that check. In the public
+repository the historical objects come from the external audit-source bundle, which
+`python3 scripts/restore_audit_history.py --bundle <audit-source-history-2026-11-22.bundle>` imports
+([docs/REPRODUCIBILITY.md](../../../docs/REPRODUCIBILITY.md), section 1).
+
+## Command
+
+Run the commands from the repository root; the outputs go to a new temporary directory.
 
 ```bash
-export EVIDENCE_ROOT=/path/to/decision-study-evidence-root   # 含 records/bundles/ 与 results/solo-v3-prepared/
+export EVIDENCE_ROOT=<evidence-root>   # holds records/bundles/ and results/solo-v3-prepared/
 A=reports/upgrade-9b-serving-2026-11-09/audit
 OUT=$(mktemp -d)
 python3 -I $A/audit_integrity.py --repo-root "$PWD" --evidence-root "$EVIDENCE_ROOT" --output "$OUT/integrity"
 python3 -I $A/audit_metrics.py --evidence-root "$EVIDENCE_ROOT" --output "$OUT/metrics"
 ```
 
-`audit_metrics.py` 也可以不设环境变量，逐个传入 `--bundle`、`--gold`、`--v3-bundle`、`--size-bundle`。
-`audit_integrity.py` 没有这些选项，它按 `records/BUNDLE_INDEX.json` 的相对路径从 `--evidence-root`（或
-`EVIDENCE_ROOT`）读取三个 ZIP，所以需要完整的证据根布局。两者在任何检查失败时以非零状态退出。`audit_integrity.py` 用 `git show` 核对 36 份源码在 `7c81947` 的哈希，因此需要完整的 git
-历史；不带 `.git` 的源码快照无法运行这一项。
+`audit_metrics.py` can also take its inputs one by one through `--bundle`, `--gold`, `--v3-bundle` and
+`--size-bundle`, without `EVIDENCE_ROOT`. `audit_integrity.py` has no such options and reads its three ZIPs
+from `--evidence-root` (or `EVIDENCE_ROOT`) through the bundle index, so it needs the complete evidence-root
+layout. The checks in `audit_metrics.py` are `assert` statements, and both scripts refuse to run under
+`python -O`. Each script exits with a non-zero status when any check fails. On 2026-11-10 the integrity
+audit took about 3 s and the metric replay about 8 s on a local Mac.
 
-`scripts/reproduce_cpu.sh` 的第 4 步运行同样的两条命令，再把 6 份输出与 `../evidence/` 中的收据逐字节比较；
-`--strict` 下任一输入缺失即失败。11/10 在本机运行时，完整性审计约 3 秒，指标重放约 8 秒。
+## Outputs and acceptance
 
-## 与验收版本的关系
+The audit passes when both scripts exit with status 0, `integrity-audit.json` and `audit-receipt.json` both
+report `"status": "PASS"`, the receipt's `discrepancies` list is empty, and the six outputs match the
+receipts accepted on 2026-11-10, which are copied byte for byte into [../evidence/](../evidence/):
 
-验收收据 [upgrade-service-acceptance-2026-11-10.json](../../../records/upgrade-service-acceptance-2026-11-10.json)
-记录了验收时脚本与输出的 SHA-256（当时位于本机忽略的 `.validation/upgrade-return-review-2026-11-10/`）。
-
-| 文件 | 验收版本 SHA-256 |
-|---|---|
-| `integrity/audit_integrity.py` | `27a59de292b99b3aff11ba3e6c376a28caf199db91c4cf96f78a051863c0691c` |
-| `metrics/audit_metrics.py` | `d0431f3090c33aa92c32070221ac3ccd739e117bd989affc15f7f40594a052ad` |
-
-验收版本从脚本所在位置推断仓库根，并把证据根写死为仓库旁的固定相对路径，输出写在脚本旁边。这里的版本
-改为用参数或 `EVIDENCE_ROOT` 指定输入、用必填的 `--output` 指定输出，并加了 `-O` 保护；检查与计算的代码
-没有改动。完整差异见 [CHANGES_FROM_ACCEPTED.diff](CHANGES_FROM_ACCEPTED.diff)。
-
-2026-11-10 在本机用这两个便携脚本重跑，6 份输出与验收收据逐字节一致：
-
-| 输出 | SHA-256 |
+| Output | SHA-256 |
 |---|---|
 | `integrity-audit.json` | `99b1d5c0451eced1a09d97e15ecd4322a43238bf38d2b2f0efd19f56c53af4be` |
 | `audit-receipt.json` | `e4d0dcc4ed75b5d485c82ee07708f64c3247a30495cd646dcd49e52698452896` |
@@ -54,5 +76,26 @@ python3 -I $A/audit_metrics.py --evidence-root "$EVIDENCE_ROOT" --output "$OUT/m
 | `stall-analysis.json` | `336e8533b4c3019b07c85dcc2ec63b30a8efc8ffbaa72f84501eb088a76fcaf5` |
 | `stall_late_rows.csv` | `6419eb0d160e4d75d66c0478af5e3b844d8690df74574b8b716293ac2df3b6b6` |
 
-`integrity-audit.json` 中的包身份只取 BUNDLE_INDEX 条目的不可变字段（id、路径、SHA、字节数、源码 commit、
-协议版本、成员数与时间），复审备注的修改不会改变输出。
+Step 4 of `scripts/reproduce_cpu.sh` (`audits-9b`) runs the same two commands, compares the six outputs with
+`../evidence/`, requires both receipts to report PASS and also rebuilds the Decision Lab follow-up bundle for
+comparison with `reports/decision-lab-followups-2026-11-10/`. With `--strict`, a missing input fails the step.
+
+The acceptance receipt
+[records/upgrade-service-acceptance-2026-11-10.json](../../../records/upgrade-service-acceptance-2026-11-10.json)
+records the SHA-256 of the scripts and outputs as accepted, when they were kept in an ignored local
+validation directory:
+
+| Accepted script | SHA-256 |
+|---|---|
+| `integrity/audit_integrity.py` | `27a59de292b99b3aff11ba3e6c376a28caf199db91c4cf96f78a051863c0691c` |
+| `metrics/audit_metrics.py` | `d0431f3090c33aa92c32070221ac3ccd739e117bd989affc15f7f40594a052ad` |
+
+The accepted versions inferred the repository root from their own location, read the evidence root from a
+fixed relative path and wrote their outputs next to themselves. The versions in this folder take their
+inputs from arguments or `EVIDENCE_ROOT`, require `--output` and add the `-O` guard; the checking and
+computing code is unchanged, and the complete difference is in
+[CHANGES_FROM_ACCEPTED.diff](CHANGES_FROM_ACCEPTED.diff). Rerun on a local Mac on 2026-11-10, the portable
+scripts produced six outputs byte-identical to the accepted receipts. The bundle identities written to
+`integrity-audit.json` use only the immutable fields of the bundle-index entries (id, path, SHA-256, size,
+source commit, protocol revision, member count and timestamps), so later edits to review notes in the index
+leave the output unchanged.

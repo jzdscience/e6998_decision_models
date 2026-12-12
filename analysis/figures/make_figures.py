@@ -71,7 +71,7 @@ def policy_rows():
 def fig_rescue_harm():
     v2, v3 = policy_rows()
     # V1 SQuAD test, StartLux front with refitted 5% risk gate: 125 deferrals,
-    # 29 rescued, 24 harmed of 2,000 (reports/formal-2026-11-02/RESULTS_ZH.md, section 3).
+    # 29 rescued, 24 harmed of 2,000 (reports/formal-2026-11-02/README.md).
     rows = [("header", "SQuAD V1 test (n = 2,000)"),
             ("bar", "Risk gate (5% target)", 29, 24, 2000)]
     rows.append(("header", "SQuAD fresh holdout (n = 4,000), 10% budget"))

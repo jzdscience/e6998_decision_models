@@ -165,7 +165,8 @@ def test_frozen_fits_share_rows_models_and_features_as_declared(frozen):
     out = frozen.out
     summaries = {fit: json.loads((out / "fit" / fit / "model.json").read_text()) for fit in P.FITS}
     pools = {"squad": frozen.squad_pool, "anli": frozen.anli_pool}
-    rowtok = lambda sid: f"rowtok{int(re.search(r'(\d+)$', sid).group(1))}"  # noqa: E731
+    def rowtok(sid):
+        return "rowtok" + str(int(re.search(r"(\d+)$", sid).group(1)))
     for task in ("squad", "anli"):
         for budget in (400, 1600):
             tfidf, minilm = summaries[f"{task}-tfidf{budget}"], summaries[f"{task}-minilm{budget}"]

@@ -1,6 +1,6 @@
 # Reproducing the reported numbers
 
-Course review version: `course-submission-2026-11-22`. The source repository contains the experiment
+This guide describes the current `main` branch. The source repository contains the experiment
 harness, frozen protocols, analysis and audit code, tests, selected accepted reports, portable Lab
 evidence and source-identity manifests. The manuscript and presentation are supplied separately.
 See [WORKSPACE_LAYOUT.md](WORKSPACE_LAYOUT.md) and [RESULTS_MAP.md](RESULTS_MAP.md) for file boundaries
@@ -21,20 +21,21 @@ Before running the complete tests, original audits, or a historical GPU checkout
 python3 scripts/restore_audit_history.py --bundle /path/to/audit-source-history-2026-11-22.bundle
 ```
 
-On Ju's Mac, omitting `--bundle` uses `../materials/artifacts/audit-source-history-2026-11-22.bundle`.
+Omitting `--bundle` uses the local default `../materials/artifacts/audit-source-history-2026-11-22.bundle`.
 The script verifies a private copy, checks that the bundle is self-contained, and imports Git objects
 without creating refs or changing HEAD, the index or working-tree status. Re-run it after Git garbage
 collection if old objects are pruned. The new `main` history stays independent of those objects.
 Request this bundle from the project team with the original result archives. The demo and portable
-Lab/figure checks below work without it. Standalone `pytest` includes legacy-source regression tests
-and therefore requires this restoration first.
+Lab/figure checks below work without it, and so does standalone `pytest`, in which the tests that
+need raw evidence skip and name the missing input ([TESTING.md](TESTING.md#skipped-tests)). The restoration
+is needed for the original-source audits and for checking out a historical commit on a GPU node.
 
 Raw answers, predictions, serving traces, prepared/sealed data, model weights, environments and
 runtime logs remain outside Git. Request original result archives from the project team by their
 filenames in [BUNDLE_INDEX.json](../records/BUNDLE_INDEX.json), retain the relative layout and
 verify every SHA-256. Model checkpoints come from the public repositories at the revisions below.
 The local evidence root is `../materials/artifacts/decision-study`; on another machine set
-`EVIDENCE_ROOT` to the restored directory. [ARTIFACTS_ZH.md](ARTIFACTS_ZH.md) gives the prepared-data
+`EVIDENCE_ROOT` to the restored directory. [ARTIFACTS.md](ARTIFACTS.md) gives the prepared-data
 and archive restoration instructions. The project does not publish the raw archives via GitHub.
 
 ## 2. Install, check and run the CPU demo
@@ -42,7 +43,7 @@ and archive restoration instructions. The project does not publish the raw archi
 Python 3.11–3.13. These commands need no model weights or original result archives:
 
 ```bash
-git clone --branch course-submission-2026-11-22 https://github.com/jzdscience/e6998_decision_models.git
+git clone https://github.com/jzdscience/e6998_decision_models.git
 cd e6998_decision_models
 python3 -m venv .venv-lab
 .venv-lab/bin/python -m pip install -e '.[lab,test]'
@@ -51,9 +52,8 @@ bash scripts/run_lab.sh
 ```
 
 Open http://127.0.0.1:7860; use `--port 7861` if needed and Ctrl-C to stop. `check` reports
-`verified` and `model_calls: 0`. On Ju's Mac, run from
-`/Users/zhanj289/Desktop/COMS6998/project/repo`. The relocated checkout uses newly installed
-`.venv-lab` and `.venv-cheap-baselines` environments; previous environments are archived.
+`verified` and `model_calls: 0`. [SETUP.md](SETUP.md) covers the environments in detail and
+[DEMO.md](DEMO.md) walks through the Lab.
 
 For byte-identical figures and the isolated CPU-baseline tests:
 
@@ -63,9 +63,13 @@ python3 -m venv .venv-cheap-baselines
 .venv-cheap-baselines/bin/python -m pip install -r configs/cheap_baseline_requirements.txt pytest
 ```
 
-The plotting pins are in [analysis/requirements-figures.txt](../analysis/requirements-figures.txt).
-With another Matplotlib version, the script regenerates figures but reports byte comparison as a
-skip; strict mode fails on that skip. No GPU is needed for the tests and audits below.
+The plotting pins are in [analysis/requirements-figures.txt](../analysis/requirements-figures.txt):
+matplotlib 3.11.2, numpy 2.5.4, fonttools 4.68.0 and pillow 12.3.0. fontTools subsets the embedded
+fonts and Pillow writes the PNGs, so all four versions affect the bytes.
+`python analysis/check_figure_pins.py` prints any mismatch. numpy 2.5.4 requires Python 3.12 or
+later, so byte-identical figures need a Python 3.12 or 3.13 environment. With other versions the script
+regenerates the figures but reports the byte comparison as a skip that names the mismatching
+packages; strict mode fails on that skip. No GPU is needed for the tests and audits below.
 
 ## 3. CPU reproduction checks
 
@@ -149,8 +153,8 @@ Each of these reads raw bundles from the evidence root and runs without the proj
 | [reports/direct-matrix-2026-11-11/audit/README.md](../reports/direct-matrix-2026-11-11/audit/README.md) | Re-scores the 20 LLM matrix cells and 40 intervals from the original matrix archive with NumPy |
 | [reports/cpu-matrix-2026-11-11/audit/](../reports/cpu-matrix-2026-11-11/audit/README.md) | Two standalone scripts: one re-scores the twelve CPU cells and 36 intervals from the archived CPU bundle, the other rebuilds the TF-IDF features from the training texts and replays all 36,800 probabilities from the saved parameters |
 | [reports/learnability-2026-11-15/audit/README.md](../reports/learnability-2026-11-15/audit/README.md) | The independent Study 4 acceptance scripts, which re-parse all 67,311 raw answers and recompute every reported metric and both bootstrap families |
-| `scripts/reproduce_learnability_refit.py` | Refits all 12 Study 4 configurations on a CPU from the 176 matrices of the embedding supplement, compares every decision and metric with the frozen records and checks the coefficients with an independent Newton solver. It verifies the matrices against their frozen hashes and does not regenerate them from the MiniLM weights. Command and prerequisites: [reports/learnability-refit-2026-11-18/RESULTS_ZH.md](../reports/learnability-refit-2026-11-18/RESULTS_ZH.md#复现与文件位置) |
-| `scripts/audit_budget_serving_return.py` | Recomputes every budget-serving value from the raw traces, ledgers, fallback journals and gold of that archive, using only the standard library and NumPy. Command: [reports/budget-serving-2026-11-18/RESULTS_ZH.md](../reports/budget-serving-2026-11-18/RESULTS_ZH.md) |
+| `scripts/reproduce_learnability_refit.py` | Refits all 12 Study 4 configurations on a CPU from the 176 matrices of the embedding supplement, compares every decision and metric with the frozen records and checks the coefficients with an independent Newton solver. It verifies the matrices against their frozen hashes and does not regenerate them from the MiniLM weights. Command and prerequisites: [reports/learnability-refit-2026-11-18/README.md](../reports/learnability-refit-2026-11-18/README.md#reproduce-the-refit) |
+| `scripts/audit_budget_serving_return.py` | Recomputes every budget-serving value from the raw traces, ledgers, fallback journals and gold of that archive, using only the standard library and NumPy. Command: [reports/budget-serving-2026-11-18/README.md](../reports/budget-serving-2026-11-18/README.md#reproduce-the-audit) |
 
 ## 6. Accepted result bundles
 
@@ -180,7 +184,7 @@ earlier cells, whose source bundles are listed above. The CPU completion bundle 
 files under `code/` because that implementation was uncommitted when it ran. The compact Study 4 bundle binds its 176
 embedding matrices by SHA-256 and omits their bytes; the supplement carries those matrices, and their hashes match the
 bindings. Study 2's report keeps a sensitivity analysis restricted to rounds r1 and r2, because its three r0 cascade
-cells ran on a different L40S from the other 33 cells ([reports/v2-complete-2026-11-03/RESULTS_ZH.md](../reports/v2-complete-2026-11-03/RESULTS_ZH.md)).
+cells ran on a different L40S from the other 33 cells ([reports/v2-complete-2026-11-03/README.md](../reports/v2-complete-2026-11-03/README.md)).
 
 ## 7. The Decision Lab
 
@@ -192,11 +196,11 @@ by routing mode (offline quota or frozen threshold) and population (eligible dev
 with the status of the full Study 4 refit. Its Budget serving tab shows all 60 measured cells by rate and SLO with the
 ledger accounting. The V1 tab's threshold explorer recomputes coverage, risk and cascade previews from recorded
 predictions and leaves the frozen results unchanged. `python -m decision_study.lab check` rebuilds the learnability and budget-serving bundles from tracked accepted files
-and compares them byte for byte. Usage notes are in [LAB_CURRENT_ZH.md](LAB_CURRENT_ZH.md).
+and compares them byte for byte. Usage notes and a walkthrough are in [DEMO.md](DEMO.md).
 
 ## 8. GPU experiments
 
 The GPU studies cannot be rerun from a source checkout alone, because they ran in single-GPU Slurm allocations, each
-with one NVIDIA L40S, using runtime directories with absolute-path bindings on the node. The entry points and runbooks are listed in the
+with one NVIDIA L40S, using runtime directories with absolute-path bindings on the node. The entry points and per-study setup pages are listed in the
 [README](../README.md#running-the-gpu-experiments). [TROUBLESHOOTING.md](TROUBLESHOOTING.md) covers the failures met
 during the project.

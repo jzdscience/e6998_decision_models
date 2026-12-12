@@ -16,7 +16,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from test_recover_node_runtime import REPO, load, matrix_checkout, real, run_cli, tool, world  # noqa: F401 (fixtures)
+from test_recover_node_runtime import REPO, load, matrix_checkout, needs_waitid, real, run_cli, tool, world  # noqa: F401 (fixtures)
 
 RELEASED_COMMIT = "d1633be3e371c98ce491ae2a1b16bb8b935fb286"
 RELEASED_SCRIPT_SHA256 = "c1d6118f8c5c757ef703f950bd536daa284528718ee18d679441e25213cb0e52"
@@ -352,6 +352,7 @@ def share_cache(hub):
             if re.fullmatch(r"[0-9a-f]{64}", blob.name) and not blob.is_symlink()}
 
 
+@needs_waitid
 def test_rehearsal_shared_caches_reach_ready_and_a_corrupt_payload_blocks(world):
     w = world
     code, report = run_cli(w, "execute")

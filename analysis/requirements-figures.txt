@@ -1,3 +1,6 @@
 # Environment that produced the tracked analysis/figures/*.pdf (byte-for-byte reproducible with these versions).
+# fontTools subsets the embedded TrueType fonts and Pillow writes the PNGs, so their versions change the bytes too.
 matplotlib==3.11.2
 numpy==2.5.4
+fonttools==4.68.0
+pillow==12.3.0

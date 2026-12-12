@@ -1,8 +1,74 @@
 # Troubleshooting
 
-Failures met while running this project, with the cause and the fix that worked. Node commands
-assume the runtime root `<root>` (on our node `/home/<user>/e6998/decision-study`) and its
-controller environment `<root>/.venv-controller`.
+Failures met while running this project, with the cause and the fix that worked. The first section
+covers installing and running the CPU parts on a reviewer's machine; the others cover the GPU node
+and macOS. Node commands assume the runtime root `<root>` (on our node
+`/home/<user>/e6998/decision-study`) and its controller environment `<root>/.venv-controller`.
+
+## Installing and running the CPU parts
+
+### `ERROR: Package 'decision-study' requires a different Python: 3.14.3 not in '<3.14,>=3.11'`
+
+The package supports Python 3.11–3.13, and current Homebrew installs 3.14 as `python3`. Install a
+supported interpreter next to it and create the environment with that interpreter by name:
+`brew install python@3.13 && python3.13 -m venv .venv-lab`, or
+`uv python install 3.13 && uv venv --python 3.13 .venv-lab`. See [SETUP.md](SETUP.md).
+
+### `run_lab.sh` asks you to create the environment although `.venv-lab` exists
+
+The script runs `.venv-lab/bin/python` only if it is executable. After a Homebrew upgrade removes
+the Python the environment was built with, `.venv-lab/bin/python` becomes a dangling symlink
+(`ls -l .venv-lab/bin/` shows a target under `/opt/homebrew/opt/python@3.13` that no longer exists,
+and running it prints `no such file or directory`). This happened on the authors' Mac on
+2026-12-11. Move the old environment aside (`mv .venv-lab .venv-lab.old`) and recreate it with an
+installed 3.11–3.13 interpreter as in [SETUP.md](SETUP.md); `.venv-cheap-baselines` needs the same
+treatment.
+
+### `ModuleNotFoundError: No module named 'gradio'` or `No such kernel named python3`
+
+The Lab needs the `lab` extra and notebook execution needs the `notebook` extra in the same
+environment: `.venv-lab/bin/python -m pip install -e '.[lab,test,notebook]'`.
+
+### `byte comparison of figures needs analysis/requirements-figures.txt versions: fonttools 4.69.1 (pinned 4.68.0)`
+
+`scripts/reproduce_cpu.sh` reports this as a skip, or as a failure with `--strict`. The figures
+were regenerated, but their bytes depend on the plotting stack: matplotlib draws, fontTools subsets
+the embedded fonts and Pillow writes the PNGs. Install the pins with
+`.venv-lab/bin/python -m pip install -r analysis/requirements-figures.txt` and confirm with
+`.venv-lab/bin/python analysis/check_figure_pins.py`, which prints nothing when all pins match.
+Before 2026-12-11 the file pinned only matplotlib and numpy, so a fresh environment with
+fontTools 4.69.1 produced six PDFs that differed from the tracked ones.
+
+### `No matching distribution found for numpy==2.5.4`
+
+The figure pins in `analysis/requirements-figures.txt` include numpy 2.5.4, which requires Python
+3.12 or later. On Python 3.11, install the package and its extras without that file
+(`pip install -e '.[lab,test]'`); everything runs, and `reproduce_cpu.sh` regenerates the figures
+and reports the byte comparison as a skip. Use a 3.12 or 3.13 environment for the byte-identical
+check.
+
+### Node-recovery rehearsal tests fail with `Phase env-vllm needs about 30 GiB free`
+
+Checkouts before 2026-12-11 let five rehearsals in `tests/test_recover_node_runtime*.py` read the
+real free space of the machine running the tests. The rehearsal runner now reports 1 TiB (override
+with `REHEARSAL_FREE_BYTES`), and `tests/conftest.py` disables bytecode files, which those
+rehearsals reject inside their fixture checkout. Update to the current `main`.
+
+### Node-recovery tests skip with `needs os.waitid with WNOWAIT`
+
+The recovery tool for the GPU node supervises its child processes with `os.waitid(..., WNOWAIT)`,
+which CPython provides on Linux and, from Python 3.13, on macOS. On macOS with Python 3.11 or 3.12
+those tests skip; use Python 3.13 or Linux to run them. Before 2026-12-11 they failed instead.
+
+### A test run stalls or fails while another test run is active
+
+Integration tests bind fixed loopback ports and spawn local services. Run one test session at a
+time, and keep `TMPDIR` outside the repository.
+
+### Windows
+
+The helper scripts are written in Bash, so on Windows use WSL 2 or start the Lab without the script:
+`python -m decision_study.lab serve --port 7860` from an environment with the `lab` extra.
 
 ## On the GPU node
 
@@ -38,7 +104,8 @@ The environment had ninja, but the launch path did not include it. Start Qwen th
 
 The node's default CUDA did not match the PyTorch/vLLM build. `bash scripts/run_with_cuda_tools.sh <job>`
 prepares an isolated CUDA 13.0 toolchain with cuRAND (about 160 MB on first use) and leaves the
-model environment unchanged. History: `docs/history/RECOVER_QWEN_CUDA*_ZH.md`.
+model environment unchanged. The repairs of 1–2 November 2026 are logged in
+[EXPERIMENT_LOG.md](EXPERIMENT_LOG.md), with receipts in `records/patches/`.
 
 ### `BLOCKED: Model dependencies changed after installation` from a fresh Git checkout
 
@@ -90,5 +157,7 @@ An unquoted glob in a flag (`grep -rl --include=*.py ...`) makes zsh stop with
 
 ### The paper does not compile on BasicTeX (missing `phvb`, `pcrr8t` or `inconsolata`)
 
-`paper/main.tex` uses the non-review ACL mode and falls back to Latin Modern typewriter;
-see `paper/README.md`.
+The manuscript is supplied separately from this repository. Its `main.tex` uses the non-review ACL
+mode and falls back to Latin Modern typewriter, and its own build notes cover the missing fonts.
+`bash scripts/reproduce_cpu.sh --only paper --paper-dir <manuscript-dir>` compiles a temporary
+copy.

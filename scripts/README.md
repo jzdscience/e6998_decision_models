@@ -59,6 +59,8 @@ top-level README).
 | `reproduce_learnability_refit.py` | Refit from the hash-pinned embedding supplement |
 | `audit_budget_serving_return.py` | Independently reconstruct service metrics from the accepted raw archive |
 | `../analysis/figures/make_figures.py` | Generate the six result figures from tracked accepted summaries |
+| `../analysis/results_tables.py` | Print paper Table 2, the Study 1 primary endpoint and the budget-serving medians from tracked files |
+| `../analysis/check_figure_pins.py` | Report plotting packages whose versions differ from `analysis/requirements-figures.txt` |
 
 `reproduce_cpu.sh` runs seven experiment/analysis checks by default. Include the external manuscript
 with `--paper-dir ../materials/paper`; compile it alone with `--only paper --paper-dir ../materials/paper`.

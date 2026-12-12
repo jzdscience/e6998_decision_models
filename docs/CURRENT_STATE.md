@@ -1,51 +1,104 @@
-# 当前状态
+# Current state
 
-2026-11-22，America/Los_Angeles。课程源码整合和发布前验证已完成。
+This page records the state on 2026-11-22 (America/Los_Angeles), when the course source integration and the
+pre-release verification were complete.
 
-## 研究与证据
+## Research and evidence
 
-Study 1–4、直接准确率矩阵、CPU 基线矩阵、9B 服务、在线预算服务和 Study 4 完整文本头重拟合均已验收。
-本轮没有新 GPU 实验，也没有修改冻结科学源码、配置、原始结果或验收指标。
-研究范围和复现边界见 [REPRODUCIBILITY.md](REPRODUCIBILITY.md)，各项结果见 [reports](../reports/README.md)。
+Study 1 (V1), Study 2 (V2), Study 3 (V3), Study 4 and the follow-up studies in the table below are accepted. Their
+reports are in [reports/](../reports/), acceptance receipts are in [records/](../records/), and every accepted archive is
+listed in [records/BUNDLE_INDEX.json](../records/BUNDLE_INDEX.json). The reorganisation of 2026-11-22 ran no new GPU
+experiment and changed no frozen scientific source, configuration, raw result or accepted metric. The setup and results
+of each study are described in [EXPERIMENTS.md](EXPERIMENTS.md), reproduction scope and boundaries in
+[REPRODUCIBILITY.md](REPRODUCIBILITY.md), and the source of each paper table and figure in
+[RESULTS_MAP.md](RESULTS_MAP.md).
 
-## 当前目录
+| Study | Accepted | Report folder |
+|---|---|---|
+| Study 1: three 4B models on CLINC150 and SQuAD 2.0, with closed-loop serving | 2026-11-02 | [formal-2026-11-02](../reports/formal-2026-11-02/), [benchmark-2026-11-02](../reports/benchmark-2026-11-02/) |
+| Study 2: routing on a fresh SQuAD 2.0 holdout, with open-loop serving | 2026-11-03 | [v2-complete-2026-11-03](../reports/v2-complete-2026-11-03/) |
+| Study 3: ANLI with Qwen3.5-4B and Qwen3.5-9B fallbacks | 2026-11-03 | [v3-complete-2026-11-03](../reports/v3-complete-2026-11-03/) |
+| CLINC150 CPU baselines (TF-IDF and MiniLM) | 2026-11-04 | [light-baseline-2026-11-04](../reports/light-baseline-2026-11-04/), [cheap-baselines-2026-11-04](../reports/cheap-baselines-2026-11-04/) |
+| CPU/GPU service study and StartLux-9B size control | 2026-11-07 | [followups-2026-11-06](../reports/followups-2026-11-06/) |
+| 9B serving follow-up | 2026-11-10 | [upgrade-9b-serving-2026-11-09](../reports/upgrade-9b-serving-2026-11-09/) |
+| Direct-accuracy matrix completion (eight LLM cells) | 2026-11-11 | [direct-matrix-2026-11-11](../reports/direct-matrix-2026-11-11/) |
+| SQuAD and ANLI CPU baselines (twelve cells) | 2026-11-11 | [cpu-matrix-2026-11-11](../reports/cpu-matrix-2026-11-11/) |
+| Study 4: ANLI routing learnability | 2026-11-15 | [learnability-2026-11-15](../reports/learnability-2026-11-15/) |
+| Online budget serving | 2026-11-18 | [budget-serving-2026-11-18](../reports/budget-serving-2026-11-18/) |
+| Study 4 full text-head refit | 2026-11-18 | [learnability-refit-2026-11-18](../reports/learnability-refit-2026-11-18/) |
 
-- 活动源码：`project/repo/`，新公共仓库为 `jzdscience/e6998_decision_models`，从一个新根提交开始。
-- 非 Git 材料：`project/materials/`，包含 `paper/`、`presentation/`、`course/`、`references/`、`notes/`、`artifacts/` 与 `archive/`。
-- 原始证据根：`../materials/artifacts/decision-study`，内部相对路径和文件字节保持原样。
-- 历史本机验证与四个旧 worktree：`../materials/archive/validation-2026-11-22`，Git worktree 路径已经修复。
-- 原仓库与Git历史：`../materials/archive/legacy-repo-2026-11-22`；历史源码另有固定SHA的外部bundle。
-- 迁移前源码备份、哈希和逐项移动清单：`../materials/archive/migration-2026-11-22`。
+## Where things live
 
-[目录说明](WORKSPACE_LAYOUT.md)界定 Git 内容、外部原始证据和论文材料。
-以前 `decision_study_repo/` 与 `project/solo-experiments-2026-10-30/decision-study` 是历史位置；记录中描述旧运行的路径保留原样。
-本页迁移前完整内容已保存在非 Git 的 `materials/notes/history/pre-reorganization-CURRENT_STATE.md`。
+1. The active source is the public repository `jzdscience/e6998_decision_models`, which starts from one new root commit.
+   The course version is tagged `course-submission-2026-11-22`.
+2. Material outside Git sits in a separate materials folder with the subfolders `paper/`, `presentation/`, `course/`,
+   `references/`, `notes/`, `artifacts/` and `archive/`. The manuscript and course material are managed there.
+3. The raw evidence root is `artifacts/decision-study` inside that folder; its internal relative paths and file bytes
+   are unchanged. Other machines point `EVIDENCE_ROOT` at a restored copy ([ARTIFACTS.md](ARTIFACTS.md)).
+4. The historical local validation trees and four old Git worktrees are in `archive/validation-2026-11-22`, with their
+   worktree paths repaired.
+5. The original repository and its Git history are in `archive/legacy-repo-2026-11-22`; the historical source commits
+   are also distributed as a SHA-pinned external bundle.
+6. The pre-migration source backup, its hashes and the per-file move map are in `archive/migration-2026-11-22`.
 
-## 运行入口
+[WORKSPACE_LAYOUT.md](WORKSPACE_LAYOUT.md) defines the boundary between Git content, external raw evidence and paper
+material. The earlier working copies `decision_study_repo/` and `solo-experiments-2026-10-30/decision-study` are
+historical locations, and paths in records that describe old runs keep their original form. The full pre-migration text
+of this page is saved in the materials folder as `notes/history/pre-reorganization-CURRENT_STATE.md`. The GPU node's
+runtime directory stayed in place ([GPU_NODE.md](GPU_NODE.md)).
+
+## Entry points
 
 ```bash
 .venv-lab/bin/python -m decision_study.lab check
 bash scripts/run_lab.sh
-python3 scripts/restore_audit_history.py
+python3 scripts/restore_audit_history.py --bundle <bundle-dir>/audit-source-history-2026-11-22.bundle
 bash scripts/reproduce_cpu.sh --strict
 ```
 
-默认 CPU 复现为七个实验/分析步骤；完整审计需要外部证据。论文可额外加入：
+The default CPU reproduction runs seven experiment and analysis steps, and the full audits need the external evidence.
+The manuscript build is added with an explicit paper directory:
 
 ```bash
-bash scripts/reproduce_cpu.sh --strict --paper-dir ../materials/paper
+bash scripts/reproduce_cpu.sh --strict --paper-dir <paper-dir>
 ```
 
-实验制图源码与固定依赖在 `analysis/`。论文可用性段落已同步外置存储方式，旧稿另存档；论文实验表、图和科学结论不改。
+Figure source and its pinned dependencies are in `analysis/`. The paper's availability paragraph was updated for the
+external storage and the earlier draft was archived; the paper's experiment tables, figures and scientific conclusions
+were left unchanged.
 
-## 本轮验证与发布
+## Release verification (2026-11-22)
 
-全新克隆、全新环境的七项严格CPU检查通过：1,050项测试通过、22项条件跳过、64个子测试通过；
-独立基线环境65项通过。恢复历史源码前后，克隆的可达提交始终只有新根提交。
-无需materials的Lab校验和制图通过；demo HTTP及四个交互接口已检查。迁移后30个原始ZIP的SHA-256全部匹配，
-332个冻结实验源码、配置和结果文件与迁移前一致。论文链接同步到新公共仓库，PDF仍为20页。
-验收见 [course-release-2026-11-22-acceptance.json](../records/course-release-2026-11-22-acceptance.json)。
-课程源码版本为 `course-submission-2026-11-22`；远端main/tag的实际SHA以GitHub和本机发布核对记录为准。
+1. In a fresh clone with fresh environments the seven strict CPU checks passed, with 1,050 tests passed, 22
+   conditionally skipped and 64 subtests passed. The separate baseline environment passed 65 tests, and the
+   audit-history restore script passed its 6 standalone tests.
+2. The clone's reachable history was the single new root commit both before and after the historical source was
+   restored, and all 10 historical commits were verified.
+3. The Lab check and the figure checks passed without the materials folder. The local demo answered with HTTP status
+   200, four of its interactive endpoints were checked, and the original encoder cache passed its smoke check.
+4. After the migration, all 30 original ZIP archives matched their SHA-256, and 332 frozen experiment source,
+   configuration and result files were identical to their pre-migration bytes.
+5. The paper's links point to the new public repository, and the PDF has 20 pages.
 
-课程研究已收口。剩余课程交付包含成员实际复核、PPT制作、展示报名/时长确认与三人排练。
-15分钟是既有讲稿内部方案，尚未核实课程展示时长。课程材料和稿件在 `materials/` 单独管理。
+The receipt [course-release-2026-11-22-acceptance.json](../records/course-release-2026-11-22-acceptance.json) records
+these checks, and the actual SHA of the remote `main` and of the tag is the one GitHub and the local publication check
+record show. Its two recorded limits are that raw archives, prepared data, model weights and the historical source
+bundle are outside Git, and that the seven CPU steps replay Study 4's fixed-source metrics without rerunning the
+separately accepted full text-head refit.
+
+## Changes since the release of 2026-11-22
+
+1. On 2026-12-07 the Decision Lab gained the Serving animation tab, which draws the five serving
+   studies from tracked report files (`decision_study/lab/serving_animation.py`).
+2. On 2026-12-11 the documentation became English-only. The Chinese protocols, runbooks, reviews
+   and reports were removed from the branch and remain at tag `course-submission-2026-11-22`; their
+   content is carried by [EXPERIMENTS.md](EXPERIMENTS.md), the report `README.md` files,
+   [ARTIFACTS.md](ARTIFACTS.md) and [GPU_NODE.md](GPU_NODE.md).
+3. The same day the node-recovery rehearsal tests stopped depending on the host's free disk space,
+   two test files became valid Python 3.11, every test module was marked `unit` or `integration`,
+   and `analysis/requirements-figures.txt` gained the fontTools and Pillow pins that byte-identical
+   figures need. A results notebook, `analysis/results_tables.py`, a GitHub Actions workflow and
+   the tutorial documents listed in [README.md](README.md) were added.
+
+No new experiment was run, and no frozen source, configuration, raw result or accepted metric
+changed. The history of runs and acceptances is in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md).

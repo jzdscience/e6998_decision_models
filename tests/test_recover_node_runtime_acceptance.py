@@ -2,10 +2,11 @@
 import json
 
 from test_recover_node_runtime import (
-    calls, matrix_checkout, run_cli, state_of, tool, tree_listing, world,
+    calls, matrix_checkout, needs_waitid, run_cli, state_of, tool, tree_listing, world,
 )
 
 
+@needs_waitid
 def test_tampered_metadata_annotation_blocks_resume_before_any_installer(world):
     """A benign-looking extra field keeps all executable paths valid; only the pin gate stops it."""
     w = world
@@ -24,6 +25,7 @@ def test_tampered_metadata_annotation_blocks_resume_before_any_installer(world):
     assert "fail their pins" in report["error"]
 
 
+@needs_waitid
 def test_verify_tmpdir_inside_clean_rehearsal_root_never_creates_a_directory(world):
     """The matrix checkout is clean, so it cannot hide an omitted temporary-root guard."""
     w = world
