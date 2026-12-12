@@ -19,8 +19,9 @@ so they are not independent examples.
 
 ## Quick start (CPU only, about five minutes)
 
-You need macOS or Linux (on Windows, WSL 2) and Python 3.11, 3.12 or 3.13. No GPU, model weights
-or raw evidence are needed.
+You need macOS or Linux (on Windows, WSL 2) and Python 3.11, 3.12 or 3.13; 3.13 is recommended,
+because on macOS it is the version that runs every test and the byte-identical figure check. No
+GPU, model weights or raw evidence are needed.
 
 ```bash
 git clone https://github.com/jzdscience/e6998_decision_models.git

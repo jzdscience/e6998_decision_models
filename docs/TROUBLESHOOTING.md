@@ -54,6 +54,12 @@ real free space of the machine running the tests. The rehearsal runner now repor
 with `REHEARSAL_FREE_BYTES`), and `tests/conftest.py` disables bytecode files, which those
 rehearsals reject inside their fixture checkout. Update to the current `main`.
 
+### Node-recovery tests skip with `needs os.waitid with WNOWAIT`
+
+The recovery tool for the GPU node supervises its child processes with `os.waitid(..., WNOWAIT)`,
+which CPython provides on Linux and, from Python 3.13, on macOS. On macOS with Python 3.11 or 3.12
+those tests skip; use Python 3.13 or Linux to run them. Before 2026-12-11 they failed instead.
+
 ### A test run stalls or fails while another test run is active
 
 Integration tests bind fixed loopback ports and spawn local services. Run one test session at a

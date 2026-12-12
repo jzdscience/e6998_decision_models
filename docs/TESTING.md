@@ -86,4 +86,18 @@ Failure paths are tested alongside the normal path. A few examples:
 Some tests skip when an optional input is absent, and pytest reports each skip with its reason
 (`pytest -rs`).
 
-SKIP_TABLE_PLACEHOLDER
+In a fresh clone without the external evidence, 54 tests skip on macOS with Python 3.13. Each
+skip names its reason, and the tests run once the missing input is present:
+
+| Reason | Tests | Modules | What enables them |
+|---|---:|---|---|
+| Raw evidence absent: accepted study returns, archived Study 1 evidence, the local audit and refit runs, the Study 4 extraction | 40 | `test_direct_matrix.py` (20), `test_v2_lab.py` (8), `test_upgrade_study.py` (6), `test_recover_node_runtime.py` (3), three others (1 each) | The evidence root described in [ARTIFACTS.md](ARTIFACTS.md) |
+| Linux process features (pidfd signals, child subreaper) | 8 | `test_learnability_pidfd.py` (4), `test_budget_serving_runtime.py` (2), `test_learnability_profile.py` (2) | Running on Linux, where the GPU node runs |
+| CPU-baseline libraries (scikit-learn, SciPy, ONNX Runtime) | 5 | `test_cheap_baselines.py`, `test_light_baseline.py`, `test_cpu_matrix_real_smoke.py`, `test_cpu_matrix_lifecycle.py`, `test_cpu_matrix_units.py` | `.venv-cheap-baselines` (see above) |
+| Official dataset cache | 1 | `test_data.py` | A previously verified source cache; the tests never download |
+
+On macOS with Python 3.11 or 3.12, up to 25 node-recovery tests in `test_recover_node_runtime*.py`
+also skip (22 in a fresh clone, where three of them already skip for missing evidence), because
+`os.waitid` with `WNOWAIT`, which the recovery tool uses to supervise child processes, exists in
+CPython on Linux and on macOS only from Python 3.13. In the authors' checkout, which has
+the evidence root, 22 tests skip in all.

@@ -39,6 +39,10 @@ def load(path, name=None):
 
 
 tool = load(SCRIPT, "recover_node_runtime_tests")
+# The recovery tool supervises its children with waitid(WNOWAIT), which CPython exposes on Linux and,
+# from Python 3.13, on macOS. The tool runs on the Linux GPU node; elsewhere these tests skip.
+needs_waitid = pytest.mark.skipif(not (hasattr(os, "waitid") and hasattr(os, "WNOWAIT")),
+                                  reason="needs os.waitid with WNOWAIT (Linux, or macOS with Python 3.13+)")
 fakes = load(FAKES, "recover_node_runtime_fakes")
 
 
@@ -83,6 +87,7 @@ def supervisor(**kwargs):
 
 # --------------------------------------------------------------------------- supervisor (real children)
 
+@needs_waitid
 def test_supervisor_captures_output_and_reaps(tmp_path):
     result = supervisor().run([sys.executable, "-c", "import sys; print('out'); print('err', file=sys.stderr)"],
                               env=dict(os.environ), timeout=30, capture=True, log_path=tmp_path / "c.log")
@@ -90,6 +95,7 @@ def test_supervisor_captures_output_and_reaps(tmp_path):
     assert "COMMAND" in (tmp_path / "c.log").read_text() and "END outcome=exited" in (tmp_path / "c.log").read_text()
 
 
+@needs_waitid
 def test_timeout_stops_term_ignoring_grandchild_and_spares_unrelated(tmp_path):
     unrelated = subprocess.Popen(["sleep", "60"], start_new_session=True)
     marker = tmp_path / "grandchild.pid"
@@ -105,6 +111,7 @@ def test_timeout_stops_term_ignoring_grandchild_and_spares_unrelated(tmp_path):
         unrelated.wait()
 
 
+@needs_waitid
 def test_leader_exit_with_running_member_fails_and_member_is_stopped(tmp_path):
     marker = tmp_path / "member.pid"
     with pytest.raises(tool.ChildError, match="group members still running"):
@@ -112,6 +119,7 @@ def test_leader_exit_with_running_member_fails_and_member_is_stopped(tmp_path):
     assert wait_until(lambda: not alive(int(marker.read_text())), 5)
 
 
+@needs_waitid
 def test_exit_observed_after_deadline_is_not_accepted(monkeypatch):
     observed = []
     real_waitid = os.waitid
@@ -129,6 +137,7 @@ def test_exit_observed_after_deadline_is_not_accepted(monkeypatch):
         runner.run([sys.executable, "-c", "pass"], env=dict(os.environ), timeout=60)
 
 
+@needs_waitid
 def test_unverified_stop_uses_bounded_reap_and_raises_stop_unverified():
     runner = supervisor(term_grace=0.05, kill_grace=0.2)
     runner._stop_group = lambda pgid: {"remaining": [pgid]}  # cleanup cannot prove the leader stopped
@@ -152,6 +161,7 @@ def test_unverified_stop_uses_bounded_reap_and_raises_stop_unverified():
             process.wait(timeout=10)
 
 
+@needs_waitid
 def test_group_listing_failure_still_kills_owned_group(monkeypatch):
     leaders = []
     real_popen = tool.subprocess.Popen
@@ -172,6 +182,7 @@ def test_group_listing_failure_still_kills_owned_group(monkeypatch):
     assert leaders and leaders[0].returncode is not None, "owned leader was neither killed nor reaped"
 
 
+@needs_waitid
 def test_drain_error_still_reaps_and_closes_everything(monkeypatch, tmp_path):
     opened, selectors_made, leaders = [], [], []
     real_open, real_selector, real_popen = open, tool.selectors.DefaultSelector, tool.subprocess.Popen
@@ -230,6 +241,7 @@ def interrupt_handler():
     signal.signal(signal.SIGINT, previous)
 
 
+@needs_waitid
 def test_queued_signal_cannot_hide_stop_unverified_and_state_stays_sticky(tmp_path, interrupt_handler):
     root = real(tmp_path)
     (root / "results").mkdir()
@@ -248,6 +260,7 @@ def test_queued_signal_cannot_hide_stop_unverified_and_state_stays_sticky(tmp_pa
         tool.State(layout).open()
 
 
+@needs_waitid
 def test_queued_signal_is_delivered_after_a_verified_stop(interrupt_handler):
     leaders, real_popen = [], tool.subprocess.Popen
 
@@ -299,6 +312,7 @@ def tree_listing(root):
 
 
 @pytest.mark.skipif(not EVIDENCE.is_file(), reason="Mac evidence archive not present")
+@needs_waitid
 def test_cli_plan_with_production_pins_and_real_archive_writes_nothing(tmp_path):
     root = real(tmp_path) / "decision-study"
     (root / "results/solo-v1/exports").mkdir(parents=True)
@@ -313,6 +327,7 @@ def test_cli_plan_with_production_pins_and_real_archive_writes_nothing(tmp_path)
     assert tree_listing(root) == before
 
 
+@needs_waitid
 def test_cli_execute_fails_closed_before_any_write(tmp_path):
     root = real(tmp_path) / "decision-study"
     (root / "results").mkdir(parents=True)
@@ -480,6 +495,7 @@ def test_ambient_blockers_and_child_environment(monkeypatch):
     assert tool.child_env(keep=("PYTHONPATH",))["PYTHONPATH"] == "x"
 
 
+@needs_waitid
 def test_frozen_run_adapter_is_scoped_and_supervised(tmp_path):
     import types
     frozen = types.ModuleType("fake_frozen")
@@ -531,6 +547,7 @@ def make_repo(path, files, ignore="build/\n*.egg-info/\n"):
     return git("rev-parse", "HEAD", cwd=path)
 
 
+@needs_waitid
 def test_check_source_sees_ignored_extras_racy_edits_and_incomplete_clones(tmp_path):
     repo = real(tmp_path) / "repo"
     revision = make_repo(repo, {"pkg/__init__.py": "VALUE = 1\n", "pkg/core.py": "def f():\n    return 1\n"})
@@ -556,6 +573,7 @@ def test_check_source_sees_ignored_extras_racy_edits_and_incomplete_clones(tmp_p
 # --------------------------------------------------------------------------- R6 gate on real restored metadata
 
 @pytest.mark.skipif(not EVIDENCE.is_file(), reason="Mac evidence archive not present")
+@needs_waitid
 def test_failed_metadata_pin_spawns_nothing_derived_from_it(tmp_path, monkeypatch):
     pins = tool.load_pins()
     root = real(tmp_path)
@@ -761,6 +779,7 @@ def world(tmp_path, matrix_checkout):
 
 # --------------------------------------------------------------------------- rehearsal: real CLI, fake external boundaries
 
+@needs_waitid
 def test_rehearsal_plan_execute_verify_end_to_end(world):
     w, work = world, world.root / "results/solo-v1/runtime/work"
     before = tree_listing(w.root)
@@ -810,6 +829,7 @@ def uv_calls_since(w, count, word):
     return [c["args"] for c in calls(w)[count:] if c["tool"] == "uv" and word in c["args"]]
 
 
+@needs_waitid
 def test_rehearsal_freeze_mismatch_is_terminal_sticky_and_never_repinned(world):
     w = world
     (w.fake / "control/drift-vllm-0.31.0").touch()  # the fake installer resolves pip==26.2.3
@@ -828,6 +848,7 @@ def test_rehearsal_freeze_mismatch_is_terminal_sticky_and_never_repinned(world):
     assert report["status"] == "BLOCKED" and any("terminal mismatch" in b for b in report["blockers"])
 
 
+@needs_waitid
 def test_rehearsal_retry_preserves_unclean_source_and_rebuilds_owned_env(world):
     w = world
     (w.fake / "control/fail-install-once-kev").touch()
@@ -849,6 +870,7 @@ def test_rehearsal_retry_preserves_unclean_source_and_rebuilds_owned_env(world):
     assert len(venvs) == 1 and "--clear" in venvs[0] and venvs[0][-1].endswith("envs/kev")
 
 
+@needs_waitid
 def test_rehearsal_changed_tracked_source_blocks_retry_before_any_uv_call(world):
     w = world
     (w.fake / "control/fail-install-once-kev").touch()
@@ -864,6 +886,7 @@ def test_rehearsal_changed_tracked_source_blocks_retry_before_any_uv_call(world)
     assert report["status"] == "MATRIX_RUNTIME_NOT_READY"
 
 
+@needs_waitid
 def test_rehearsal_tampered_metadata_gates_resume_and_verify_without_spawning(world):
     w = world
     (w.fake / "control/fail-install-once-vllm-0.31.0").touch()
@@ -881,6 +904,7 @@ def test_rehearsal_tampered_metadata_gates_resume_and_verify_without_spawning(wo
     assert [c for c in calls(w)[count:] if c["args"] != ["--version"]] == [], "a metadata-derived program ran"
 
 
+@needs_waitid
 def test_rehearsal_blockers_stop_execute_before_any_write(world):
     w = world
     binding = w.root / "results/solo-v3/runtime/binding.json"
@@ -900,6 +924,7 @@ def test_rehearsal_blockers_stop_execute_before_any_write(world):
     assert not (w.root / tool.STATE).exists() and not lock.exists()
 
 
+@needs_waitid
 def test_rehearsal_stop_unverified_record_blocks_execute_verify_and_plan(world):
     w = world
     layout = tool.Layout(w.root, w.checkout, tool.load_pins(w.pins, w.pins_sha), pins_sha256=w.pins_sha)
@@ -954,6 +979,7 @@ def test_toolkit_phase_propagates_rejection_even_with_a_valid_target(tmp_path, m
         executor.phase_toolkit()
 
 
+@needs_waitid
 def test_verify_refuses_tmpdir_inside_runtime_root_without_creating_anything(world):
     inside = world.root / "results/tmp"  # clean matrix checkout: without the check, verify would reach mkdtemp
     inside.mkdir()

@@ -26,8 +26,9 @@ The script verifies a private copy, checks that the bundle is self-contained, an
 without creating refs or changing HEAD, the index or working-tree status. Re-run it after Git garbage
 collection if old objects are pruned. The new `main` history stays independent of those objects.
 Request this bundle from the project team with the original result archives. The demo and portable
-Lab/figure checks below work without it. Standalone `pytest` includes legacy-source regression tests
-and therefore requires this restoration first.
+Lab/figure checks below work without it, and so does standalone `pytest`, in which the tests that
+need raw evidence skip and name the missing input ([TESTING.md](TESTING.md#skipped-tests)). The restoration
+is needed for the original-source audits and for checking out a historical commit on a GPU node.
 
 Raw answers, predictions, serving traces, prepared/sealed data, model weights, environments and
 runtime logs remain outside Git. Request original result archives from the project team by their
@@ -200,6 +201,6 @@ and compares them byte for byte. Usage notes and a walkthrough are in [DEMO.md](
 ## 8. GPU experiments
 
 The GPU studies cannot be rerun from a source checkout alone, because they ran in single-GPU Slurm allocations, each
-with one NVIDIA L40S, using runtime directories with absolute-path bindings on the node. The entry points and runbooks are listed in the
+with one NVIDIA L40S, using runtime directories with absolute-path bindings on the node. The entry points and per-study setup pages are listed in the
 [README](../README.md#running-the-gpu-experiments). [TROUBLESHOOTING.md](TROUBLESHOOTING.md) covers the failures met
 during the project.
