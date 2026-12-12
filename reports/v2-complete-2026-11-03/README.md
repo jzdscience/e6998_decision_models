@@ -7,8 +7,8 @@ validation split raises SQuAD 2.0 answerability accuracy on 4,000 questions from
 project had not used (S2), and it measured the serving cost of the frozen policy under open-loop
 Poisson arrivals. The run collected 10,800 formal
 predictions (2,800 Qwen3.5-4B predictions on Study 1's calibration and validation inputs, then 4,000
-holdout predictions from each model) and 36 serving cells with 26,984 offered requests on a Slurm GPU
-node with one NVIDIA L40S (48 GB). The final bundle was exported at 00:28:52 PST on 2026-11-03
+holdout predictions from each model) and 36 serving cells with 26,984 offered requests in two Slurm
+allocations, each on a GPU node with one NVIDIA L40S (48 GB). The final bundle was exported at 00:28:52 PST on 2026-11-03
 (08:28:52 UTC) and passed independent verification the same day.
 
 Gain-aware routing answered 9 fewer of the 4,000 holdout questions correctly than confidence routing.
@@ -36,7 +36,7 @@ at 40 requests/s, where StartLux-4B alone reached 40.433 and Qwen3.5-4B alone 1.
 | Serving conditions | `local_only` (StartLux-4B only), `resident_idle` (both models resident, StartLux-4B called), `selected_cascade` (both resident, frozen gain policy deferring) and `qwen_only` (Qwen3.5-4B only) |
 | Serving design | 4 conditions × Poisson arrivals at 10, 25 and 40 requests/s × 3 rounds = 36 cells. Each cell has a 30 s offered window, 8 workers and at most 64 active plus queued requests, and the SLO is 500 ms from scheduled arrival to completion. The workload is 200 unique Study 1 validation inputs; arrival schedules match across conditions within a rate and round, and the condition order in each round is shuffled with a fixed seed. |
 | Serving metric | SLO goodput = successful requests completed within 500 ms of scheduled arrival, divided by the 30 s offered window. Rejections and late completions count against it. Latency percentiles cover admitted requests from scheduled arrival to completion. |
-| Hardware | A Slurm GPU node with one NVIDIA L40S (48 GB). The run spanned two allocations; the three r0 `selected_cascade` cells ran on one L40S and the other 33 cells on a second card of the same model, driver and memory size. |
+| Hardware | Two Slurm allocations on different GPU nodes, each with one NVIDIA L40S (48 GB). The three r0 `selected_cascade` cells ran on the first card and the other 33 cells on the second, of the same model, driver and memory size. |
 | Protocol | [configs/v2_protocol.json](../../configs/v2_protocol.json), status `preregistered_before_new_predictions` |
 | Code | [decision_study/v2/](../../decision_study/v2/), entry point [scripts/run_v2.sh](../../scripts/run_v2.sh) |
 | Result archive | `records/bundles/v2-complete-20261103-082852-f340f4b159cb.zip` under `<evidence-root>`, SHA-256 `f340f4b159cb21a0df35a6386db1800e263e85fc012ff85cd2449e7d21f2cdec` |
@@ -64,7 +64,8 @@ On the 1,000 validation questions, the same frozen thresholds had deferred 10.0%
 than confidence (+0.9 pp); on the holdout it answered 9 fewer. Its 383 deferrals rescued none and
 harmed 7. Across the whole holdout, 119 questions were wrong for StartLux-4B and right for
 Qwen3.5-4B, and 352 went the other way. Every gain score on the calibration and validation sets was
-negative, so the fixed budget deferred the requests with the smallest predicted loss.
+negative, so the fixed budget deferred the requests with the smallest predicted loss, which does not
+guarantee a positive gain.
 
 ![Primary comparison: frozen gain policy minus confidence policy with its 95% paired article-bootstrap interval](primary_difference.png)
 
@@ -117,20 +118,20 @@ completion, which differs from a p95 over all pooled requests.
 
 At 40 requests/s, StartLux-4B alone and both models resident with Qwen3.5-4B idle each reached
 40.433 requests/s, the frozen gain cascade 4.889 and Qwen3.5-4B alone 1.056. The cascade still
-completed many requests, but most of them finished more than 500 ms after their scheduled arrival
-because of queueing, so 4.889 counts only the completions that met the SLO, whether or not their
-answers were correct. Poisson arrival counts vary around the nominal rate, which explains goodput
-slightly above 40. According to the report, under one fixed configuration the cascade that calls the
-fallback showed clear SLO overload at 40 requests/s, and keeping the fallback resident without calling
-it showed no drop of comparable size.
+completed many requests, but queueing pushed most of them past 500 ms after their scheduled arrival;
+4.889 counts only on-time successful requests and is neither the cascade's total completion
+throughput nor its accuracy. Poisson arrival counts vary around the nominal rate, which makes goodput
+slightly above 40 plausible. Under the same fixed configuration, the results support that the cascade
+calling the fallback showed clear SLO overload at 40 requests/s and that keeping the fallback resident
+without calling it showed no drop of comparable size.
 
 ### Device change across allocations
 
 The three r0 `selected_cascade` cells ran on the L40S of the first allocation and the other 33 cells on
 the L40S of the second. Both cards had the same model, driver and memory size, the frozen configuration
 was identical, and the original three cells are kept byte for byte. The main tables use all three
-rounds. The report adds a sensitivity analysis restricted to rounds r1 and r2, in which every condition
-ran on the second card, and at 40 requests/s its direction matches the main result with fewer repeats.
+rounds. A sensitivity analysis restricted to rounds r1 and r2, in which every condition ran on the
+second card, matches the direction of the main result at 40 requests/s with fewer repeats.
 
 | Condition, rounds r1 and r2, 40 requests/s | Goodput, requests/s: mean [min, max] |
 |---|---:|
@@ -148,15 +149,14 @@ In this cell, 26 consecutive requests out of 302 missed the SLO. They were sched
 2.491 s and 4.669 s into the measurement and were all dispatched between 4.767 s and 4.771 s; 20 of them
 had already exceeded 500 ms before dispatch, and each needed less than 140 ms of worker execution. The
 log's only inference JIT warning came before the measurement began, and the other two rounds logged the
-same kind of warning. The evidence supports a client dispatch delay followed by a backlog. It gives no
-support to JIT compilation, a cold start or the GPU as the cause. The cell stays in the main results
+same kind of warning. The evidence supports a client dispatch delay followed by a backlog and does not
+support a direct attribution to JIT compilation, a cold start or the GPU. The cell stays in the main results
 and was neither deleted nor rerun.
 
 ## Interpretation and limits
 
 1. The primary interval [−0.908, +0.478] pp includes zero. The evidence does not confirm that gain
-   routing improves on confidence routing, and the report claims neither equivalence nor that gain is
-   worse. The protocol promised no power to detect a 0.6 pp or any other given effect with 4,000
+   routing improves on confidence routing, and it shows neither equivalence nor that gain is worse. The protocol promised no power to detect a 0.6 pp or any other given effect with 4,000
    questions. Only this paired comparison is inferential.
 2. S2 consists of train-source articles the project had not used. They need not follow the
    distribution of the official dev or test data, and the study cannot show that the base models never
@@ -167,30 +167,30 @@ and was neither deleted nor rerun.
 3. Gain and confidence deferred 9.575% and 11.000% of the holdout, so the primary comparison does not
    hold call volume equal. Thresholds kept their validation values and holdout quotas were not
    re-ranked.
-4. Gain's +0.9 pp validation advantage over confidence did not carry over to the holdout. The report
-   presents the negative gain scores as context for the policy design and makes no precise causal
-   attribution from them. Changing thresholds or features on this holdout to claim a confirmatory
-   improvement is ruled out.
-5. The 119 questions that StartLux-4B missed and Qwen3.5-4B answered correctly show that complementary
-   questions exist. The report adds that their existence does not show that a policy can find them
-   without gold labels or Qwen3.5-4B's output, and that more repeats of the same configuration would
-   not fix the policy's failure to identify them.
+4. Gain's +0.9 pp validation advantage over confidence did not carry over to the holdout. The negative
+   gain scores help explain the policy design, and they fall short of a precise causal attribution.
+   Changing thresholds or features on this holdout to claim a confirmatory improvement is ruled out.
+5. The 119 questions that StartLux-4B missed and Qwen3.5-4B answered correctly show that Qwen3.5-4B's
+   lower accuracy alone cannot explain every failure, and that complementary questions exist.
+   Their existence does not show that a policy can find them without gold labels or Qwen3.5-4B's
+   output, and more repeats of the same configuration would not fix the policy's failure to identify
+   them.
 6. The direct-model rows, the original V1 gate and the 5% and 20% budgets are descriptive and
    uncorrected for multiplicity. The 5% `class_conditional` policy (92.900%) deferred 6.500% of the
    holdout, so it cannot count as a strict 5% test budget; it is not promoted to a primary result and
-   cannot borrow the gain cascade's measured speed. The report suggests testing it on a new evaluation
+   cannot borrow the gain cascade's measured speed. It merits later verification on a new evaluation
    set that has not been used, and further selection on this holdout is excluded.
 7. Only the frozen gain cascade was served, so the serving results describe that cascade. They do not
    by themselves identify GPU contention, the KV cache or any other mechanism, and they give no general
-   maximum-capacity estimate. Worker occupancy is a client-side measure of the eight workers and says
-   nothing about GPU utilization. The retained VRAM peak is a sampled summary that cannot be
+   maximum-capacity estimate. Worker occupancy belongs to the client's eight workers. It is not GPU
+   utilization. The retained VRAM peak is a sampled summary that cannot be
    reconstructed independently without the raw GPU samples.
 8. Three of the 36 serving cells ran on a different physical L40S, and the r0 `local_only` cell at
    10 requests/s contains a client dispatch stall; both limitations are described above, and the
    affected cells remain in the all-round results.
 9. The completion evidence does not explain why the first allocation's run stopped after three
    serving cells, and it does not show that the allocation was closed or what state the node is in.
-10. The report recommends that any extension compare a stronger fallback and a policy allowed to skip
+10. The original report recommended that any extension compare a stronger fallback and a policy allowed to skip
     deferral when no positive gain is predicted, under a separate follow-up protocol, with Study 2 kept
     as a completed control. Study 3 (V3) took up both ideas on ANLI with Qwen3.5-4B and
     Qwen3.5-9B fallbacks ([Study 3 report](../v3-complete-2026-11-03/README.md)).
@@ -228,7 +228,8 @@ and was neither deleted nor rerun.
    08:28:46.618 and the evaluation receipt at 08:28:50.192.
 6. The new pilot and benchmark budget sessions closed normally, and the final benchmark run's
    controller time was 2,152.136 s. The original prediction entry's `closed=false` and an old
-   initialization `last_error` are retained history. A full scan of the 25 new logs found no OOM and no
+   initialization `last_error` are retained history and do not mean that the final return is
+   incomplete. A full scan of the 25 new logs found no OOM and no
    ERROR before shutdown, and the `EngineDeadError` entries after shutdown match the SIGTERM cleanup
    sequence.
 7. The audits are outside Git in `.validation/v2-complete-2026-11-03-002852/`: the archive audit, the

@@ -30,7 +30,7 @@ model prediction or holdout evaluation, so the study is pre-specified. The final
 | Interval method | Paired percentile bootstrap over articles: 2,000 replicates, each resampling articles with replacement together with all their selected questions and recomputing the question-weighted difference, which keeps within-article correlation; seed 6998; 95% level; 57 clusters |
 | Serving design | Conditions `local_only` (only StartLux-4B resident and called), `resident_idle` (both resident, only StartLux-4B called), `selected_cascade` (both resident, frozen policy deferring) and `qwen_only`; Poisson arrivals at 10, 25 and 40 requests/s; 3 rounds; 36 cells. Each cell has a 30 s offered window (18 minutes in total, excluding start-up, warm-up and drain), 8 workers, at most 64 active plus queued requests and a 500 ms SLO from scheduled arrival to completion. A full queue records a rejection, and the arrival generator never blocks, so offered load is not reduced. Start-up and warm-up are recorded separately, and draining is bounded. System results are reported only for the selected policy that was measured, because equal deferral rates do not imply equal serving cost. |
 | Serving metrics | SLO goodput = successful requests within the SLO per offered-window second, with every offered, rejected and failed request in the denominator; successful throughput per offered-window second and per drained second; p50/p95/p99 arrival-to-completion latency of admitted requests, failed ones included; rejections reported separately. Worker occupancy events are reconciled with per-request execution times, and that reconciliation is not used to claim that Little's law identifies GPU contention or capacity loss. |
-| Hardware and runtime | A Slurm GPU node with one NVIDIA L40S (48 GB) and 100 GB of host RAM. vLLM 0.31.0, BF16, 8,192-token limit, no truncation, prefix caching disabled, GPU memory share 0.40 per model also when both are resident, up to 2 attempts and a 120 s timeout per prediction. The control plane `results/solo-v2/runtime-control/` reuses Study 1's installed weights and environments, and every GPU command starts with the CUDA toolchain preflight. |
+| Hardware and runtime | Two Slurm allocations on different GPU nodes, each with one NVIDIA L40S (48 GB) and 100 GB of host RAM. vLLM 0.31.0, BF16, 8,192-token limit, no truncation, prefix caching disabled, GPU memory share 0.40 per model also when both are resident, up to 2 attempts and a 120 s timeout per prediction. The control plane `results/solo-v2/runtime-control/` reuses Study 1's installed weights and environments, and every GPU command starts with the CUDA toolchain preflight. |
 | Completion criteria | Matched receipts for the three prediction jobs, a valid policy freeze, 36 cells with raw traces and occupancy records, and an `evaluation.json` whose sealed identity matches. A ZIP, a CPU mock run or a single output file is no proof of a successful remote run. |
 | Protocol | [configs/v2_protocol.json](../../configs/v2_protocol.json). The original Chinese protocol and runbook are preserved at tag `course-submission-2026-11-22`: [V2_PROTOCOL_ZH.md](https://github.com/jzdscience/e6998_decision_models/blob/course-submission-2026-11-22/docs/V2_PROTOCOL_ZH.md) and [CONTINUE_V2_ZH.md](https://github.com/jzdscience/e6998_decision_models/blob/course-submission-2026-11-22/docs/CONTINUE_V2_ZH.md). |
 | Code | [decision_study/v2/](../../decision_study/v2/) (`cli.py`, `data_v2.py`, `policies.py`, `study.py`, `openloop.py`, `runner_v2.py`, `identity.py`), [scripts/run_v2.sh](../../scripts/run_v2.sh), [scripts/verify_v2_release.py](../../scripts/verify_v2_release.py), tests `tests/test_v2_*.py`, release manifest [V2_RELEASE_MANIFEST.json](../../V2_RELEASE_MANIFEST.json) (release `decision-study-v2-2026-11-02-r1`). The package also holds the first CPU Decision Lab (`lab-build`, `lab`), which replays Study 1 evidence only; the Study 2 and Study 3 views came later in `decision_study/lab/` ([records/lab-2026-11-04.json](../../records/lab-2026-11-04.json)). |
@@ -130,7 +130,7 @@ model prediction or holdout evaluation, so the study is pre-specified. The final
    | `openloop/` | 36 cells with raw traces, occupancy events and settings |
    | `holdout_access.json` | Freeze and manifest identity used at the first evaluation |
    | `evaluation.json` | Primary comparison, 95% article-cluster interval and descriptive metrics |
-   | `diagnostics/last_error.json` | Stage and traceback of the latest failure |
+   | `diagnostics/last_error.json` | Stage and traceback of the latest failure; an old error does not by itself mean a new stage failed |
    | `exports/v2_bundle.zip` | Result and diagnostic bundle |
 
 6. Every returned bundle was archived under its SHA-256 in `records/bundles/` of `<evidence-root>` and
@@ -155,16 +155,16 @@ model prediction or holdout evaluation, so the study is pre-specified. The final
 2. Study 2's GPU commands validate and reuse the isolated CUDA 13.0 build toolchain with cuRAND
    ([configs/cuda_build_toolkit_13_0_flashinfer.txt](../../configs/cuda_build_toolkit_13_0_flashinfer.txt))
    through the preflight in `scripts/run_with_cuda_tools.py`. That toolchain came from the Study 1 pilot
-   on 2026-11-01 and 2026-11-02, when Qwen3.5-4B's FlashInfer sampling JIT first failed because the
-   model environment mixed nvcc, crt and nvvm 13.4.92 with CUDA runtime 13.0.96, and then failed on a
-   missing `curand.h`. The second repair revision installed nvcc, crt and nvvm 13.0.88 with runtime
+   on 2026-11-01 and 2026-11-02, when Qwen3.5-4B's FlashInfer sampling build failed in turn on a
+   missing Ninja path, a missing nvcc path (fixed by the first CUDA revision), a compiler/header
+   mismatch between nvcc, crt and nvvm 13.4.92 and CUDA runtime 13.0.96 in the model environment, and
+   a missing `curand.h`. The second CUDA revision installed nvcc, crt and nvvm 13.0.88 with runtime
    13.0.96 from NVIDIA's cuda-toolkit 13.0.3 metadata into a directory outside the model environment,
    and the third added `nvidia-curand` 10.4.0.35 in a new directory; the sampling check and the
    Qwen3.5-4B smoke then passed on 2026-11-02. The "V2" and "V3" in the names of those recovery notes
-   count repair revisions and are unrelated to the study numbering; the notes are preserved at tag
-   `course-submission-2026-11-22`
-   ([RECOVER_QWEN_CUDA_V2_ZH.md](https://github.com/jzdscience/e6998_decision_models/blob/course-submission-2026-11-22/docs/history/RECOVER_QWEN_CUDA_V2_ZH.md),
-   [RECOVER_QWEN_CUDA_V3_ZH.md](https://github.com/jzdscience/e6998_decision_models/blob/course-submission-2026-11-22/docs/history/RECOVER_QWEN_CUDA_V3_ZH.md)).
+   count repair revisions and are unrelated to the study numbering. The repairs are logged in
+   [EXPERIMENT_LOG.md](../EXPERIMENT_LOG.md) under 2026-11-01 and 2026-11-02, with receipts in
+   `records/patches/`.
 3. The first allocation's pipeline completed the 10,800 predictions and the policy freeze; an interim
    export taken before the serving step (`v2-predictions-20261103-022657`) was verified as
    `prediction_completions_present_performance_and_evaluation_absent`. The run then ended after the
@@ -177,9 +177,9 @@ model prediction or holdout evaluation, so the study is pre-specified. The final
    final bundle kept the 449 prediction, data and freeze files and the 12 earlier serving files byte for
    byte. The report therefore adds a sensitivity analysis restricted to rounds r1 and r2, in which all
    conditions ran on the second card.
-4. In r0 `local_only` at 10 requests/s, a client dispatch stall made 26 consecutive requests out of 302
-   miss the SLO; their worker execution stayed below 140 ms. The cell stays in the main results without
-   deletion or rerun.
+4. In r0 `local_only` at 10 requests/s, 26 consecutive requests out of 302 missed the SLO while their
+   worker execution stayed below 140 ms, and the evidence points to a client dispatch stall. The cell
+   stays in the main results without deletion or rerun.
 5. The protocol, data, models, policy freeze and evaluation code were not changed after the freeze, and
    no GPU step was rerun to obtain a better result.
 

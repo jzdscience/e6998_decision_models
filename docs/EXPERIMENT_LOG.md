@@ -4,9 +4,7 @@ This log condenses the project history from 2026-10-30 to the course release on 
 and Study 3 (V3) carry their paper numbers; S1 is the Study 1 SQuAD 2.0 test split and S2 the Study 2 holdout. Headings
 follow the original log's dates, with UTC times marked Z and other times Pacific. Archives are listed in
 [records/BUNDLE_INDEX.json](../records/BUNDLE_INDEX.json) and kept outside Git ([ARTIFACTS.md](ARTIFACTS.md)). The
-original Chinese logs are preserved at tag `course-submission-2026-11-22`:
-[from 2026-11-03](https://github.com/jzdscience/e6998_decision_models/blob/course-submission-2026-11-22/docs/EXPERIMENT_LOG.md) and
-[from 2026-10-30](https://github.com/jzdscience/e6998_decision_models/blob/course-submission-2026-11-22/docs/history/EXPERIMENT_LOG_PRE_REPO_ZH.md).
+original, more detailed logs (in Chinese) are preserved at tag `course-submission-2026-11-22`.
 
 ## 2026-10-30
 

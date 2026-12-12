@@ -1,7 +1,7 @@
 # Study 3 (V3): ANLI routing with Qwen3.5-4B and Qwen3.5-9B fallbacks
 
-In Study 2 (V2) the fixed-budget gain policy did not beat confidence routing on the independent
-holdout, and to fill its budget it sometimes deferred requests whose predicted net gain was negative.
+In Study 2 (V2) the fixed-budget gain policy showed no advantage over confidence routing on the
+independent holdout, and to fill its budget it sometimes deferred requests whose predicted net gain was negative.
 Study 3 (V3) tested on a new task whether deferring only when the predicted gain is positive beats
 confidence routing under the same 10% validation budget cap, and it compared Qwen3.5-4B and Qwen3.5-9B
 fallbacks to see whether a larger fallback brings direct quality and complementarity that routing can

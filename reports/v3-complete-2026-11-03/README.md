@@ -126,12 +126,11 @@ labels.
    the first label access.
 4. StartLux-4B's health metadata reports `prefix_cache` as true, while the launch command and both
    engine start-up logs disable prefix caching. The inconsistency is kept as recorded and was checked
-   against the actual launch configuration, so the report cannot claim that every reported field
-   agrees; the original health response was not rewritten.
+   against the actual launch configuration; not every reported field can be claimed to agree, and the
+   original health response was not rewritten.
 5. Mean serial latency per request was about 38.64 ms for StartLux-4B, 129.71 ms for Qwen3.5-4B and
    267.99 ms for Qwen3.5-9B, with one request in flight at a time. These values describe serial
-   collection and say nothing about concurrent throughput, SLO goodput or co-resident cascade
-   performance.
+   collection. They are not concurrent throughput, SLO goodput or co-resident cascade performance.
 6. Refitting the freeze locally with NumPy 2.5.4 gave 65 floating-point differences, the largest
    8.88e−16, while every validation metric and every fit and holdout routing decision matched. The
    original freeze and its hash are kept, and the statistics use the original frozen parameters.
@@ -143,8 +142,8 @@ labels.
 
 1. The primary interval includes zero, so the result shows neither an improvement of `positive_gain`
    over `confidence` nor equivalence of the two. The comparison concerns two pre-frozen policies that
-   could run online, evaluated offline. The report does not present it as a fair cost comparison at
-   equal test-time compute, and the system overhead of running the cascade was not measured.
+   could run online, evaluated offline. It cannot be presented as a fair cost comparison at equal
+   test-time compute, and the system overhead of running the cascade was not measured.
 2. Zero deferral describes the frozen policy's decisions in offline replay. It does not show that the
    policy identified the cases a fallback could rescue, and the fallbacks did use GPU time, because
    both Qwen models' outputs were collected in full for the comparison.
@@ -161,7 +160,7 @@ labels.
    The label oracle picks the correct model after the fact using gold labels. It gives an upper bound
    that cannot be deployed, and it does not show that the current features can identify these
    questions. The supported conclusion covers the low-capacity gain fit with fixed features, which
-   produced no positive-gain deferral; the report does not extend it to routing in general.
+   produced no positive-gain deferral; it does not extend to routing in general.
 7. ANLI had not been used in the project before, and the study makes no claim that the models never
    saw it in pretraining.
 8. No co-resident Qwen3.5-9B cascade was served, so the study reports no steady-state goodput for one.
@@ -170,14 +169,14 @@ labels.
 9. The files and programs recorded the order of events (freeze before holdout collection, label access
    before evaluation), which does not amount to technical proof of isolation from outside human access.
 10. The ANLI test has now been viewed, and selecting features or thresholds on it cannot support new
-    confirmatory gains. The report names budget drift and the identification of complementary cases as
-    candidate questions with evidence behind them, each needing its own protocol and evaluation data
-    not used to choose methods.
-11. The report draws three threads from Studies 1 to 3 (V1 to V3) for the course report. A larger
-    fallback was not necessarily stronger on the target task, allowing no deferral avoided forced use of
-    a weak fallback, and a validation threshold's actual budget moved with the data. The report asks
-    that the last two be stated with their own observations and uncertainty and that zero deferral not
-    be presented as a generally optimal strategy.
+    confirmatory gains. Budget drift and the identification of complementary cases are candidate
+    questions with evidence behind them, each needing its own protocol and evaluation data not used to
+    choose methods.
+11. Studies 1 to 3 (V1 to V3) give the course report three threads. A larger fallback is not
+    necessarily stronger on the target task, allowing no deferral can avoid forced use of a weak
+    fallback, and a validation threshold's actual budget moves with the data. The last two should be
+    stated with their own observations and uncertainty, and zero deferral should not be presented as a
+    generally optimal strategy.
 
 ## Files
 
